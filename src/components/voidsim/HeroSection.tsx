@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import heroImage from "@/assets/hero-chip.jpg";
 
 const HeroSection = () => {
@@ -33,17 +35,19 @@ const HeroSection = () => {
           The World's First Thrust-Aware EDA
         </motion.p>
 
-        <motion.a
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-          href="https://reguluschip.netlify.app"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block rounded-full border-2 border-primary bg-primary/10 px-8 py-3 font-semibold text-primary transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:text-primary-foreground hover:shadow-lg hover:shadow-primary/30"
         >
-          Explore Regulus Project →
-        </motion.a>
+          <Link
+            to="/regulus"
+            className="group inline-flex items-center gap-2 rounded-full border-2 border-regulus-gold/40 bg-regulus-gold/5 px-8 py-3 font-semibold text-regulus-gold transition-all duration-300 hover:-translate-y-0.5 hover:border-regulus-gold hover:bg-regulus-gold hover:text-regulus-surface hover:shadow-lg hover:shadow-regulus-gold/20"
+          >
+            Explore Regulus Project
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </motion.div>
       </div>
     </header>
   );

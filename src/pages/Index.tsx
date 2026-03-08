@@ -5,7 +5,7 @@ import SectionHeading from "@/components/voidsim/SectionHeading";
 import ImageCard from "@/components/voidsim/ImageCard";
 import ModuleHighlight from "@/components/voidsim/ModuleHighlight";
 import StatCard from "@/components/voidsim/StatCard";
-import VoidSimFooter from "@/components/voidsim/VoidSimFooter";
+import { Link } from "react-router-dom";
 
 const PHYSICS_MODULES = [
   "Q-Factor Analysis validates that the resonator quality factor exceeds 1000, the minimum threshold for sustained vacuum thrust generation — achieved through precise LC matching between the fractal geometry capacitance and the interconnect trace inductance",
@@ -215,7 +215,18 @@ const Index = () => {
         </AnimatedSection>
       </main>
 
-      <VoidSimFooter />
+      {/* Footer — gold thread */}
+      <footer className="border-t border-regulus-gold/10 py-14 text-center">
+        <Link
+          to="/regulus"
+          className="mb-3 inline-block font-orbitron text-[0.6rem] tracking-[0.25em] text-regulus-gold/60 transition-colors hover:text-regulus-gold"
+        >
+          KUNSTRIKE VOID
+        </Link>
+        <p className="text-xs text-muted-foreground">
+          Thrust-Aware EDA · Geometry Is the Engine · 2026
+        </p>
+      </footer>
     </div>
   );
 };
