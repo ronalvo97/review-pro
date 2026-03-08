@@ -6,6 +6,7 @@ import ChipCard from "@/components/regulus/ChipCard";
 import CasimirCalculator from "@/components/regulus/CasimirCalculator";
 import AppTile from "@/components/regulus/AppTile";
 import ModuleShowcase from "@/components/regulus/ModuleShowcase";
+import ChainOfCausality from "@/components/regulus/ChainOfCausality";
 import FAQSection from "@/components/regulus/FAQSection";
 import FounderSection from "@/components/regulus/FounderSection";
 import WaitlistSection from "@/components/regulus/WaitlistSection";
@@ -172,6 +173,12 @@ const Regulus = () => {
         <RegulusSection id="modules">
           <SectionTitle>PHYSICS MODULES</SectionTitle>
           <ModuleShowcase />
+        </RegulusSection>
+
+        {/* Chain of Causality */}
+        <RegulusSection id="causality">
+          <SectionTitle>CHAIN OF CAUSALITY</SectionTitle>
+          <ChainOfCausality />
         </RegulusSection>
 
         {/* Deployment */}
