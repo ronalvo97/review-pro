@@ -11,6 +11,7 @@ import FAQSection from "@/components/regulus/FAQSection";
 import FounderSection from "@/components/regulus/FounderSection";
 import WaitlistSection from "@/components/regulus/WaitlistSection";
 import RegulusFooter from "@/components/regulus/RegulusFooter";
+import NarrativeBridge from "@/components/regulus/NarrativeBridge";
 import RegulusStickyNav from "@/components/regulus/RegulusStickyNav";
 import { useCountUp } from "@/hooks/useCountUp";
 import chipLayer1 from "@/assets/chip-layer-1.jpg";
@@ -211,6 +212,7 @@ const Regulus = () => {
           <WaitlistSection />
         </RegulusSection>
 
+        <NarrativeBridge />
         <RegulusFooter />
       </div>
     </div>
