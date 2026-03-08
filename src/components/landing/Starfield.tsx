@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import asteroid1 from "@/assets/asteroid-1.jpg";
-import asteroid2 from "@/assets/asteroid-2.jpg";
-import asteroid3 from "@/assets/asteroid-3.jpg";
+import asteroid1 from "@/assets/asteroid-1.png";
+import asteroid2 from "@/assets/asteroid-2.png";
+import asteroid3 from "@/assets/asteroid-3.png";
 
 const asteroidImages = [asteroid1, asteroid2, asteroid3];
 
