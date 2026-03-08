@@ -1,11 +1,15 @@
-import { useRef, useMemo } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { useRef, useMemo, useEffect } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Environment, Float, MeshTransmissionMaterial } from "@react-three/drei";
+import { EffectComposer, Bloom, ChromaticAberration } from "@react-three/postprocessing";
+import { BlendFunction } from "postprocessing";
 import * as THREE from "three";
 
-function MengerSponge({ size = 12, depth = 2, position = [0, 4, 0] as [number, number, number] }) {
-  const groupRef = useRef<THREE.Group>(null);
+/* ─── Instanced Menger Sponge ─── */
+function MengerSponge({ size = 10, depth = 3, position = [0, 0, 0] as [number, number, number] }) {
+  const meshRef = useRef<THREE.InstancedMesh>(null);
 
-  const geometry = useMemo(() => {
+  const { cubeSize, matrices } = useMemo(() => {
     const positions: [number, number, number][] = [];
 
     function generate(s: number, d: number, pos: [number, number, number]) {
@@ -30,154 +34,267 @@ function MengerSponge({ size = 12, depth = 2, position = [0, 4, 0] as [number, n
     }
 
     generate(size, depth, position);
-    return { positions, cubeSize: size / Math.pow(3, depth) };
+
+    const cs = size / Math.pow(3, depth);
+    const mats = positions.map((p) => {
+      const m = new THREE.Matrix4();
+      m.setPosition(p[0], p[1], p[2]);
+      return m;
+    });
+
+    return { cubeSize: cs, matrices: mats };
   }, [size, depth, position]);
 
+  useEffect(() => {
+    if (!meshRef.current) return;
+    matrices.forEach((m, i) => {
+      meshRef.current!.setMatrixAt(i, m);
+    });
+    meshRef.current.instanceMatrix.needsUpdate = true;
+  }, [matrices]);
+
   useFrame(({ clock }) => {
-    if (groupRef.current) {
-      const t = clock.getElapsedTime();
-      groupRef.current.rotation.y = t * 0.35;
-      groupRef.current.position.y = 4 + Math.sin(t * 1.5) * 0.25;
-    }
+    if (!meshRef.current) return;
+    const t = clock.getElapsedTime();
+    meshRef.current.rotation.y = t * 0.15;
+    meshRef.current.rotation.x = Math.sin(t * 0.08) * 0.15;
+    meshRef.current.position.y = Math.sin(t * 0.5) * 0.3;
   });
 
   return (
-    <group ref={groupRef}>
-      {geometry.positions.map((pos, i) => (
-        <mesh key={i} position={pos}>
-          <boxGeometry args={[geometry.cubeSize, geometry.cubeSize, geometry.cubeSize]} />
-          <meshStandardMaterial
-            color="#FFD700"
-            metalness={1.0}
-            roughness={0.08}
-            emissive="#996600"
-            emissiveIntensity={0.15}
-          />
-        </mesh>
-      ))}
-    </group>
+    <instancedMesh ref={meshRef} args={[undefined, undefined, matrices.length]} castShadow receiveShadow>
+      <boxGeometry args={[cubeSize, cubeSize, cubeSize]} />
+      <meshPhysicalMaterial
+        color="#FFD700"
+        metalness={1.0}
+        roughness={0.05}
+        envMapIntensity={2.5}
+        clearcoat={0.3}
+        clearcoatRoughness={0.1}
+        emissive="#4a3500"
+        emissiveIntensity={0.3}
+      />
+    </instancedMesh>
   );
 }
 
-function ChipBase() {
-  const groupRef = useRef<THREE.Group>(null);
+/* ─── Energy Core — glowing sphere at center ─── */
+function EnergyCore() {
+  const ref = useRef<THREE.Mesh>(null);
 
   useFrame(({ clock }) => {
-    if (groupRef.current) {
-      const t = clock.getElapsedTime();
-      groupRef.current.rotation.y = t * 0.25;
-      groupRef.current.rotation.x = Math.sin(t * 0.4) * 0.1;
-    }
+    if (!ref.current) return;
+    const t = clock.getElapsedTime();
+    const s = 1.2 + Math.sin(t * 2) * 0.15;
+    ref.current.scale.set(s, s, s);
+    (ref.current.material as THREE.MeshStandardMaterial).emissiveIntensity = 
+      2 + Math.sin(t * 3) * 0.8;
   });
 
   return (
-    <group ref={groupRef}>
-      {/* Substrate */}
-      <mesh position={[0, 0, 0]}>
-        <boxGeometry args={[20, 0.6, 20]} />
-        <meshStandardMaterial color="#111111" metalness={0.95} roughness={0.15} emissive="#050505" />
-      </mesh>
-      {/* Metal 1 — copper */}
-      <mesh position={[0, 0.6, 0]}>
-        <boxGeometry args={[18, 0.3, 18]} />
-        <meshStandardMaterial color="#B87333" metalness={0.95} roughness={0.25} emissive="#3a2210" />
-      </mesh>
-      <MengerSponge />
-      {/* Thrust beam */}
-      <mesh position={[0, 17, 0]}>
-        <cylinderGeometry args={[5, 7, 20, 32, 1, true]} />
-        <meshBasicMaterial color="#FFD700" transparent opacity={0.06} side={THREE.DoubleSide} blending={THREE.AdditiveBlending} />
-      </mesh>
-    </group>
+    <mesh ref={ref}>
+      <sphereGeometry args={[1.2, 32, 32]} />
+      <meshStandardMaterial
+        color="#FFD700"
+        emissive="#FFD700"
+        emissiveIntensity={2}
+        transparent
+        opacity={0.6}
+        toneMapped={false}
+      />
+    </mesh>
   );
 }
 
+/* ─── Orbital Rings ─── */
+function OrbitalRing({ radius, speed, tilt, thickness = 0.02 }: { radius: number; speed: number; tilt: number; thickness?: number }) {
+  const ref = useRef<THREE.Mesh>(null);
+
+  useFrame(({ clock }) => {
+    if (!ref.current) return;
+    ref.current.rotation.z = tilt;
+    ref.current.rotation.y = clock.getElapsedTime() * speed;
+  });
+
+  return (
+    <mesh ref={ref}>
+      <torusGeometry args={[radius, thickness, 16, 100]} />
+      <meshStandardMaterial
+        color="#FFD700"
+        emissive="#B87333"
+        emissiveIntensity={1.5}
+        transparent
+        opacity={0.4}
+        toneMapped={false}
+      />
+    </mesh>
+  );
+}
+
+/* ─── Particle Field (instanced for performance) ─── */
 function GoldParticles() {
   const ref = useRef<THREE.Points>(null);
-  const count = 600;
+  const count = 800;
 
-  const [positions, velocities] = useMemo(() => {
+  const positions = useMemo(() => {
     const pos = new Float32Array(count * 3);
-    const vel: { x: number; y: number; z: number }[] = [];
     for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 100;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 100;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 100;
-      vel.push({
-        x: (Math.random() - 0.5) * 0.015,
-        y: (Math.random() - 0.5) * 0.015,
-        z: (Math.random() - 0.5) * 0.015,
-      });
+      // Spherical distribution
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      const r = 15 + Math.random() * 35;
+      pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      pos[i * 3 + 2] = r * Math.cos(phi);
     }
-    return [pos, vel];
+    return pos;
   }, []);
 
   useFrame(({ clock }) => {
     if (!ref.current) return;
-    const pp = ref.current.geometry.attributes.position.array as Float32Array;
-    for (let i = 0; i < count; i++) {
-      pp[i * 3] += velocities[i].x;
-      pp[i * 3 + 1] += velocities[i].y;
-      pp[i * 3 + 2] += velocities[i].z;
-      if (Math.abs(pp[i * 3]) > 50) pp[i * 3] *= -1;
-      if (Math.abs(pp[i * 3 + 1]) > 50) pp[i * 3 + 1] *= -1;
-      if (Math.abs(pp[i * 3 + 2]) > 50) pp[i * 3 + 2] *= -1;
-    }
-    ref.current.geometry.attributes.position.needsUpdate = true;
-    ref.current.rotation.y = clock.getElapsedTime() * 0.03;
+    ref.current.rotation.y = clock.getElapsedTime() * 0.02;
+    ref.current.rotation.x = Math.sin(clock.getElapsedTime() * 0.01) * 0.1;
   });
 
   return (
     <points ref={ref}>
       <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          args={[positions, 3]}
-          count={count}
-        />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} count={count} />
       </bufferGeometry>
       <pointsMaterial
         color="#FFD700"
-        size={0.12}
+        size={0.08}
         transparent
-        opacity={0.35}
+        opacity={0.5}
         blending={THREE.AdditiveBlending}
         sizeAttenuation
+        depthWrite={false}
       />
     </points>
   );
 }
 
+/* ─── Volumetric Light Cone ─── */
+function LightCone() {
+  const ref = useRef<THREE.Mesh>(null);
+
+  useFrame(({ clock }) => {
+    if (!ref.current) return;
+    (ref.current.material as THREE.MeshBasicMaterial).opacity = 
+      0.03 + Math.sin(clock.getElapsedTime() * 1.5) * 0.015;
+  });
+
+  return (
+    <mesh ref={ref} position={[0, 12, 0]}>
+      <coneGeometry args={[8, 20, 32, 1, true]} />
+      <meshBasicMaterial
+        color="#FFD700"
+        transparent
+        opacity={0.04}
+        side={THREE.DoubleSide}
+        blending={THREE.AdditiveBlending}
+        depthWrite={false}
+      />
+    </mesh>
+  );
+}
+
+/* ─── Lights ─── */
 function Lights() {
   const keyRef = useRef<THREE.PointLight>(null);
 
   useFrame(({ clock }) => {
     if (keyRef.current) {
-      keyRef.current.intensity = 2.5 + Math.sin(clock.getElapsedTime() * 1.8) * 0.4;
+      keyRef.current.intensity = 3 + Math.sin(clock.getElapsedTime() * 1.8) * 0.5;
     }
   });
 
   return (
     <>
-      <ambientLight color="#1a1a1a" intensity={0.3} />
-      <pointLight ref={keyRef} color="#FFD700" intensity={2.5} distance={80} position={[10, 20, 15]} />
-      <pointLight color="#B87333" intensity={1.5} distance={60} position={[-15, 5, -10]} />
-      <pointLight color="#FFEC8B" intensity={1} distance={50} position={[0, -5, 20]} />
+      <ambientLight color="#0a0a0a" intensity={0.4} />
+      <pointLight ref={keyRef} color="#FFD700" intensity={3} distance={80} position={[10, 15, 15]} castShadow />
+      <pointLight color="#B87333" intensity={2} distance={60} position={[-15, 5, -10]} />
+      <pointLight color="#FFEC8B" intensity={1.5} distance={50} position={[0, -10, 20]} />
+      <spotLight
+        color="#FFD700"
+        intensity={4}
+        distance={100}
+        angle={0.3}
+        penumbra={0.8}
+        position={[0, 30, 0]}
+        target-position={[0, 0, 0]}
+      />
     </>
   );
 }
 
+/* ─── Slow camera drift ─── */
+function CameraRig() {
+  const { camera } = useThree();
+
+  useFrame(({ clock }) => {
+    const t = clock.getElapsedTime();
+    camera.position.x = Math.sin(t * 0.1) * 3;
+    camera.position.y = 5 + Math.sin(t * 0.15) * 2;
+    camera.lookAt(0, 0, 0);
+  });
+
+  return null;
+}
+
+/* ─── Main Scene ─── */
 const RegulusScene = () => {
   return (
     <div className="fixed inset-0 z-0">
       <Canvas
-        camera={{ position: [0, 8, 32], fov: 55, near: 0.1, far: 1000 }}
-        gl={{ alpha: true, antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.2 }}
-        style={{ background: "#0a0a0a" }}
+        camera={{ position: [0, 5, 28], fov: 50, near: 0.1, far: 500 }}
+        gl={{
+          alpha: true,
+          antialias: true,
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.4,
+        }}
+        shadows
+        style={{ background: "#050505" }}
       >
+        <fog attach="fog" args={["#050505", 40, 120]} />
+
         <Lights />
-        <ChipBase />
+        <CameraRig />
+
+        {/* Core structure */}
+        <Float speed={0.8} rotationIntensity={0.1} floatIntensity={0.3}>
+          <MengerSponge />
+        </Float>
+
+        <EnergyCore />
+
+        {/* Orbital rings */}
+        <OrbitalRing radius={7} speed={0.3} tilt={0.4} thickness={0.03} />
+        <OrbitalRing radius={9} speed={-0.2} tilt={-0.6} thickness={0.02} />
+        <OrbitalRing radius={11.5} speed={0.15} tilt={1.2} thickness={0.015} />
+
+        <LightCone />
         <GoldParticles />
+
+        {/* Environment for reflections */}
+        <Environment preset="night" />
+
+        {/* Post-processing */}
+        <EffectComposer>
+          <Bloom
+            intensity={1.2}
+            luminanceThreshold={0.3}
+            luminanceSmoothing={0.9}
+            mipmapBlur
+          />
+          <ChromaticAberration
+            blendFunction={BlendFunction.NORMAL}
+            offset={new THREE.Vector2(0.0005, 0.0005)}
+            radialModulation={false}
+            modulationOffset={0}
+          />
+        </EffectComposer>
       </Canvas>
     </div>
   );
