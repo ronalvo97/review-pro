@@ -168,6 +168,12 @@ const Regulus = () => {
           <CasimirCalculator />
         </RegulusSection>
 
+        {/* Physics Modules */}
+        <RegulusSection id="modules">
+          <SectionTitle>PHYSICS MODULES</SectionTitle>
+          <ModuleShowcase />
+        </RegulusSection>
+
         {/* Deployment */}
         <RegulusSection>
           <SectionTitle>DEPLOYMENT</SectionTitle>
