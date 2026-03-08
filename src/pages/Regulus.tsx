@@ -175,6 +175,12 @@ const Regulus = () => {
           <ModuleShowcase />
         </RegulusSection>
 
+        {/* Chain of Causality */}
+        <RegulusSection id="causality">
+          <SectionTitle>CHAIN OF CAUSALITY</SectionTitle>
+          <ChainOfCausality />
+        </RegulusSection>
+
         {/* Deployment */}
         <RegulusSection>
           <SectionTitle>DEPLOYMENT</SectionTitle>
