@@ -1,8 +1,88 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import asteroid1 from "@/assets/asteroid-1.jpg";
+import asteroid2 from "@/assets/asteroid-2.jpg";
+import asteroid3 from "@/assets/asteroid-3.jpg";
+
+const asteroidImages = [asteroid1, asteroid2, asteroid3];
+
+interface FlyingRock {
+  id: number;
+  img: string;
+  startX: number;
+  startY: number;
+  endX: number;
+  endY: number;
+  duration: number;
+  delay: number;
+  rotation: number;
+  size: number;
+}
+
+let rockIdCounter = 0;
 
 const Starfield = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [rocks, setRocks] = useState<FlyingRock[]>([]);
+  const [shake, setShake] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
+  // Spawn flying asteroid images periodically
+  useEffect(() => {
+    const spawnRock = () => {
+      const img = asteroidImages[Math.floor(Math.random() * asteroidImages.length)];
+      const side = Math.random();
+      let startX: number, startY: number;
+
+      // Start from edges / far away (small)
+      if (side < 0.3) {
+        startX = 10 + Math.random() * 80;
+        startY = -10;
+      } else if (side < 0.6) {
+        startX = 105;
+        startY = Math.random() * 80;
+      } else {
+        startX = -5;
+        startY = Math.random() * 80;
+      }
+
+      // Fly toward center/viewer
+      const endX = 30 + Math.random() * 40;
+      const endY = 30 + Math.random() * 40;
+
+      const rock: FlyingRock = {
+        id: rockIdCounter++,
+        img,
+        startX,
+        startY,
+        endX,
+        endY,
+        duration: 3 + Math.random() * 4,
+        delay: 0,
+        rotation: Math.random() * 720 - 360,
+        size: 40 + Math.random() * 100,
+      };
+
+      setRocks((prev) => [...prev.slice(-4), rock]);
+
+      // Screen shake when rock gets close
+      setTimeout(() => {
+        setShake(true);
+        setTimeout(() => setShake(false), 300);
+      }, (rock.duration * 0.7) * 1000);
+    };
+
+    // Initial delay then periodic
+    const firstTimeout = setTimeout(spawnRock, 2000);
+    const interval = setInterval(spawnRock, 4000 + Math.random() * 3000);
+
+    return () => {
+      clearTimeout(firstTimeout);
+      clearInterval(interval);
+    };
+  }, []);
+
+  // Canvas starfield + golden fire particles
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -23,25 +103,15 @@ const Starfield = () => {
     }
     let stars: Star[] = [];
 
-    // --- Space bodies: meteors & comets ---
-    interface SpaceBody {
+    // Fire/ember particles
+    interface Ember {
       x: number; y: number;
       vx: number; vy: number;
+      life: number; maxLife: number;
       size: number;
-      tailLength: number;
-      life: number;
-      maxLife: number;
-      type: "meteor" | "comet";
-      color: { r: number; g: number; b: number };
-      rotation: number;
-      tumble: number;
-      fragments: { ox: number; oy: number; size: number; delay: number }[];
+      r: number; g: number; b: number;
     }
-    let bodies: SpaceBody[] = [];
-    let bodyTimer = 0;
-    const BODY_INTERVAL_MIN = 200; // frames between spawns
-    const BODY_INTERVAL_MAX = 500;
-    let nextBodyAt = BODY_INTERVAL_MIN + Math.random() * (BODY_INTERVAL_MAX - BODY_INTERVAL_MIN);
+    let embers: Ember[] = [];
 
     const resize = () => {
       canvas.width = canvas.offsetWidth * window.devicePixelRatio;
@@ -59,135 +129,21 @@ const Starfield = () => {
       };
     };
 
-    const makeBody = (): SpaceBody => {
-      const isComet = Math.random() > 0.6;
-      const side = Math.floor(Math.random() * 4);
-      let x: number, y: number, vx: number, vy: number;
-      const spd = 1.5 + Math.random() * 3;
-
-      // Spawn from edges with angled trajectories
-      switch (side) {
-        case 0: // top
-          x = Math.random() * canvas.width;
-          y = -30;
-          vx = (Math.random() - 0.5) * spd * 2;
-          vy = spd;
-          break;
-        case 1: // right
-          x = canvas.width + 30;
-          y = Math.random() * canvas.height;
-          vx = -spd;
-          vy = (Math.random() - 0.5) * spd * 2;
-          break;
-        case 2: // bottom
-          x = Math.random() * canvas.width;
-          y = canvas.height + 30;
-          vx = (Math.random() - 0.5) * spd * 2;
-          vy = -spd;
-          break;
-        default: // left
-          x = -30;
-          y = Math.random() * canvas.height;
-          vx = spd;
-          vy = (Math.random() - 0.5) * spd * 2;
-          break;
-      }
-
-      const maxLife = 180 + Math.random() * 200;
-      const size = isComet ? 3 + Math.random() * 5 : 2 + Math.random() * 3;
-
-      // Rocky fragments for meteors
-      const fragments = isComet ? [] : Array.from({ length: 3 + Math.floor(Math.random() * 4) }, () => ({
-        ox: (Math.random() - 0.5) * size * 2,
-        oy: (Math.random() - 0.5) * size * 2,
-        size: 0.5 + Math.random() * 1.5,
-        delay: Math.random() * 0.3,
-      }));
-
-      return {
-        x, y, vx, vy, size,
-        tailLength: isComet ? 60 + Math.random() * 80 : 20 + Math.random() * 30,
-        life: 0, maxLife,
-        type: isComet ? "comet" : "meteor",
-        color: isComet
-          ? { r: 100 + Math.random() * 80, g: 180 + Math.random() * 50, b: 220 + Math.random() * 35 }
-          : { r: 200 + Math.random() * 55, g: 120 + Math.random() * 80, b: 40 + Math.random() * 40 },
-        rotation: Math.random() * Math.PI * 2,
-        tumble: (Math.random() - 0.5) * 0.08,
-        fragments,
-      };
-    };
-
-    const drawBody = (b: SpaceBody) => {
-      const progress = b.life / b.maxLife;
-      // Fade in first 15%, fade out last 20%
-      const fade = progress < 0.15 ? progress / 0.15 : progress > 0.8 ? (1 - progress) / 0.2 : 1;
-      const alpha = Math.max(0, Math.min(1, fade));
-
-      if (alpha <= 0) return;
-
-      const { r, g, b: bl } = b.color;
-
-      // Draw tail
-      const tailSteps = 20;
-      for (let i = 0; i < tailSteps; i++) {
-        const t = i / tailSteps;
-        const tx = b.x - b.vx * t * b.tailLength;
-        const ty = b.y - b.vy * t * b.tailLength;
-        const ta = alpha * (1 - t) * 0.5;
-        const ts = b.size * (1 - t * 0.7);
-
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(${r}, ${g}, ${bl}, ${ta})`;
-        ctx.arc(tx, ty, ts, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      if (b.type === "comet") {
-        // Glowing coma
-        const glow = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.size * 4);
-        glow.addColorStop(0, `rgba(${r + 60}, ${g + 40}, ${bl}, ${alpha * 0.4})`);
-        glow.addColorStop(0.5, `rgba(${r}, ${g}, ${bl}, ${alpha * 0.1})`);
-        glow.addColorStop(1, "transparent");
-        ctx.fillStyle = glow;
-        ctx.fillRect(b.x - b.size * 4, b.y - b.size * 4, b.size * 8, b.size * 8);
-
-        // Bright nucleus
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(255, 255, 240, ${alpha * 0.9})`;
-        ctx.arc(b.x, b.y, b.size * 0.6, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        // Meteor: irregular rocky body
-        ctx.save();
-        ctx.translate(b.x, b.y);
-        ctx.rotate(b.rotation);
-
-        // Main rock
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(${r}, ${g}, ${bl}, ${alpha * 0.9})`;
-        ctx.ellipse(0, 0, b.size, b.size * 0.6, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Hot glow edge
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(255, 200, 80, ${alpha * 0.5})`;
-        ctx.ellipse(b.size * 0.3, 0, b.size * 0.5, b.size * 0.3, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Flying fragments with delay
-        for (const frag of b.fragments) {
-          const fragProgress = Math.max(0, progress - frag.delay);
-          if (fragProgress <= 0) continue;
-          const fragAlpha = alpha * Math.min(fragProgress * 5, 1) * 0.7;
-          const spread = fragProgress * 15;
-          ctx.beginPath();
-          ctx.fillStyle = `rgba(${r}, ${g + 30}, ${bl + 20}, ${fragAlpha})`;
-          ctx.arc(frag.ox + frag.ox * spread, frag.oy + frag.oy * spread, frag.size, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.restore();
+    // Spawn golden fire embers continuously
+    const spawnEmbers = (cx: number, cy: number) => {
+      for (let i = 0; i < 3; i++) {
+        embers.push({
+          x: cx * (0.4 + Math.random() * 0.2),
+          y: cy * (0.4 + Math.random() * 0.2),
+          vx: (Math.random() - 0.5) * 4,
+          vy: (Math.random() - 0.5) * 4 - 1,
+          life: 0,
+          maxLife: 30 + Math.random() * 40,
+          size: 1 + Math.random() * 3,
+          r: 255,
+          g: 150 + Math.random() * 80,
+          b: Math.random() * 50,
+        });
       }
     };
 
@@ -197,7 +153,6 @@ const Starfield = () => {
     };
 
     const draw = () => {
-      // Periodic thrust bursts
       burstTimer += 1;
       if (burstTimer > 180 + Math.random() * 120) {
         targetSpeed = MAX_SPEED;
@@ -206,7 +161,6 @@ const Starfield = () => {
       }
       speed += (targetSpeed - speed) * 0.04;
 
-      // Motion blur trail
       const blurAlpha = speed > 6 ? 0.08 : 0.15;
       ctx.fillStyle = `rgba(0,0,0,${blurAlpha})`;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -214,18 +168,29 @@ const Starfield = () => {
       const cx = canvas.width / 2;
       const cy = canvas.height / 2;
 
+      // Subtle Earth glow in deep background
+      const earthGlow = ctx.createRadialGradient(
+        cx * 1.3, cy * 1.4, 0,
+        cx * 1.3, cy * 1.4, cx * 0.5
+      );
+      earthGlow.addColorStop(0, "rgba(40, 80, 160, 0.015)");
+      earthGlow.addColorStop(0.4, "rgba(30, 100, 140, 0.008)");
+      earthGlow.addColorStop(1, "transparent");
+      ctx.fillStyle = earthGlow;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
       // Warp ring glow during burst
       if (speed > 6) {
         const intensity = Math.min((speed - 6) / 12, 1);
         const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, cx * 0.6);
-        gradient.addColorStop(0, `rgba(255, 215, 0, ${intensity * 0.03})`);
-        gradient.addColorStop(0.5, `rgba(255, 180, 50, ${intensity * 0.015})`);
+        gradient.addColorStop(0, `rgba(255, 215, 0, ${intensity * 0.04})`);
+        gradient.addColorStop(0.3, `rgba(255, 160, 20, ${intensity * 0.02})`);
         gradient.addColorStop(1, "transparent");
         ctx.fillStyle = gradient;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
       }
 
-      // Draw stars
+      // Stars
       for (const star of stars) {
         star.pz = star.z;
         star.z -= speed * star.trail;
@@ -242,7 +207,6 @@ const Starfield = () => {
         const life = 1 - star.z / canvas.width;
         const size = Math.max(0, life * 3);
         const a = life * star.brightness;
-
         const streakFactor = Math.min(speed / BASE_SPEED, 6);
 
         const r = 255;
@@ -265,31 +229,39 @@ const Starfield = () => {
         ctx.fill();
       }
 
-      // Spawn space bodies with staggered timing
-      bodyTimer += 1;
-      if (bodyTimer >= nextBodyAt) {
-        bodies.push(makeBody());
-        bodyTimer = 0;
-        nextBodyAt = BODY_INTERVAL_MIN + Math.random() * (BODY_INTERVAL_MAX - BODY_INTERVAL_MIN);
+      // Spawn golden fire embers near center
+      if (Math.random() > 0.6) {
+        spawnEmbers(canvas.width, canvas.height);
       }
 
-      // Update and draw space bodies
-      for (let i = bodies.length - 1; i >= 0; i--) {
-        const b = bodies[i];
-        b.life += 1;
-        b.x += b.vx;
-        b.y += b.vy;
-        b.rotation += b.tumble;
+      // Update & draw embers (golden fire particles)
+      for (let i = embers.length - 1; i >= 0; i--) {
+        const e = embers[i];
+        e.life += 1;
+        e.x += e.vx;
+        e.y += e.vy;
+        e.vy -= 0.03; // slight upward drift
 
-        // Remove expired or off-screen
-        if (b.life > b.maxLife ||
-            b.x < -100 || b.x > canvas.width + 100 ||
-            b.y < -100 || b.y > canvas.height + 100) {
-          bodies.splice(i, 1);
+        if (e.life > e.maxLife) {
+          embers.splice(i, 1);
           continue;
         }
 
-        drawBody(b);
+        const prog = e.life / e.maxLife;
+        const alpha = (1 - prog) * 0.6;
+        const s = e.size * (1 - prog * 0.5);
+
+        // Fire glow
+        const glow = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, s * 3);
+        glow.addColorStop(0, `rgba(${e.r}, ${e.g}, ${e.b}, ${alpha * 0.3})`);
+        glow.addColorStop(1, "transparent");
+        ctx.fillStyle = glow;
+        ctx.fillRect(e.x - s * 3, e.y - s * 3, s * 6, s * 6);
+
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(${e.r}, ${e.g}, ${e.b}, ${alpha})`;
+        ctx.arc(e.x, e.y, s, 0, Math.PI * 2);
+        ctx.fill();
       }
 
       animId = requestAnimationFrame(draw);
@@ -306,11 +278,101 @@ const Starfield = () => {
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 h-full w-full"
-      style={{ opacity: 0.5 }}
-    />
+    <div
+      ref={containerRef}
+      className="absolute inset-0 h-full w-full overflow-hidden"
+      style={{
+        transform: shake ? `translate(${Math.random() * 6 - 3}px, ${Math.random() * 6 - 3}px)` : "none",
+        transition: shake ? "none" : "transform 0.2s ease-out",
+      }}
+    >
+      {/* Starfield canvas */}
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 h-full w-full"
+        style={{ opacity: 0.55 }}
+      />
+
+      {/* Flying asteroid images */}
+      <AnimatePresence>
+        {rocks.map((rock) => (
+          <motion.div
+            key={rock.id}
+            className="pointer-events-none absolute"
+            initial={{
+              left: `${rock.startX}%`,
+              top: `${rock.startY}%`,
+              scale: 0.1,
+              opacity: 0,
+              rotate: 0,
+            }}
+            animate={{
+              left: `${rock.endX}%`,
+              top: `${rock.endY}%`,
+              scale: [0.1, 0.4, 1.2, 2.5],
+              opacity: [0, 0.7, 0.9, 0],
+              rotate: rock.rotation,
+            }}
+            exit={{ opacity: 0 }}
+            transition={{
+              duration: rock.duration,
+              ease: "easeIn",
+            }}
+            style={{
+              width: rock.size,
+              height: rock.size,
+            }}
+          >
+            {/* Golden fire glow behind asteroid */}
+            <div
+              className="absolute inset-0 rounded-full"
+              style={{
+                background: "radial-gradient(circle, rgba(255,180,30,0.5) 0%, rgba(255,100,0,0.3) 40%, transparent 70%)",
+                transform: "scale(2.5)",
+                filter: "blur(8px)",
+              }}
+            />
+            {/* Hot rim glow */}
+            <div
+              className="absolute inset-0 rounded-full"
+              style={{
+                background: "radial-gradient(circle, rgba(255,220,100,0.4) 0%, rgba(255,160,0,0.2) 50%, transparent 70%)",
+                transform: "scale(1.8)",
+                filter: "blur(4px)",
+              }}
+            />
+            {/* Asteroid image */}
+            <img
+              src={rock.img}
+              alt=""
+              className="h-full w-full rounded-full object-cover"
+              style={{
+                filter: "brightness(1.2) contrast(1.3)",
+                boxShadow: "0 0 30px 10px rgba(255,150,0,0.4), 0 0 60px 20px rgba(255,100,0,0.2), inset 0 0 20px rgba(255,200,50,0.3)",
+              }}
+            />
+            {/* Front heat shield glow */}
+            <div
+              className="absolute inset-0 rounded-full"
+              style={{
+                background: "linear-gradient(135deg, rgba(255,200,50,0.3) 0%, transparent 50%)",
+              }}
+            />
+          </motion.div>
+        ))}
+      </AnimatePresence>
+
+      {/* Impact flash overlay */}
+      {shake && (
+        <div
+          className="absolute inset-0 z-20"
+          style={{
+            background: "radial-gradient(circle at center, rgba(255,200,50,0.15) 0%, transparent 60%)",
+            animation: "pulse 0.3s ease-out",
+          }}
+        />
+      )}
+    </div>
   );
 };
 
