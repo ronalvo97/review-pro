@@ -10,7 +10,7 @@ const ModuleHighlight = ({ title, items }: ModuleHighlightProps) => {
       <ul className="space-y-3">
         {items.map((item, i) => (
           <li key={i} className="relative pl-6 text-foreground/90">
-            <span className="absolute left-0 font-bold text-primary">▸</span>
+            <span className="absolute left-0 font-bold text-accent">▸</span>
             {item}
           </li>
         ))}

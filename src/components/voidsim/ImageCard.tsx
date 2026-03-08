@@ -21,9 +21,9 @@ const ImageCard = ({ src, alt, caption }: ImageCardProps) => {
         loading="lazy"
         width={800}
         height={450}
-        className="w-full rounded-xl object-cover shadow-lg shadow-primary/10"
+        className="w-full rounded-xl object-cover shadow-lg shadow-accent/10"
       />
-      <figcaption className="mt-4 text-center text-sm font-medium italic text-primary">
+      <figcaption className="mt-4 text-center text-sm font-medium italic text-accent">
         {caption}
       </figcaption>
     </motion.figure>
