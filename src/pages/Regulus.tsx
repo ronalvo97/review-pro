@@ -138,6 +138,8 @@ const Regulus = () => {
         <RegulusScene />
       </Suspense>
 
+      <RegulusStickyNav />
+
       <div className="relative z-10">
         <RegulusHero />
 
