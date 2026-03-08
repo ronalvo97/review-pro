@@ -30,7 +30,7 @@ const StickyNav = () => {
   }, []);
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-lg">
+    <nav className="fixed left-0 right-0 top-12 z-50 border-b border-border bg-background/90 backdrop-blur-lg">
       <div className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-5 py-3">
         {sections.map(({ id, label }) => (
           <a
