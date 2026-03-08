@@ -5,8 +5,8 @@ import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { to: "/", label: "HOME" },
-  { to: "/regulus", label: "REGULUS" },
   { to: "/voidsim", label: "VOIDSIM" },
+  { to: "/regulus", label: "REGULUS" },
 ];
 
 const SiteNav = () => {
