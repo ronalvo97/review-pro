@@ -325,37 +325,27 @@ const Starfield = () => {
           >
             {/* Golden fire glow behind asteroid */}
             <div
-              className="absolute inset-0 rounded-full"
+              className="absolute inset-0"
               style={{
-                background: "radial-gradient(circle, rgba(255,180,30,0.5) 0%, rgba(255,100,0,0.3) 40%, transparent 70%)",
+                background: "radial-gradient(ellipse 60% 80%, rgba(255,180,30,0.5) 0%, rgba(255,100,0,0.3) 40%, transparent 70%)",
                 transform: "scale(2.5)",
-                filter: "blur(8px)",
+                filter: "blur(10px)",
               }}
             />
-            {/* Hot rim glow */}
-            <div
-              className="absolute inset-0 rounded-full"
-              style={{
-                background: "radial-gradient(circle, rgba(255,220,100,0.4) 0%, rgba(255,160,0,0.2) 50%, transparent 70%)",
-                transform: "scale(1.8)",
-                filter: "blur(4px)",
-              }}
-            />
-            {/* Asteroid image */}
+            {/* Asteroid image — irregular, no rounding */}
             <img
               src={rock.img}
               alt=""
-              className="h-full w-full rounded-full object-cover"
+              className="h-full w-full object-contain drop-shadow-[0_0_20px_rgba(255,150,0,0.5)]"
               style={{
                 filter: "brightness(1.2) contrast(1.3)",
-                boxShadow: "0 0 30px 10px rgba(255,150,0,0.4), 0 0 60px 20px rgba(255,100,0,0.2), inset 0 0 20px rgba(255,200,50,0.3)",
               }}
             />
             {/* Front heat shield glow */}
             <div
-              className="absolute inset-0 rounded-full"
+              className="absolute inset-0"
               style={{
-                background: "linear-gradient(135deg, rgba(255,200,50,0.3) 0%, transparent 50%)",
+                background: "linear-gradient(135deg, rgba(255,200,50,0.25) 0%, transparent 50%)",
               }}
             />
           </motion.div>
