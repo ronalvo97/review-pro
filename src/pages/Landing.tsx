@@ -30,7 +30,7 @@ const Landing = () => {
   return (
     <div className="scanline-overlay relative min-h-screen overflow-hidden bg-regulus-surface font-share-tech">
       {/* Hero Section */}
-      <section className="relative flex min-h-screen flex-col items-center justify-center">
+      <section className="relative flex min-h-screen flex-col items-center justify-center pt-16">
         {/* Background */}
         <div className="absolute inset-0 opacity-[0.07]">
           <img src={chipExploded} alt="" className="h-full w-full object-cover" />
