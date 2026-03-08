@@ -5,6 +5,7 @@ import RegulusSection, { SectionTitle } from "@/components/regulus/RegulusSectio
 import ChipCard from "@/components/regulus/ChipCard";
 import CasimirCalculator from "@/components/regulus/CasimirCalculator";
 import AppTile from "@/components/regulus/AppTile";
+import ModuleShowcase from "@/components/regulus/ModuleShowcase";
 import FAQSection from "@/components/regulus/FAQSection";
 import FounderSection from "@/components/regulus/FounderSection";
 import WaitlistSection from "@/components/regulus/WaitlistSection";
@@ -165,6 +166,12 @@ const Regulus = () => {
         {/* Calculator */}
         <RegulusSection id="calculator" glass={false}>
           <CasimirCalculator />
+        </RegulusSection>
+
+        {/* Physics Modules */}
+        <RegulusSection id="modules">
+          <SectionTitle>PHYSICS MODULES</SectionTitle>
+          <ModuleShowcase />
         </RegulusSection>
 
         {/* Deployment */}
