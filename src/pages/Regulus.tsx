@@ -5,14 +5,21 @@ import RegulusSection, { SectionTitle } from "@/components/regulus/RegulusSectio
 import ChipCard from "@/components/regulus/ChipCard";
 import CasimirCalculator from "@/components/regulus/CasimirCalculator";
 import AppTile from "@/components/regulus/AppTile";
+import FAQSection from "@/components/regulus/FAQSection";
+import FounderSection from "@/components/regulus/FounderSection";
+import WaitlistSection from "@/components/regulus/WaitlistSection";
 import RegulusFooter from "@/components/regulus/RegulusFooter";
+import { useCountUp } from "@/hooks/useCountUp";
+import chipLayer1 from "@/assets/chip-layer-1.jpg";
+import chipRegulus2 from "@/assets/chip-regulus-2.jpg";
+import chipRegulus3 from "@/assets/chip-regulus-3.jpg";
 
 const CHIPS = [
   {
     name: "REGULUS I",
     subtitle: "STATION KEEPER",
     description:
-      "180nm BCD silicon. Gradient Menger sponge fractal geometry with MEMS comb actuators driven at 100V. The fractal capacitance of 1.2 µF resonates with sub-picoHenry trace inductance at 10 GHz, generating 24.5 kV internal reactive fields that couple to quantum vacuum fluctuations.",
+      "180nm BCD silicon. Gradient Menger sponge fractal geometry with MEMS comb actuators driven at 100V. The fractal capacitance of 1.2 µF resonates with sub-picoHenry trace inductance at 10 GHz, generating 24.5 kV internal reactive fields that couple to quantum vacuum fluctuations. Designed for foundry tape-out on standard CMOS lines.",
     specs: [
       { label: "Process", value: "180nm BCD" },
       { label: "Material", value: "Strained Silicon" },
@@ -23,12 +30,13 @@ const CHIPS = [
     ],
     status: "fab" as const,
     statusLabel: "FABRICATION READY",
+    image: chipLayer1,
   },
   {
     name: "REGULUS II",
     subtitle: "ORBITAL HAULER",
     description:
-      "14nm Nanoimprint Lithography on Si₃N₄ ceramic with Mo electrodes. TPMS gyroid geometry creates omnidirectional Casimir cavities. Phonon-photon coupling converts waste heat directly into mechanical thrust — the chip gets colder as it accelerates.",
+      "14nm Nanoimprint Lithography on Si₃N₄ ceramic with Mo electrodes. TPMS gyroid geometry creates omnidirectional Casimir cavities. Phonon-photon coupling converts waste heat directly into mechanical thrust — the chip gets colder as it accelerates. Acoustic bandgap materials trap and rectify thermal noise.",
     specs: [
       { label: "Process", value: "14nm NIL" },
       { label: "Material", value: "Si₃N₄ + Mo" },
@@ -39,12 +47,13 @@ const CHIPS = [
     ],
     status: "dev" as const,
     statusLabel: "IN DEVELOPMENT",
+    image: chipRegulus2,
   },
   {
     name: "REGULUS III",
     subtitle: "METRIC DRIVE",
     description:
-      "5nm Atomic Layer Deposition on Lithium Niobate. Chiral Apollonian gasket geometry with Pockels effect modulation at Petahertz frequencies. Applied voltage shifts the crystal refractive index, creating an effective mirror oscillating at near-light speed.",
+      "5nm Atomic Layer Deposition on Lithium Niobate. Chiral Apollonian gasket geometry with Pockels effect modulation at Petahertz frequencies. Applied voltage shifts the crystal refractive index, creating an effective mirror oscillating at near-light speed without physical motion. Broadband zero-point field harvesting.",
     specs: [
       { label: "Process", value: "5nm ALD" },
       { label: "Material", value: "Thin-Film LiNbO₃" },
@@ -55,6 +64,7 @@ const CHIPS = [
     ],
     status: "restricted" as const,
     statusLabel: "RESTRICTED",
+    image: chipRegulus3,
   },
 ];
 
@@ -103,15 +113,44 @@ const APPLICATIONS = [
   },
 ];
 
+function AnimatedStat({ end, suffix, label }: { end: number; suffix: string; label: string }) {
+  const { count, ref } = useCountUp(end, 2000);
+  return (
+    <div ref={ref} className="text-center">
+      <div className="font-orbitron text-2xl font-bold text-regulus-gold md:text-3xl">
+        {count}
+        {suffix}
+      </div>
+      <div className="mt-1 font-share-tech text-[0.65em] uppercase tracking-[0.15em] text-regulus-text-dim">
+        {label}
+      </div>
+    </div>
+  );
+}
+
 const Regulus = () => {
   return (
-    <div className="scanline-overlay regulus-bg relative min-h-screen overflow-x-hidden font-share-tech">
+    <div className="scanline-overlay regulus-bg relative min-h-screen overflow-x-hidden pt-12 font-share-tech">
       <Suspense fallback={<div className="fixed inset-0 bg-regulus-surface" />}>
         <RegulusScene />
       </Suspense>
 
       <div className="relative z-10">
         <RegulusHero />
+
+        {/* Animated Stats */}
+        <div className="relative z-10 border-y border-regulus-gold/10 bg-[rgba(10,10,10,0.4)] backdrop-blur-md">
+          <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-8 px-5 py-10 md:gap-16 md:py-14">
+            <AnimatedStat end={5} suffix=" µN" label="Per Chip Thrust" />
+            <div className="text-center">
+              <div className="font-orbitron text-2xl font-bold text-regulus-gold md:text-3xl">∞</div>
+              <div className="mt-1 font-share-tech text-[0.65em] uppercase tracking-[0.15em] text-regulus-text-dim">ISP</div>
+            </div>
+            <AnimatedStat end={180} suffix="nm" label="BCD Process" />
+            <AnimatedStat end={10} suffix=" GHz" label="Drive Frequency" />
+            <AnimatedStat end={10000} suffix="" label="Quality Factor" />
+          </div>
+        </div>
 
         {/* Architecture */}
         <RegulusSection id="architecture">
@@ -136,6 +175,23 @@ const Regulus = () => {
               <AppTile key={app.name} {...app} index={i} />
             ))}
           </div>
+        </RegulusSection>
+
+        {/* FAQ */}
+        <RegulusSection>
+          <SectionTitle>FREQUENTLY ASKED</SectionTitle>
+          <FAQSection />
+        </RegulusSection>
+
+        {/* Founder */}
+        <RegulusSection>
+          <SectionTitle>FOUNDER</SectionTitle>
+          <FounderSection />
+        </RegulusSection>
+
+        {/* Waitlist */}
+        <RegulusSection>
+          <WaitlistSection />
         </RegulusSection>
 
         <RegulusFooter />
