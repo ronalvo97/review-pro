@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import HeroSection from "@/components/voidsim/HeroSection";
 import StickyNav from "@/components/voidsim/StickyNav";
 import AnimatedSection from "@/components/voidsim/AnimatedSection";
@@ -204,11 +205,32 @@ const Index = () => {
             <span className="font-mono text-accent">starbreaker_v3</span>. Each is a complete tape-out-ready layout.
           </p>
 
-          <ImageCard
-            src={imgLoadGds}
-            alt="GDS file browser showing 13 Regulus chip variants across three generations"
-            caption="Load GDSII dialog — 13 chip variants across Regulus I, II, and III generations, sizes from 1 KB to 2,556 KB"
-          />
+          <motion.figure
+            initial={{ opacity: 0, scale: 0.97 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.5 }}
+            className="surface-card my-10 overflow-hidden rounded-2xl p-5"
+          >
+            <div className="relative w-full overflow-hidden rounded-xl">
+              <img
+                src={imgLoadGds}
+                alt="GDS file browser showing 13 Regulus chip variants across three generations"
+                loading="lazy"
+                width={800}
+                height={450}
+                className="w-full object-cover shadow-lg shadow-accent/10"
+              />
+              {/* Blur overlay on the Date Modified column (~right 25-50% area) */}
+              <div
+                className="absolute inset-y-0"
+                style={{ left: "50%", right: "15%", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)" }}
+              />
+            </div>
+            <figcaption className="mt-4 text-center text-sm font-medium italic text-accent">
+              Load GDSII dialog — 13 chip variants across Regulus I, II, and III generations, sizes from 1 KB to 2,556 KB
+            </figcaption>
+          </motion.figure>
 
           <p className="mb-6 leading-relaxed text-foreground/85">
             When <span className="font-mono text-accent">regulus_I_darkstar_v3.gds</span> loads, VoidSim parses

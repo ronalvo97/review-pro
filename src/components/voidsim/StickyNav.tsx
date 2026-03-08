@@ -17,18 +17,18 @@ const StickyNav = () => {
   const rafRef = useRef(0);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.find((e) => e.isIntersecting);
-        if (visible) setActive(visible.target.id);
-      },
-      { rootMargin: "-30% 0px -60% 0px" }
-    );
-
-    sections.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+    const updateActive = () => {
+      const scrollY = window.scrollY;
+      const offset = window.innerHeight * 0.35;
+      let currentId = "";
+      for (const { id } of sections) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop - offset <= scrollY) {
+          currentId = id;
+        }
+      }
+      if (currentId) setActive(currentId);
+    };
 
     const onScroll = () => {
       cancelAnimationFrame(rafRef.current);
@@ -36,6 +36,7 @@ const StickyNav = () => {
         const scrollTop = window.scrollY;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         setThrust(docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0);
+        updateActive();
       });
     };
 
@@ -43,7 +44,6 @@ const StickyNav = () => {
     onScroll();
 
     return () => {
-      observer.disconnect();
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(rafRef.current);
     };
