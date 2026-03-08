@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import HeroSection from "@/components/voidsim/HeroSection";
 import StickyNav from "@/components/voidsim/StickyNav";
 import AnimatedSection from "@/components/voidsim/AnimatedSection";
