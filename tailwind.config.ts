@@ -53,6 +53,19 @@ export default {
           surface: "hsl(var(--voidsim-surface))",
           "surface-hover": "hsl(var(--voidsim-surface-hover))",
         },
+        regulus: {
+          gold: "hsl(var(--regulus-gold))",
+          "gold-dim": "hsl(var(--regulus-gold-dim))",
+          "gold-bright": "hsl(var(--regulus-gold-bright))",
+          copper: "hsl(var(--regulus-copper))",
+          "copper-trace": "hsl(var(--regulus-copper-trace))",
+          substrate: "hsl(var(--regulus-substrate))",
+          surface: "hsl(var(--regulus-surface))",
+          text: "hsl(var(--regulus-text))",
+          "text-dim": "hsl(var(--regulus-text-dim))",
+          resist: "hsl(var(--regulus-resist))",
+          via: "hsl(var(--regulus-via))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -67,6 +80,8 @@ export default {
       fontFamily: {
         display: ["'Space Grotesk'", "system-ui", "sans-serif"],
         mono: ["'JetBrains Mono'", "monospace"],
+        orbitron: ["'Orbitron'", "monospace"],
+        "share-tech": ["'Share Tech Mono'", "'Consolas'", "monospace"],
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -75,25 +90,32 @@ export default {
       },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        "fade-in": {
+          "0%": { opacity: "0", transform: "translateY(10px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        "scale-in": {
+          "0%": { transform: "scale(0.95)", opacity: "0" },
+          "100%": { transform: "scale(1)", opacity: "1" },
+        },
+        "slide-in-right": {
+          "0%": { transform: "translateX(100%)" },
+          "100%": { transform: "translateX(0)" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-in": "fade-in 0.3s ease-out",
+        "scale-in": "scale-in 0.2s ease-out",
+        "slide-in-right": "slide-in-right 0.3s ease-out",
       },
     },
   },

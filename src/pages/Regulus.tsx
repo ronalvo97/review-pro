@@ -1,0 +1,147 @@
+import { Suspense } from "react";
+import RegulusScene from "@/components/regulus/RegulusScene";
+import RegulusHero from "@/components/regulus/RegulusHero";
+import RegulusSection, { SectionTitle } from "@/components/regulus/RegulusSection";
+import ChipCard from "@/components/regulus/ChipCard";
+import CasimirCalculator from "@/components/regulus/CasimirCalculator";
+import AppTile from "@/components/regulus/AppTile";
+import RegulusFooter from "@/components/regulus/RegulusFooter";
+
+const CHIPS = [
+  {
+    name: "REGULUS I",
+    subtitle: "STATION KEEPER",
+    description:
+      "180nm BCD silicon. Gradient Menger sponge fractal geometry with MEMS comb actuators driven at 100V. The fractal capacitance of 1.2 µF resonates with sub-picoHenry trace inductance at 10 GHz, generating 24.5 kV internal reactive fields that couple to quantum vacuum fluctuations.",
+    specs: [
+      { label: "Process", value: "180nm BCD" },
+      { label: "Material", value: "Strained Silicon" },
+      { label: "Thrust", value: "5 µN / chip" },
+      { label: "Drive", value: "50V–100V HV" },
+      { label: "Mechanism", value: "Static Casimir + MEMS" },
+      { label: "Package", value: "5mm QFN / BGA Tile" },
+    ],
+    status: "fab" as const,
+    statusLabel: "FABRICATION READY",
+  },
+  {
+    name: "REGULUS II",
+    subtitle: "ORBITAL HAULER",
+    description:
+      "14nm Nanoimprint Lithography on Si₃N₄ ceramic with Mo electrodes. TPMS gyroid geometry creates omnidirectional Casimir cavities. Phonon-photon coupling converts waste heat directly into mechanical thrust — the chip gets colder as it accelerates.",
+    specs: [
+      { label: "Process", value: "14nm NIL" },
+      { label: "Material", value: "Si₃N₄ + Mo" },
+      { label: "Thrust", value: "mN range" },
+      { label: "Actuation", value: "Piezo-Photonic Gyroid" },
+      { label: "Mechanism", value: "Dynamic Casimir + Phononic" },
+      { label: "Thermal", value: "Endothermic (cools)" },
+    ],
+    status: "dev" as const,
+    statusLabel: "IN DEVELOPMENT",
+  },
+  {
+    name: "REGULUS III",
+    subtitle: "METRIC DRIVE",
+    description:
+      "5nm Atomic Layer Deposition on Lithium Niobate. Chiral Apollonian gasket geometry with Pockels effect modulation at Petahertz frequencies. Applied voltage shifts the crystal refractive index, creating an effective mirror oscillating at near-light speed.",
+    specs: [
+      { label: "Process", value: "5nm ALD" },
+      { label: "Material", value: "Thin-Film LiNbO₃" },
+      { label: "Thrust", value: "N–kN range" },
+      { label: "Drive", value: "Voltage Field (Zero Current)" },
+      { label: "Mechanism", value: "Pockels + DCE (PHz)" },
+      { label: "Coupling", value: "> Schwinger Limit" },
+    ],
+    status: "restricted" as const,
+    statusLabel: "RESTRICTED",
+  },
+];
+
+const APPLICATIONS = [
+  {
+    tier: "REGULUS I CLASS",
+    name: "Orbital Station-Keeping",
+    description:
+      "A 100-chip BGA tile produces 500 µN of continuous drag compensation without propellant mass. Satellites maintain orbit indefinitely on solar power alone.",
+    metric: "DELTA-V: UNLIMITED • ISP: ∞",
+  },
+  {
+    tier: "REGULUS I CLASS",
+    name: "Constellation Maintenance",
+    description:
+      "Each satellite in a 10,000-unit constellation carries a single Regulus tile. Autonomous drag makeup eliminates the 3-year replacement cycle.",
+    metric: "REPLACEMENT COST: $0 • LIFESPAN: STRUCTURAL",
+  },
+  {
+    tier: "REGULUS II CLASS",
+    name: "Deep Space Transfer",
+    description:
+      "Millinewton-class thrust from gyroid arrays enables continuous acceleration trajectories. A 10-panel spacecraft reaches Mars transfer velocity in 14 days.",
+    metric: "MARS TRANSIT: 14 DAYS • FUEL MASS: 0 kg",
+  },
+  {
+    tier: "REGULUS II CLASS",
+    name: "Orbital Manufacturing",
+    description:
+      "Space factories require continuous position correction against atmospheric drag and solar radiation pressure. Regulus II arrays provide persistent millinewton-level thrust.",
+    metric: "CORRECTION: CONTINUOUS • DOWNTIME: ZERO",
+  },
+  {
+    tier: "REGULUS III CLASS",
+    name: "Interplanetary Cargo",
+    description:
+      "Kilonewton-scale thrust from chiral LiNbO₃ arrays moves tonnage between planetary bodies without chemical propellant.",
+    metric: "THRUST: kN CLASS • MECHANISM: DCE + POCKELS",
+  },
+  {
+    tier: "REGULUS III CLASS",
+    name: "Gravitational Research",
+    description:
+      "Regulus III arrays operating near the Schwinger limit produce measurable spacetime metric perturbations. Laboratory-scale gravity gradient generation.",
+    metric: "FIELD: > 1.3×10¹⁸ V/m • REGIME: POST-SCHWINGER",
+  },
+];
+
+const Regulus = () => {
+  return (
+    <div className="scanline-overlay regulus-bg relative min-h-screen overflow-x-hidden font-share-tech">
+      <Suspense fallback={<div className="fixed inset-0 bg-regulus-surface" />}>
+        <RegulusScene />
+      </Suspense>
+
+      <div className="relative z-10">
+        <RegulusHero />
+
+        {/* Architecture */}
+        <RegulusSection id="architecture">
+          <SectionTitle>ARCHITECTURE</SectionTitle>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+            {CHIPS.map((chip, i) => (
+              <ChipCard key={chip.name} {...chip} index={i} />
+            ))}
+          </div>
+        </RegulusSection>
+
+        {/* Calculator */}
+        <RegulusSection id="calculator" glass={false}>
+          <CasimirCalculator />
+        </RegulusSection>
+
+        {/* Deployment */}
+        <RegulusSection>
+          <SectionTitle>DEPLOYMENT</SectionTitle>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {APPLICATIONS.map((app, i) => (
+              <AppTile key={app.name} {...app} index={i} />
+            ))}
+          </div>
+        </RegulusSection>
+
+        <RegulusFooter />
+      </div>
+    </div>
+  );
+};
+
+export default Regulus;
