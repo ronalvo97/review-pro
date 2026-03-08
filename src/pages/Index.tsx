@@ -202,13 +202,13 @@ const Index = () => {
             compilation, and real-time telemetry analysis. This is thrust-aware EDA in action — geometry becomes
             physics, layout becomes thrust vector, and polygons become propulsion.
           </p>
-          <div className="surface-card glow-shadow overflow-hidden rounded-2xl border-2 border-primary/30 p-6">
+          <div className="surface-card glow-shadow overflow-hidden rounded-2xl border-2 border-accent/20 p-6">
             <div className="flex aspect-video items-center justify-center rounded-xl bg-muted">
               <p className="text-sm text-muted-foreground">
                 Video: VoidSim — Thrust-Aware EDA Workflow
               </p>
             </div>
-            <p className="mt-5 text-center text-sm font-medium italic text-primary">
+            <p className="mt-5 text-center text-sm font-medium italic text-accent">
               Complete demonstration of VoidSim thrust-aware EDA workflow
             </p>
           </div>
@@ -216,10 +216,10 @@ const Index = () => {
       </main>
 
       {/* Footer — gold thread */}
-      <footer className="border-t border-regulus-gold/10 py-14 text-center">
+      <footer className="border-t border-accent/10 py-14 text-center">
         <Link
           to="/regulus"
-          className="mb-3 inline-block font-orbitron text-[0.6rem] tracking-[0.25em] text-regulus-gold/60 transition-colors hover:text-regulus-gold"
+          className="mb-3 inline-block font-orbitron text-[0.6rem] tracking-[0.25em] text-accent/60 transition-colors hover:text-accent"
         >
           KUNSTRIKE VOID
         </Link>
