@@ -212,21 +212,14 @@ const Index = () => {
             transition={{ duration: 0.5 }}
             className="surface-card my-10 overflow-hidden rounded-2xl p-5"
           >
-            <div className="relative w-full overflow-hidden rounded-xl">
-              <img
+            <img
                 src={imgLoadGds}
                 alt="GDS file browser showing 13 Regulus chip variants across three generations"
                 loading="lazy"
                 width={800}
                 height={450}
-                className="w-full object-cover shadow-lg shadow-accent/10"
+                className="w-full rounded-xl object-cover shadow-lg shadow-accent/10"
               />
-              {/* Blur overlay on the Date Modified column (~right 25-50% area) */}
-              <div
-                className="absolute inset-y-0"
-                style={{ left: "50%", right: "15%", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)" }}
-              />
-            </div>
             <figcaption className="mt-4 text-center text-sm font-medium italic text-accent">
               Load GDSII dialog — 13 chip variants across Regulus I, II, and III generations, sizes from 1 KB to 2,556 KB
             </figcaption>
