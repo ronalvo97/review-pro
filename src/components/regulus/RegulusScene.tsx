@@ -1,8 +1,6 @@
 import { useRef, useMemo, useEffect } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Float, MeshTransmissionMaterial } from "@react-three/drei";
-import { EffectComposer, Bloom, ChromaticAberration } from "@react-three/postprocessing";
-import { BlendFunction } from "postprocessing";
+import { Environment, Float } from "@react-three/drei";
 import * as THREE from "three";
 
 /* ─── Instanced Menger Sponge ─── */
@@ -87,7 +85,7 @@ function EnergyCore() {
     const t = clock.getElapsedTime();
     const s = 1.2 + Math.sin(t * 2) * 0.15;
     ref.current.scale.set(s, s, s);
-    (ref.current.material as THREE.MeshStandardMaterial).emissiveIntensity = 
+    (ref.current.material as THREE.MeshStandardMaterial).emissiveIntensity =
       2 + Math.sin(t * 3) * 0.8;
   });
 
@@ -131,7 +129,7 @@ function OrbitalRing({ radius, speed, tilt, thickness = 0.02 }: { radius: number
   );
 }
 
-/* ─── Particle Field (instanced for performance) ─── */
+/* ─── Particle Field ─── */
 function GoldParticles() {
   const ref = useRef<THREE.Points>(null);
   const count = 800;
@@ -139,7 +137,6 @@ function GoldParticles() {
   const positions = useMemo(() => {
     const pos = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      // Spherical distribution
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
       const r = 15 + Math.random() * 35;
@@ -180,7 +177,7 @@ function LightCone() {
 
   useFrame(({ clock }) => {
     if (!ref.current) return;
-    (ref.current.material as THREE.MeshBasicMaterial).opacity = 
+    (ref.current.material as THREE.MeshBasicMaterial).opacity =
       0.03 + Math.sin(clock.getElapsedTime() * 1.5) * 0.015;
   });
 
@@ -222,7 +219,6 @@ function Lights() {
         angle={0.3}
         penumbra={0.8}
         position={[0, 30, 0]}
-        target-position={[0, 0, 0]}
       />
     </>
   );
@@ -262,14 +258,12 @@ const RegulusScene = () => {
         <Lights />
         <CameraRig />
 
-        {/* Core structure */}
         <Float speed={0.8} rotationIntensity={0.1} floatIntensity={0.3}>
           <MengerSponge />
         </Float>
 
         <EnergyCore />
 
-        {/* Orbital rings */}
         <OrbitalRing radius={7} speed={0.3} tilt={0.4} thickness={0.03} />
         <OrbitalRing radius={9} speed={-0.2} tilt={-0.6} thickness={0.02} />
         <OrbitalRing radius={11.5} speed={0.15} tilt={1.2} thickness={0.015} />
@@ -277,24 +271,7 @@ const RegulusScene = () => {
         <LightCone />
         <GoldParticles />
 
-        {/* Environment for reflections */}
         <Environment preset="night" />
-
-        {/* Post-processing */}
-        <EffectComposer>
-          <Bloom
-            intensity={1.2}
-            luminanceThreshold={0.3}
-            luminanceSmoothing={0.9}
-            mipmapBlur
-          />
-          <ChromaticAberration
-            blendFunction={BlendFunction.NORMAL}
-            offset={new THREE.Vector2(0.0005, 0.0005)}
-            radialModulation={false}
-            modulationOffset={0}
-          />
-        </EffectComposer>
       </Canvas>
     </div>
   );
