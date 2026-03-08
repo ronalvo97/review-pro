@@ -4,43 +4,48 @@
 
 @layer base {
   :root {
+    /* VoidSim palette (blue) */
     --background: 0 0% 100%;
     --foreground: 0 0% 7%;
-
     --card: 210 20% 97%;
     --card-foreground: 0 0% 7%;
-
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 7%;
-
     --primary: 213 100% 50%;
     --primary-foreground: 0 0% 100%;
-
     --secondary: 210 40% 96%;
     --secondary-foreground: 0 0% 7%;
-
     --muted: 210 20% 96%;
     --muted-foreground: 0 0% 40%;
-
     --accent: 213 100% 56%;
     --accent-foreground: 0 0% 100%;
-
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-
     --border: 213 30% 90%;
     --input: 213 30% 90%;
     --ring: 213 100% 50%;
-
     --radius: 0.75rem;
 
-    /* Custom VoidSim tokens */
+    /* VoidSim tokens */
     --voidsim-glow: 213 100% 56%;
     --voidsim-deep: 213 100% 40%;
     --voidsim-surface: 210 25% 97%;
     --voidsim-surface-hover: 210 25% 94%;
     --voidsim-highlight: 213 100% 50% / 0.08;
     --voidsim-border: 213 100% 50% / 0.15;
+
+    /* Regulus palette (gold on dark) */
+    --regulus-gold: 51 100% 50%;
+    --regulus-gold-dim: 38 76% 38%;
+    --regulus-gold-bright: 50 100% 76%;
+    --regulus-copper: 29 52% 46%;
+    --regulus-copper-trace: 22 52% 63%;
+    --regulus-substrate: 0 0% 10%;
+    --regulus-surface: 0 0% 4%;
+    --regulus-text: 0 0% 83%;
+    --regulus-text-dim: 0 0% 50%;
+    --regulus-resist: 0 100% 27%;
+    --regulus-via: 207 44% 49%;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -105,6 +110,7 @@
 }
 
 @layer utilities {
+  /* VoidSim utilities */
   .gradient-text {
     background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--voidsim-glow)));
     -webkit-background-clip: text;
@@ -124,5 +130,91 @@
   .highlight-border {
     border-left: 4px solid hsl(var(--primary));
     background: hsl(var(--voidsim-highlight));
+  }
+
+  /* Regulus utilities */
+  .regulus-bg {
+    background-color: hsl(var(--regulus-surface));
+    color: hsl(var(--regulus-text));
+  }
+
+  .gold-gradient-text {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--regulus-gold-dim)) 0%,
+      hsl(var(--regulus-gold)) 25%,
+      hsl(var(--regulus-gold-bright)) 50%,
+      hsl(var(--regulus-gold)) 75%,
+      hsl(var(--regulus-gold-dim)) 100%
+    );
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: goldShift 3s ease-in-out infinite;
+  }
+
+  @keyframes goldShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .glass-panel {
+    background: hsla(0, 0%, 4%, 0.55);
+    backdrop-filter: blur(25px) saturate(1.3);
+    -webkit-backdrop-filter: blur(25px) saturate(1.3);
+    border: 1px solid hsl(var(--regulus-gold) / 0.1);
+    border-radius: 2px;
+    position: relative;
+  }
+
+  .glass-panel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--regulus-gold-dim)), transparent);
+  }
+
+  .gold-glow {
+    box-shadow: 0 0 25px hsl(var(--regulus-gold) / 0.3), inset 0 0 25px hsl(var(--regulus-gold) / 0.1);
+  }
+
+  .scanline-overlay::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  @keyframes scanHero {
+    to { left: 200%; }
+  }
+
+  @keyframes thunderStrike {
+    0%, 88%, 100% { opacity: 0; }
+    90% { opacity: 1; }
+    92% { opacity: 0; }
+    94% { opacity: 0.7; }
+    96% { opacity: 0; }
+    97% { opacity: 0.5; }
+  }
+
+  @keyframes typewriter-blink {
+    0%, 100% { border-color: hsl(var(--regulus-gold)); }
+    50% { border-color: transparent; }
   }
 }
