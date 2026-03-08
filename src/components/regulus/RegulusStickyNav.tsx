@@ -85,7 +85,11 @@ const RegulusStickyNav = () => {
           <a
             key={id}
             href={`#${id}`}
-            className={`whitespace-nowrap rounded-full px-4 py-1.5 font-share-tech text-sm tracking-[0.08em] transition-colors ${
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+            className={`whitespace-nowrap rounded-full px-3 py-1.5 font-share-tech text-xs tracking-[0.08em] transition-colors sm:px-4 sm:text-sm ${
               active === id
                 ? "bg-regulus-gold/10 text-regulus-gold"
                 : "text-regulus-text-dim hover:bg-regulus-gold/5 hover:text-regulus-text"
