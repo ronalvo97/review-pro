@@ -7,6 +7,7 @@ import ImageCard from "@/components/voidsim/ImageCard";
 import ModuleHighlight from "@/components/voidsim/ModuleHighlight";
 import StatCard from "@/components/voidsim/StatCard";
 import { Link } from "react-router-dom";
+import ContactCTA from "@/components/voidsim/ContactCTA";
 
 // ─── All 17 real VoidSim screenshots ───
 import imgDashboardGds from "@/assets/voidsim/dashboard-gds-layers.png";
@@ -528,6 +529,9 @@ const Index = () => {
           </div>
         </AnimatedSection>
       </main>
+
+      {/* Contact CTA */}
+      <ContactCTA />
 
       {/* Footer */}
       <footer className="border-t border-accent/10 py-14 text-center">
