@@ -17,11 +17,11 @@ const RegulusFooter = () => {
 
           <div className="mb-10 flex flex-col items-center justify-center gap-4 md:flex-row md:gap-8">
             <a
-              href="mailto:alvin@kunstrike.com"
+              href="mailto:alvinomeda97@gmail.com"
               className="flex items-center gap-2 border border-regulus-copper/30 px-7 py-3.5 font-share-tech text-sm tracking-[0.08em] text-regulus-text transition-all duration-300 hover:-translate-y-0.5 hover:border-regulus-gold hover:text-regulus-gold hover:shadow-[0_8px_20px_rgba(255,215,0,0.1)]"
             >
               <Mail className="h-4 w-4" />
-              PROTONMAIL
+              EMAIL
             </a>
             <a
               href="https://x.com/kunstrike"
