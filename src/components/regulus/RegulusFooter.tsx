@@ -24,7 +24,7 @@ const RegulusFooter = () => {
               EMAIL
             </a>
             <a
-              href="https://x.com/kunstrike"
+              href="https://x.com/Alvinochi97"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 border border-regulus-copper/30 px-7 py-3.5 font-share-tech text-sm tracking-[0.08em] text-regulus-text transition-all duration-300 hover:-translate-y-0.5 hover:border-regulus-gold hover:text-regulus-gold hover:shadow-[0_8px_20px_rgba(255,215,0,0.1)]"
@@ -32,7 +32,7 @@ const RegulusFooter = () => {
               <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
               </svg>
-              @kunstrike97
+              @Alvinochi97
             </a>
             <a
               href="https://linkedin.com/in/alvinochieng"
