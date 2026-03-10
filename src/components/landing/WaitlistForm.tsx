@@ -1,24 +1,30 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Send } from "lucide-react";
+import { Send, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { submitWaitlist } from "@/lib/waitlist";
 
 const WaitlistForm = () => {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim()) return;
-    toast.success("You're on the list. We'll be in touch.", {
-      style: {
-        background: "#111",
-        color: "#FFD700",
-        border: "1px solid rgba(255,215,0,0.2)",
-      },
-    });
-    setEmail("");
-    setName("");
+    if (!email.trim() || loading) return;
+    setLoading(true);
+    try {
+      await submitWaitlist(email, "landing", name);
+      toast.success("You're on the list. We'll be in touch.", {
+        style: { background: "#111", color: "#FFD700", border: "1px solid rgba(255,215,0,0.2)" },
+      });
+      setEmail("");
+      setName("");
+    } catch {
+      toast.error("Something went wrong. Try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -39,10 +45,7 @@ const WaitlistForm = () => {
           or open early access.
         </p>
 
-        <form
-          onSubmit={handleSubmit}
-          className="flex flex-col gap-3 sm:flex-row sm:gap-0"
-        >
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row sm:gap-0">
           <input
             type="text"
             value={name}
@@ -60,9 +63,10 @@ const WaitlistForm = () => {
           />
           <button
             type="submit"
-            className="flex items-center justify-center gap-2 border border-regulus-gold-dim bg-regulus-gold/[0.08] px-6 py-3 font-orbitron text-xs font-bold tracking-[0.1em] text-regulus-gold transition-all duration-300 hover:bg-regulus-gold hover:text-regulus-surface"
+            disabled={loading}
+            className="flex items-center justify-center gap-2 border border-regulus-gold-dim bg-regulus-gold/[0.08] px-6 py-3 font-orbitron text-xs font-bold tracking-[0.1em] text-regulus-gold transition-all duration-300 hover:bg-regulus-gold hover:text-regulus-surface disabled:opacity-50"
           >
-            <Send className="h-3.5 w-3.5" />
+            {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}
             NOTIFY
           </button>
         </form>
