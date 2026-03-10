@@ -35,7 +35,7 @@ const RegulusFooter = () => {
               @Alvinochi97
             </a>
             <a
-              href="https://linkedin.com/in/alvinochieng"
+              href="https://www.linkedin.com/in/alvinochieng97"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 border border-regulus-copper/30 px-7 py-3.5 font-share-tech text-sm tracking-[0.08em] text-regulus-text transition-all duration-300 hover:-translate-y-0.5 hover:border-regulus-gold hover:text-regulus-gold hover:shadow-[0_8px_20px_rgba(255,215,0,0.1)]"
