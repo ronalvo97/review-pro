@@ -33,7 +33,7 @@ const ContactCTA = () => {
               <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-all duration-300 group-hover:opacity-100" />
             </a>
             <a
-              href="https://x.com/kunstrike"
+              href="https://x.com/Alvinochi97"
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-3 border border-foreground/20 px-8 py-4 font-orbitron text-sm font-bold tracking-[0.12em] text-foreground/80 transition-all duration-300 hover:border-foreground/50 hover:text-foreground"
