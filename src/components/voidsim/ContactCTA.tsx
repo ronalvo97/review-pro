@@ -25,7 +25,7 @@ const ContactCTA = () => {
           {/* Contact buttons */}
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a
-              href="mailto:alvin@kunstrike.com"
+              href="mailto:alvinomeda97@gmail.com"
               className="group flex items-center gap-3 border-2 border-accent bg-accent/5 px-8 py-4 font-orbitron text-sm font-bold tracking-[0.12em] text-accent transition-all duration-500 hover:bg-accent hover:text-background hover:shadow-[0_0_40px_hsl(var(--accent)/0.3)]"
             >
               <Mail className="h-4 w-4" />
@@ -33,7 +33,7 @@ const ContactCTA = () => {
               <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-all duration-300 group-hover:opacity-100" />
             </a>
             <a
-              href="https://x.com/kunstrike"
+              href="https://x.com/Alvinochi97"
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-3 border border-foreground/20 px-8 py-4 font-orbitron text-sm font-bold tracking-[0.12em] text-foreground/80 transition-all duration-300 hover:border-foreground/50 hover:text-foreground"
@@ -41,7 +41,7 @@ const ContactCTA = () => {
               <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
               </svg>
-              <span>@KUNSTRIKE</span>
+              <span>@ALVINOCHI97</span>
             </a>
           </div>
 
