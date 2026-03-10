@@ -25,7 +25,7 @@ const ContactCTA = () => {
           {/* Contact buttons */}
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
             <a
-              href="mailto:alvin@kunstrike.com"
+              href="mailto:alvinomeda97@gmail.com"
               className="group flex items-center gap-3 border-2 border-accent bg-accent/5 px-8 py-4 font-orbitron text-sm font-bold tracking-[0.12em] text-accent transition-all duration-500 hover:bg-accent hover:text-background hover:shadow-[0_0_40px_hsl(var(--accent)/0.3)]"
             >
               <Mail className="h-4 w-4" />
