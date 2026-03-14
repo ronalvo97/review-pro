@@ -487,7 +487,7 @@ const Index = () => {
           </div>
 
           <p className="mb-6 leading-relaxed text-foreground/85">
-            The critical insight is that VoidSim does not <em>simulate</em> thrust — it <em>derives</em> it. Every
+            The critical insight is that VoidSim does not <em>simulate</em> thrust - it <em>derives</em> it. Every
             parameter emerges from geometry through known physics. The Casimir effect is not speculative; it was
             measured by Lamoreaux in 1997 and confirmed to 1% precision by Mohideen and Roy in 1998. What is new
             is using semiconductor lithography to engineer the boundary conditions that shape which vacuum modes
