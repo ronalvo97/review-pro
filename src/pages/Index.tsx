@@ -254,7 +254,7 @@ const Index = () => {
           <SectionHeading>Physics Compilation Pipeline</SectionHeading>
 
           <p className="mb-6 leading-relaxed text-foreground/85">
-            The COMPILE PHYSICS button triggers VoidSim's full simulation pipeline — an 8-stage cascade that
+            The COMPILE PHYSICS button triggers VoidSim's full simulation pipeline - an 8-stage cascade that
             transforms static geometry into dynamic thrust predictions. Each stage feeds the next: GDS Parse
             extracts polygons, Physics Calculation computes Casimir parameters, SPICE Netlist builds the
             electromechanical analog, SPICE Simulation runs transient analysis, Post-Processing extracts
