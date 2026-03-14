@@ -303,7 +303,7 @@ const Index = () => {
             Below it, the SPICE Analog circuit translates mechanical physics into electrical equivalents:
             current = force (I = -56.86 pN), inductance = mass (L = 5.986 nkg), resistance = damping
             (R = 78.08 µN·s/m), capacitance = compliance (C = 143.5 mm/N). The computed thrust reads
-            5.69×10⁻⁵ µN — matching the Casimir prediction from geometry alone.
+            5.69x10^-5 uN - matching the Casimir prediction from geometry alone.
           </p>
         </AnimatedSection>
 
