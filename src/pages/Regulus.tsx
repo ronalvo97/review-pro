@@ -28,7 +28,7 @@ const CHIPS = [
       { label: "Process", value: "180nm BCD" },
       { label: "Material", value: "Strained Silicon" },
       { label: "Thrust", value: "5 µN / chip" },
-      { label: "Drive", value: "50V–100V HV" },
+      { label: "Drive", value: "50V-100V HV" },
       { label: "Mechanism", value: "Static Casimir + MEMS" },
       { label: "Package", value: "5mm QFN / BGA Tile" },
     ],
