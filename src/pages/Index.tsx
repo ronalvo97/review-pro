@@ -140,7 +140,7 @@ const Index = () => {
           <ImageCard
             src={imgInit}
             alt="VoidSim initialization screen with tool registry and 3D overlay buttons"
-            caption="VoidSim Ready — 10 physics tools registered (8/10 real, 2/10 analytical fallback), 3D overlay modes available"
+            caption="VoidSim Ready - 10 physics tools registered (8/10 real, 2/10 analytical fallback), 3D overlay modes available"
           />
 
           <p className="mb-6 leading-relaxed text-foreground/85">
