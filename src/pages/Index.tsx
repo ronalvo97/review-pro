@@ -512,7 +512,7 @@ const Index = () => {
               <p>
                 <strong className="text-foreground">No propellant.</strong> Chemical rockets carry fuel that constitutes
                 95% of launch mass. Ion drives carry xenon. Solar sails require photon pressure. Regulus carries
-                nothing. The vacuum is everywhere. ISP = ∞.
+                nothing. The vacuum is everywhere. ISP = infinity.
               </p>
               <p>
                 <strong className="text-foreground">No moving parts.</strong> MEMS comb drives oscillate at nanometer
