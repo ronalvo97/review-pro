@@ -497,7 +497,7 @@ const Index = () => {
           </p>
 
           <p className="mb-6 leading-relaxed text-foreground/85">
-            The R_TRACE/R_DAMP ratio of 320,184× in the current Regulus I design reveals the engineering
+            The R_TRACE/R_DAMP ratio of 320,184x in the current Regulus I design reveals the engineering
             challenge: trace resistance overwhelms vacuum damping by five orders of magnitude, killing the
             Q-factor from a theoretical maximum of 10,000+ down to 35. The fix is architectural — wider traces,
             thicker metal (MET3+), shorter paths. VoidSim identifies these bottlenecks automatically. The
