@@ -121,7 +121,7 @@ const Index = () => {
           <ImageCard
             src={imgKlayoutSuperzoom}
             alt="KLayout super zoom showing MENGER_L2 and INDUCTOR_TUNED_2T subcells at 20µm scale"
-            caption="20 µm scale — MENGER_L2 fractal subcells nested in INDUCTOR_TUNED_2T blocks, the atomic unit of thrust generation"
+            caption="20 um scale - MENGER_L2 fractal subcells nested in INDUCTOR_TUNED_2T blocks, the atomic unit of thrust generation"
           />
         </AnimatedSection>
 
