@@ -233,7 +233,7 @@ const CasimirCalculator = () => {
     >
       {/* Terminal comment */}
       <div className="absolute left-5 top-3 font-share-tech text-[0.7em] tracking-[0.1em] text-regulus-text-dim">
-        {"// CASIMIR FORCE ESTIMATOR v2.0 — NIST CODATA 2018"}
+        {"// CASIMIR FORCE ESTIMATOR v2.0 - NIST CODATA 2018"}
       </div>
 
       <h3 className="mb-2 text-center font-orbitron text-xl text-regulus-gold md:text-2xl">
@@ -255,7 +255,7 @@ const CasimirCalculator = () => {
             className={inputClass}
           />
           <span className="mt-1 block font-share-tech text-[0.6em] text-regulus-text-dim">
-            Typical: 50–500 nm
+            Typical: 50-500 nm
           </span>
         </div>
         <div>
@@ -297,7 +297,7 @@ const CasimirCalculator = () => {
             className={inputClass}
           />
           <span className="mt-1 block font-share-tech text-[0.6em] text-regulus-text-dim">
-            MEMS typical: 1k–100k
+            MEMS typical: 1k-100k
           </span>
         </div>
       </div>

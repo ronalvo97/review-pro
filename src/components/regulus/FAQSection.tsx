@@ -11,22 +11,22 @@ const faqData: FAQItem[] = [
   {
     question: "What is the Casimir effect and how does it create thrust?",
     answer:
-      "The Casimir effect is a measurable quantum phenomenon where two conducting plates in a vacuum experience an attractive force due to the restriction of quantum vacuum fluctuations between them. The force scales inversely with the fourth power of gap distance — at 100nm gaps, the pressure reaches ~1 Pascal. By creating a spatial gradient in this force using fractal geometry (denser fractals at the center, sparser at the edges), a net directional force emerges without expelling any propellant mass.",
+      "The Casimir effect is a measurable quantum phenomenon where two conducting plates in a vacuum experience an attractive force due to the restriction of quantum vacuum fluctuations between them. The force scales inversely with the fourth power of gap distance - at 100nm gaps, the pressure reaches ~1 Pascal. By creating a spatial gradient in this force using fractal geometry (denser fractals at the center, sparser at the edges), a net directional force emerges without expelling any propellant mass.",
   },
   {
     question: "What is a Menger sponge and why use it?",
     answer:
-      "A Menger sponge is a fractal constructed by recursively removing the center cube and face-center cubes from a solid cube, then repeating on each remaining sub-cube. Each recursion level multiplies the active surface area by 4× while maintaining self-similar geometry. This fractal subdivision creates a hierarchy of cavity sizes — from microns down to nanometers — each resonating at different frequencies. The result is broadband coupling to quantum vacuum fluctuations across a wide frequency spectrum.",
+      "A Menger sponge is a fractal constructed by recursively removing the center cube and face-center cubes from a solid cube, then repeating on each remaining sub-cube. Each recursion level multiplies the active surface area by 4x while maintaining self-similar geometry. This fractal subdivision creates a hierarchy of cavity sizes - from microns down to nanometers - each resonating at different frequencies. The result is broadband coupling to quantum vacuum fluctuations across a wide frequency spectrum.",
   },
   {
     question: "How is this different from the EmDrive?",
     answer:
-      "The EmDrive claimed thrust from a sealed microwave cavity with no clear physical mechanism. Regulus operates on well-established Casimir physics (experimentally verified since 1997). The force between conducting plates is not controversial — the innovation is using fractal geometry and gradient refractive index to create a net directional force from an otherwise symmetric phenomenon. Every parameter in VoidSim traces back to peer-reviewed equations, not empirical curve-fitting.",
+      "The EmDrive claimed thrust from a sealed microwave cavity with no clear physical mechanism. Regulus operates on well-established Casimir physics (experimentally verified since 1997). The force between conducting plates is not controversial - the innovation is using fractal geometry and gradient refractive index to create a net directional force from an otherwise symmetric phenomenon. Every parameter in VoidSim traces back to peer-reviewed equations, not empirical curve-fitting.",
   },
   {
     question: "What does 'endothermic' propulsion mean?",
     answer:
-      "In Regulus II, phonon-photon coupling converts thermal vibrations (heat) in the crystal lattice directly into directed mechanical motion. The chip literally gets colder as it accelerates — thermal energy becomes kinetic energy. This is thermodynamically consistent (entropy increases in the total system) but practically revolutionary: waste heat becomes fuel.",
+      "In Regulus II, phonon-photon coupling converts thermal vibrations (heat) in the crystal lattice directly into directed mechanical motion. The chip literally gets colder as it accelerates - thermal energy becomes kinetic energy. This is thermodynamically consistent (entropy increases in the total system) but practically revolutionary: waste heat becomes fuel.",
   },
   {
     question: "What is the current development status?",

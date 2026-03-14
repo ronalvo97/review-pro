@@ -28,7 +28,7 @@ const CHIPS = [
       { label: "Process", value: "180nm BCD" },
       { label: "Material", value: "Strained Silicon" },
       { label: "Thrust", value: "5 µN / chip" },
-      { label: "Drive", value: "50V–100V HV" },
+      { label: "Drive", value: "50V-100V HV" },
       { label: "Mechanism", value: "Static Casimir + MEMS" },
       { label: "Package", value: "5mm QFN / BGA Tile" },
     ],
@@ -40,7 +40,7 @@ const CHIPS = [
     name: "REGULUS II",
     subtitle: "ORBITAL HAULER",
     description:
-      "14nm Nanoimprint Lithography on Si₃N₄ ceramic with Mo electrodes. TPMS gyroid geometry creates omnidirectional Casimir cavities. Phonon-photon coupling converts waste heat directly into mechanical thrust — the chip gets colder as it accelerates. Acoustic bandgap materials trap and rectify thermal noise.",
+      "14nm Nanoimprint Lithography on Si₃N₄ ceramic with Mo electrodes. TPMS gyroid geometry creates omnidirectional Casimir cavities. Phonon-photon coupling converts waste heat directly into mechanical thrust - the chip gets colder as it accelerates. Acoustic bandgap materials trap and rectify thermal noise.",
     specs: [
       { label: "Process", value: "14nm NIL" },
       { label: "Material", value: "Si₃N₄ + Mo" },
@@ -61,7 +61,7 @@ const CHIPS = [
     specs: [
       { label: "Process", value: "5nm ALD" },
       { label: "Material", value: "Thin-Film LiNbO₃" },
-      { label: "Thrust", value: "N–kN range" },
+      { label: "Thrust", value: "N-kN range" },
       { label: "Drive", value: "Voltage Field (Zero Current)" },
       { label: "Mechanism", value: "Pockels + DCE (PHz)" },
       { label: "Coupling", value: "> Schwinger Limit" },

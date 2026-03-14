@@ -10,21 +10,21 @@ import WaitlistForm from "@/components/landing/WaitlistForm";
 const chipShowcase = [
   {
     src: chipLayer1,
-    alt: "Menger sponge fractal die — top-down view of gold metal layer on silicon substrate",
-    label: "REGULUS I — FRACTAL DIE",
+    alt: "Menger sponge fractal die - top-down view of gold metal layer on silicon substrate",
+    label: "REGULUS I - FRACTAL DIE",
     caption: "Gradient Menger sponge on 180nm BCD silicon. 256 fractal tiles, 10 GHz resonance.",
   },
   {
     src: chipLayer2,
     alt: "Cross-section of stacked Menger sponge metal layers with vias on copper substrate",
-    label: "LAYER STACK — CROSS SECTION",
+    label: "LAYER STACK - CROSS SECTION",
     caption: "Gold fractal capacitor array over copper interconnects. Sub-100nm Casimir cavities.",
   },
   {
     src: chipExploded,
     alt: "Exploded view of chip metal layers showing fractal geometry at each level",
     label: "EXPLODED LAYER VIEW",
-    caption: "Substrate → Metal 1 → Oxide → Fractal Top Metal. Each layer serves dual electrical and geometric purpose.",
+    caption: "Substrate -> Metal 1 -> Oxide -> Fractal Top Metal. Each layer serves dual electrical and geometric purpose.",
   },
 ];
 
@@ -81,7 +81,7 @@ const Landing = () => {
               to="/voidsim"
               className="group flex w-full items-center justify-center gap-3 border border-regulus-via/40 bg-regulus-via/5 px-8 py-4 font-orbitron text-xs font-bold uppercase tracking-[0.15em] text-regulus-via transition-all duration-300 hover:-translate-y-1 hover:bg-regulus-via hover:text-regulus-surface hover:shadow-[0_0_30px_rgba(70,130,180,0.3)] sm:w-auto sm:px-12 sm:py-5 sm:text-sm"
             >
-              VoidSim — EDA
+              {"VoidSim -> EDA"}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
 
@@ -89,7 +89,7 @@ const Landing = () => {
               to="/regulus"
               className="group flex w-full items-center justify-center gap-3 border border-regulus-gold-dim bg-regulus-gold/5 px-8 py-4 font-orbitron text-xs font-bold uppercase tracking-[0.15em] text-regulus-gold transition-all duration-300 hover:-translate-y-1 hover:bg-regulus-gold hover:text-regulus-surface hover:shadow-[0_0_30px_rgba(255,215,0,0.3)] sm:w-auto sm:px-12 sm:py-5 sm:text-sm"
             >
-              Regulus — Thrusters
+              {"Regulus -> Thrusters"}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </motion.div>

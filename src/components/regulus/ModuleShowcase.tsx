@@ -18,7 +18,7 @@ const MODULES: PhysicsModule[] = [
     tier: "TIER 3",
     icon: <Activity className="h-5 w-5" />,
     description:
-      "Validates that fractal cavity geometry produces self-reinforcing electromagnetic resonance. Confirms energy accumulation exceeds input by orders of magnitude — the core enabler of vacuum coupling.",
+      "Validates that fractal cavity geometry produces self-reinforcing electromagnetic resonance. Confirms energy accumulation exceeds input by orders of magnitude - the core enabler of vacuum coupling.",
     status: "PASS",
     metrics: [
       { label: "Domain", value: "EM Resonance" },
@@ -32,7 +32,7 @@ const MODULES: PhysicsModule[] = [
     tier: "TIER 1",
     icon: <Clock className="h-5 w-5" />,
     description:
-      "Binary fractal routing tree delivers synchronised drive signals to every MEMS actuator on-die. Equal path lengths ensure phase coherence across the full array — standard VLSI clock methodology applied to electromechanical actuation.",
+      "Binary fractal routing tree delivers synchronised drive signals to every MEMS actuator on-die. Equal path lengths ensure phase coherence across the full array - standard VLSI clock methodology applied to electromechanical actuation.",
     status: "VALIDATED",
     metrics: [
       { label: "Domain", value: "Signal Routing" },

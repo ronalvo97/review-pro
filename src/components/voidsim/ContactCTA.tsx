@@ -18,7 +18,7 @@ const ContactCTA = () => {
             LET'S <span className="text-accent">TALK.</span>
           </h2>
           <p className="mx-auto mb-10 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
-            Investor, collaborator, or skeptic — the GDS files are real, the
+            Investor, collaborator, or skeptic - the GDS files are real, the
             SPICE runs are real, and the physics is peer-reviewable. Reach out.
           </p>
 
