@@ -179,8 +179,8 @@ const Index = () => {
           />
 
           <p className="leading-relaxed text-foreground/85">
-            The View menu exposes VoidSim's modular panel architecture. Each panel — Console, Fire Emulator,
-            GDS Layers, Circuit Schematic, Properties, Dashboard, 3D Holodeck — can be independently toggled.
+            The View menu exposes VoidSim's modular panel architecture. Each panel - Console, Fire Emulator,
+            GDS Layers, Circuit Schematic, Properties, Dashboard, 3D Holodeck - can be independently toggled.
             The checkmarks indicate currently active panels. This composability lets engineers configure
             their workspace from a minimal single-panel layout to a full 7-panel command center.
           </p>
