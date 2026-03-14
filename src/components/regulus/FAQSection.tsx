@@ -21,7 +21,7 @@ const faqData: FAQItem[] = [
   {
     question: "How is this different from the EmDrive?",
     answer:
-      "The EmDrive claimed thrust from a sealed microwave cavity with no clear physical mechanism. Regulus operates on well-established Casimir physics (experimentally verified since 1997). The force between conducting plates is not controversial — the innovation is using fractal geometry and gradient refractive index to create a net directional force from an otherwise symmetric phenomenon. Every parameter in VoidSim traces back to peer-reviewed equations, not empirical curve-fitting.",
+      "The EmDrive claimed thrust from a sealed microwave cavity with no clear physical mechanism. Regulus operates on well-established Casimir physics (experimentally verified since 1997). The force between conducting plates is not controversial - the innovation is using fractal geometry and gradient refractive index to create a net directional force from an otherwise symmetric phenomenon. Every parameter in VoidSim traces back to peer-reviewed equations, not empirical curve-fitting.",
   },
   {
     question: "What does 'endothermic' propulsion mean?",
