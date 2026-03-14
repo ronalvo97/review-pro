@@ -491,7 +491,7 @@ const Index = () => {
             parameter emerges from geometry through known physics. The Casimir effect is not speculative; it was
             measured by Lamoreaux in 1997 and confirmed to 1% precision by Mohideen and Roy in 1998. What is new
             is using semiconductor lithography to engineer the boundary conditions that shape which vacuum modes
-            are permitted. The chip does not push against propellant. It pushes against the quantum vacuum itself —
+            are permitted. The chip does not push against propellant. It pushes against the quantum vacuum itself -
             the lowest energy state of empty space, which nonetheless exerts measurable radiation pressure on
             conducting boundaries.
           </p>
