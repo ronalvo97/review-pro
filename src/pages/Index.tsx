@@ -454,8 +454,8 @@ const Index = () => {
                 },
                 {
                   step: "03",
-                  title: "Capacitance → Resonance",
-                  detail: "LC circuit formed by fractal capacitance (8.016×10⁻⁴ F) and trace inductance (5.986×10⁻⁹ H) resonates at f₀ = 1/2π√(LC) = 72,655 Hz. At the 10 GHz drive frequency, the capacitive reactance drops to 1.986×10⁻⁸ Ω — near-zero impedance to vacuum fluctuations."
+                  title: "Capacitance -> Resonance",
+                  detail: "LC circuit formed by fractal capacitance (8.016x10^-4 F) and trace inductance (5.986x10^-9 H) resonates at f0 = 1/2pi*sqrt(LC) = 72,655 Hz. At the 10 GHz drive frequency, the capacitive reactance drops to 1.986x10^-8 Ohm - near-zero impedance to vacuum fluctuations."
                 },
                 {
                   step: "04",
