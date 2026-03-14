@@ -314,7 +314,7 @@ const Index = () => {
           <p className="mb-6 leading-relaxed text-foreground/85">
             The telemetry system provides mission-critical visibility through eight independent real-time graphs,
             each rendering data from a different physics domain. Together they form a complete observability
-            stack — from raw force measurements through spectral analysis, noise characterization, efficiency
+            stack - from raw force measurements through spectral analysis, noise characterization, efficiency
             mapping, spatial distribution, phase coherence, thermal evolution, and mission-scale trajectory
             projection. This is not dashboard decoration. Every graph represents a falsifiable prediction.
           </p>
