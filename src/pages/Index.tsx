@@ -265,7 +265,7 @@ const Index = () => {
           <ImageCard
             src={imgCompile}
             alt="Physics compilation modal showing 8 pipeline stages with GDS Parse active"
-            caption="Physics Compilation — 8-stage pipeline running, GDS Parse active (0/8 complete)"
+            caption="Physics Compilation - 8-stage pipeline running, GDS Parse active (0/8 complete)"
           />
 
           <p className="mb-6 leading-relaxed text-foreground/85">
