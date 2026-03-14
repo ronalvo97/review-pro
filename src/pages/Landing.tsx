@@ -17,7 +17,7 @@ const chipShowcase = [
   {
     src: chipLayer2,
     alt: "Cross-section of stacked Menger sponge metal layers with vias on copper substrate",
-    label: "LAYER STACK — CROSS SECTION",
+    label: "LAYER STACK - CROSS SECTION",
     caption: "Gold fractal capacitor array over copper interconnects. Sub-100nm Casimir cavities.",
   },
   {

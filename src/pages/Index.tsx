@@ -101,7 +101,7 @@ const Index = () => {
           <ImageCard
             src={imgKlayoutOverview}
             alt="KLayout mid-level view showing repeating COMB_DRIVE_N20 tile arrays"
-            caption="Mid-level view — repeating COMB_DRIVE_N20 arrays with Menger fractal (62/0) and DIFF (65/0) layers"
+            caption="Mid-level view - repeating COMB_DRIVE_N20 arrays with Menger fractal (62/0) and DIFF (65/0) layers"
           />
 
           <ImageCard
