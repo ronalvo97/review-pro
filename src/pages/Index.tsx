@@ -237,7 +237,7 @@ const Index = () => {
           <ImageCard
             src={imgBeforeCompile}
             alt="VoidSim after loading GDS with 3D holodeck active and empty telemetry charts"
-            caption="Post-load state — 3D holodeck initialized, telemetry awaiting compilation, 4 layers visible with explosion slider"
+            caption="Post-load state - 3D holodeck initialized, telemetry awaiting compilation, 4 layers visible with explosion slider"
           />
 
           <p className="leading-relaxed text-foreground/85">
