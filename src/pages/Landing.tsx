@@ -89,7 +89,7 @@ const Landing = () => {
               to="/regulus"
               className="group flex w-full items-center justify-center gap-3 border border-regulus-gold-dim bg-regulus-gold/5 px-8 py-4 font-orbitron text-xs font-bold uppercase tracking-[0.15em] text-regulus-gold transition-all duration-300 hover:-translate-y-1 hover:bg-regulus-gold hover:text-regulus-surface hover:shadow-[0_0_30px_rgba(255,215,0,0.3)] sm:w-auto sm:px-12 sm:py-5 sm:text-sm"
             >
-              Regulus -> Thrusters
+              {"Regulus -> Thrusters"}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </motion.div>
