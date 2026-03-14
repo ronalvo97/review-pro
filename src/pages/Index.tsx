@@ -398,7 +398,7 @@ const Index = () => {
           <ImageCard
             src={imgDashboardFull}
             alt="Full dashboard with metrics, tool health, GDS file info, and pipeline status"
-            caption="Dashboard — Metrics, Tool Health (8 REAL, 2 ANALYTICAL), GDS File (regulus_I_darkstar_v3, 40,400 polys, 5 layers), Pipeline: Complete (1.62s)"
+            caption="Dashboard - Metrics, Tool Health (8 REAL, 2 ANALYTICAL), GDS File (regulus_I_darkstar_v3, 40,400 polys, 5 layers), Pipeline: Complete (1.62s)"
           />
         </AnimatedSection>
 
