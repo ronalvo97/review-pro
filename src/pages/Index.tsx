@@ -175,7 +175,7 @@ const Index = () => {
           <ImageCard
             src={imgViewMenu}
             alt="VoidSim View menu showing Console, Fire Emulator, GDS Layers, Circuit Schematic, Properties, Dashboard, 3D Holodeck panels"
-            caption="View menu — modular panel system with 7 toggleable views including Circuit Schematic and Fire Emulator"
+            caption="View menu - modular panel system with 7 toggleable views including Circuit Schematic and Fire Emulator"
           />
 
           <p className="leading-relaxed text-foreground/85">
