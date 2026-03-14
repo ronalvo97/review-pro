@@ -29,7 +29,7 @@ import imgProperties from "@/assets/voidsim/properties-panel.png";
 import imgViewMenu from "@/assets/voidsim/view-menu.png";
 
 const CORE_MODULES = [
-  "Q-Factor Analysis validates that the resonator quality factor exceeds 1000 — the minimum threshold for sustained vacuum coupling. Achieved through precise LC matching between the fractal geometry capacitance (8.0158×10⁻⁴ F) and sub-picoHenry trace inductance (5.9863×10⁻⁹ H), yielding a resonant frequency of 72,655 Hz",
+  "Q-Factor Analysis validates that the resonator quality factor exceeds 1000 - the minimum threshold for sustained vacuum coupling. Achieved through precise LC matching between the fractal geometry capacitance (8.0158x10^-4 F) and sub-picoHenry trace inductance (5.9863x10^-9 H), yielding a resonant frequency of 72,655 Hz",
   "Thrust Proxy Integration computes the time-integrated Casimir force vector from transient SPICE data. The mechanical analog circuit converts force (current) through mass (inductance of 5.986 nkg) and damping (78.08 µN·s/m) into displacement, producing a peak thrust of 5.686×10⁻⁵ µN per chip",
   "Fractal Impedance Translation applies the Menger gain equation S_n = S_0 × (20/9)^depth to compute effective surface area amplification. At depth 3, the gain reaches 24.39×, transforming a flat capacitance of 1.771×10⁻¹¹ F into a fractal capacitance of 8.016×10⁻⁴ F",
   "Cavity Gap Analysis extracts the effective Casimir gap from GDS polygon spacing. The measured average of 24,158 nm and minimum of 1,200 nm yield a fractal estimate of 4,567.9 nm via L/3^(n+1) scaling — still above the critical 500 nm threshold where force scales as d⁻⁴",
