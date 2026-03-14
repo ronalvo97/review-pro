@@ -40,7 +40,7 @@ const CHIPS = [
     name: "REGULUS II",
     subtitle: "ORBITAL HAULER",
     description:
-      "14nm Nanoimprint Lithography on Si₃N₄ ceramic with Mo electrodes. TPMS gyroid geometry creates omnidirectional Casimir cavities. Phonon-photon coupling converts waste heat directly into mechanical thrust — the chip gets colder as it accelerates. Acoustic bandgap materials trap and rectify thermal noise.",
+      "14nm Nanoimprint Lithography on Si₃N₄ ceramic with Mo electrodes. TPMS gyroid geometry creates omnidirectional Casimir cavities. Phonon-photon coupling converts waste heat directly into mechanical thrust - the chip gets colder as it accelerates. Acoustic bandgap materials trap and rectify thermal noise.",
     specs: [
       { label: "Process", value: "14nm NIL" },
       { label: "Material", value: "Si₃N₄ + Mo" },
