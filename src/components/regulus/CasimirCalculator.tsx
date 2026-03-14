@@ -297,7 +297,7 @@ const CasimirCalculator = () => {
             className={inputClass}
           />
           <span className="mt-1 block font-share-tech text-[0.6em] text-regulus-text-dim">
-            MEMS typical: 1k–100k
+            MEMS typical: 1k-100k
           </span>
         </div>
       </div>

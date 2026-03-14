@@ -12,7 +12,7 @@ const RegulusFooter = () => {
             Building propulsion at the intersection of geometry and vacuum physics.
           </div>
           <div className="mb-10 font-share-tech text-sm text-regulus-copper-trace">
-            Founded by Alvin Ochieng — Eldoret, Kenya
+            Founded by Alvin Ochieng - Eldoret, Kenya
           </div>
 
           <div className="mb-10 flex flex-col items-center justify-center gap-4 md:flex-row md:gap-8">

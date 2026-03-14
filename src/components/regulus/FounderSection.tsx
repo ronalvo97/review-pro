@@ -25,9 +25,9 @@ const FounderSection = () => {
 
       <p className="mb-6 font-share-tech text-sm leading-relaxed text-regulus-text-dim">
         Building propulsion at the intersection of geometry and vacuum physics. 
-        From GDSII layout to quantum thrust vector — the entire pipeline, one engineer.
+        From GDSII layout to quantum thrust vector - the entire pipeline, one engineer.
         Regulus proves that breakthroughs in fundamental physics don't require billion-dollar 
-        labs — they require the right geometry.
+        labs - they require the right geometry.
       </p>
 
       <div className="flex flex-wrap items-center justify-center gap-3">

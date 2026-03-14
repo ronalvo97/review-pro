@@ -61,7 +61,7 @@ const CHIPS = [
     specs: [
       { label: "Process", value: "5nm ALD" },
       { label: "Material", value: "Thin-Film LiNbO₃" },
-      { label: "Thrust", value: "N–kN range" },
+      { label: "Thrust", value: "N-kN range" },
       { label: "Drive", value: "Voltage Field (Zero Current)" },
       { label: "Mechanism", value: "Pockels + DCE (PHz)" },
       { label: "Coupling", value: "> Schwinger Limit" },

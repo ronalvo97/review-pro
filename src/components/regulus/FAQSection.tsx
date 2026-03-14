@@ -26,7 +26,7 @@ const faqData: FAQItem[] = [
   {
     question: "What does 'endothermic' propulsion mean?",
     answer:
-      "In Regulus II, phonon-photon coupling converts thermal vibrations (heat) in the crystal lattice directly into directed mechanical motion. The chip literally gets colder as it accelerates — thermal energy becomes kinetic energy. This is thermodynamically consistent (entropy increases in the total system) but practically revolutionary: waste heat becomes fuel.",
+      "In Regulus II, phonon-photon coupling converts thermal vibrations (heat) in the crystal lattice directly into directed mechanical motion. The chip literally gets colder as it accelerates - thermal energy becomes kinetic energy. This is thermodynamically consistent (entropy increases in the total system) but practically revolutionary: waste heat becomes fuel.",
   },
   {
     question: "What is the current development status?",

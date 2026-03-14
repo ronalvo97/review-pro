@@ -122,7 +122,7 @@ const ChainOfCausality = () => {
           CONSERVATION COMPLIANT
         </div>
         <div className="mt-1 font-share-tech text-[0.7em] text-regulus-text-dim">
-          Momentum conserved via vacuum field recoil — no violation of Newton's third law.
+          Momentum conserved via vacuum field recoil - no violation of Newton's third law.
         </div>
       </motion.div>
     </div>
