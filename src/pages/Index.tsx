@@ -459,8 +459,8 @@ const Index = () => {
                 },
                 {
                   step: "04",
-                  title: "Resonance → Vacuum Modulation",
-                  detail: "The resonant cavity selectively enhances zero-point electromagnetic modes at the cavity frequency while suppressing all others. This creates an asymmetric radiation pressure — more virtual photon impacts on the exterior than the interior. The asymmetry is the force."
+                  title: "Resonance -> Vacuum Modulation",
+                  detail: "The resonant cavity selectively enhances zero-point electromagnetic modes at the cavity frequency while suppressing all others. This creates an asymmetric radiation pressure - more virtual photon impacts on the exterior than the interior. The asymmetry is the force."
                 },
                 {
                   step: "05",
