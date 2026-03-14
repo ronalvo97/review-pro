@@ -38,7 +38,7 @@ const CORE_MODULES = [
 
 const ADVANCED_MODULES = [
   "Vacuum Noise Floor measures the signal-to-noise ratio against quantum vacuum fluctuations. At SNR = 20.9 dB with the signal at 5.69×10⁻¹¹ N, the thrust signature rises clearly above the noise power spectral density across the full frequency band from 10⁶ to 10¹² Hz",
-  "Phase Coherence Matrix verifies global synchronization across all fractal tiles. A LOCKED state with 0.0° phase error confirms that the H-tree clock distribution maintains femtosecond-level alignment — essential for constructive interference of Casimir forces across the die",
+  "Phase Coherence Matrix verifies global synchronization across all fractal tiles. A LOCKED state with 0.0 degree phase error confirms that the H-tree clock distribution maintains femtosecond-level alignment - essential for constructive interference of Casimir forces across the die",
   "Thermal Evolution tracks the endothermic operating regime where the chip cools during thrust generation. The temperature profile holds steady at ambient 300K across the full 14ms simulation window, confirming phonon-mediated energy extraction has not yet engaged at Regulus I power levels",
   "Mission Profile projects cumulative delta-V for fleet configurations: single chip, 100-chip tile, and 10,000-chip constellation. The linear scaling demonstrates that thrust aggregation is purely additive with no inter-chip coupling losses",
   "Power-Efficiency Mapping characterizes the thrust-per-watt relationship across drive power levels from 0 to 800 mW, revealing a quadratic response curve with efficiency of 4.14×10⁻¹⁷ W — consistent with vacuum energy extraction where input power catalyzes rather than generates thrust",
