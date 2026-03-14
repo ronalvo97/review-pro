@@ -233,7 +233,7 @@ const CasimirCalculator = () => {
     >
       {/* Terminal comment */}
       <div className="absolute left-5 top-3 font-share-tech text-[0.7em] tracking-[0.1em] text-regulus-text-dim">
-        {"// CASIMIR FORCE ESTIMATOR v2.0 — NIST CODATA 2018"}
+        {"// CASIMIR FORCE ESTIMATOR v2.0 - NIST CODATA 2018"}
       </div>
 
       <h3 className="mb-2 text-center font-orbitron text-xl text-regulus-gold md:text-2xl">
