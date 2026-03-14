@@ -285,7 +285,7 @@ const Index = () => {
           <p className="mb-6 leading-relaxed text-foreground/85">
             The Fractal Impedance Translation stage is where geometry becomes physics. The Menger gain equation
             S_n = S_0 × (20/9)^depth transforms the flat capacitance of 1.771×10⁻¹¹ F into a fractal capacitance
-            of 8.016×10⁻⁴ F — a factor of 45 million. This astronomical amplification is the entire mechanism:
+            of 8.016x10^-4 F - a factor of 45 million. This astronomical amplification is the entire mechanism:
             fractal geometry creates effective surface area that does not physically exist in Euclidean space,
             but the Casimir effect responds to it as though it does.
           </p>
