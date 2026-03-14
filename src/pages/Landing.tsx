@@ -24,7 +24,7 @@ const chipShowcase = [
     src: chipExploded,
     alt: "Exploded view of chip metal layers showing fractal geometry at each level",
     label: "EXPLODED LAYER VIEW",
-    caption: "Substrate → Metal 1 → Oxide → Fractal Top Metal. Each layer serves dual electrical and geometric purpose.",
+    caption: "Substrate -> Metal 1 -> Oxide -> Fractal Top Metal. Each layer serves dual electrical and geometric purpose.",
   },
 ];
 
