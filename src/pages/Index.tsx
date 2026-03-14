@@ -444,8 +444,8 @@ const Index = () => {
               {[
                 {
                   step: "01",
-                  title: "Geometry → Surface Area",
-                  detail: "GDSII polygons define physical boundaries. Total area = 7.808×10⁻⁷ m². Menger gain (20/9)³ = 24.39× yields fractal area = 1.904×10⁻⁵ m². The geometry holds information that flat silicon cannot."
+                  title: "Geometry -> Surface Area",
+                  detail: "GDSII polygons define physical boundaries. Total area = 7.808x10^-7 m^2. Menger gain (20/9)^3 = 24.39x yields fractal area = 1.904x10^-5 m^2. The geometry holds information that flat silicon cannot."
                 },
                 {
                   step: "02",
