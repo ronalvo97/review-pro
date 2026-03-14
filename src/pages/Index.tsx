@@ -469,8 +469,8 @@ const Index = () => {
                 },
                 {
                   step: "06",
-                  title: "Casimir Force → Thrust Vector",
-                  detail: "The gradient Menger sponge creates net force asymmetry: denser fractal at center, sparser at edges. The vector sum of all Casimir attractions across the die yields a directional thrust of 5.686×10⁻⁵ µN per chip. Stack 100 chips: 5.686×10⁻³ µN. Stack 10,000: 0.5686 µN. The scaling is linear, lossless, and propellantless."
+                  title: "Casimir Force -> Thrust Vector",
+                  detail: "The gradient Menger sponge creates net force asymmetry: denser fractal at center, sparser at edges. The vector sum of all Casimir attractions across the die yields a directional thrust of 5.686x10^-5 uN per chip. Stack 100 chips: 5.686x10^-3 uN. Stack 10,000: 0.5686 uN. The scaling is linear, lossless, and propellantless."
                 },
               ].map(({ step, title, detail }) => (
                 <div key={step} className="flex gap-4">
