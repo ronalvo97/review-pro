@@ -16,7 +16,7 @@ const faqData: FAQItem[] = [
   {
     question: "What is a Menger sponge and why use it?",
     answer:
-      "A Menger sponge is a fractal constructed by recursively removing the center cube and face-center cubes from a solid cube, then repeating on each remaining sub-cube. Each recursion level multiplies the active surface area by 4× while maintaining self-similar geometry. This fractal subdivision creates a hierarchy of cavity sizes — from microns down to nanometers — each resonating at different frequencies. The result is broadband coupling to quantum vacuum fluctuations across a wide frequency spectrum.",
+      "A Menger sponge is a fractal constructed by recursively removing the center cube and face-center cubes from a solid cube, then repeating on each remaining sub-cube. Each recursion level multiplies the active surface area by 4x while maintaining self-similar geometry. This fractal subdivision creates a hierarchy of cavity sizes - from microns down to nanometers - each resonating at different frequencies. The result is broadband coupling to quantum vacuum fluctuations across a wide frequency spectrum.",
   },
   {
     question: "How is this different from the EmDrive?",
