@@ -464,8 +464,8 @@ const Index = () => {
                 },
                 {
                   step: "05",
-                  title: "Vacuum Modulation → Casimir Force",
-                  detail: "F_Casimir = -π²ℏc × A_eff / (240 × d⁴) = -5.686×10⁻¹¹ N. The negative sign indicates attraction. The d⁻⁴ scaling means halving the gap increases force 16×. At 100nm gaps (Regulus II), force enters the millinewton regime."
+                  title: "Vacuum Modulation -> Casimir Force",
+                  detail: "F_Casimir = -pi^2*hbar*c x A_eff / (240 x d^4) = -5.686x10^-11 N. The negative sign indicates attraction. The d^-4 scaling means halving the gap increases force 16x. At 100nm gaps (Regulus II), force enters the millinewton regime."
                 },
                 {
                   step: "06",
