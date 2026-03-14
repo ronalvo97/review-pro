@@ -410,9 +410,9 @@ const Index = () => {
             The FIRE (Force Integration Runtime Engine) Emulator is VoidSim's real-time physics playback system.
             It steps through the SPICE transient simulation frame-by-frame, displaying instantaneous force (F),
             velocity (v), and displacement (x) at each timestep. The playback controls include pause/resume,
-            speed multiplier (1×–100×), and a time scrubber spanning the full 1.0 µs simulation window.
-            At t = 0.07 µs, the readout shows F = 6.61×10⁻¹¹ N, v = -2.91×10⁻¹⁴ m/s,
-            x = -6.79×10⁻²² m — force has engaged but displacement remains at sub-attometer scale.
+            speed multiplier (1x-100x), and a time scrubber spanning the full 1.0 us simulation window.
+            At t = 0.07 us, the readout shows F = 6.61x10^-11 N, v = -2.91x10^-14 m/s,
+            x = -6.79x10^-22 m - force has engaged but displacement remains at sub-attometer scale.
           </p>
 
           <ImageCard
