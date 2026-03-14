@@ -418,7 +418,7 @@ const Index = () => {
           <ImageCard
             src={imgFireEmulator}
             alt="FIRE Emulator panel with PAUSE button, speed control, time scrubber, and real-time F/v/x readout"
-            caption="FIRE Emulator at t=0.07/1.0 µs — F: 6.61e-11 N | v: -2.91e-14 m/s | x: -6.79e-22 m"
+            caption="FIRE Emulator at t=0.07/1.0 us - F: 6.61e-11 N | v: -2.91e-14 m/s | x: -6.79e-22 m"
           />
 
           <p className="leading-relaxed text-foreground/85">
