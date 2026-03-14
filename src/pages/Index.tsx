@@ -146,7 +146,7 @@ const Index = () => {
           <p className="mb-6 leading-relaxed text-foreground/85">
             On launch, the tool registry initializes all backend solvers: Ngspice for SPICE transient simulation,
             Verilator for RTL verification, ElmerFEM for thermal finite-element analysis, OpenEMS FDTD for full-wave
-            electromagnetic field solving, and seven more. Each tool reports its status — REAL for native binary
+            electromagnetic field solving, and seven more. Each tool reports its status - REAL for native binary
             execution, ANALYTICAL for mathematical fallback when the solver binary is unavailable. The 3D viewport
             offers six visualization overlays: GDS Geometry, Vacuum Particles, Vacuum Field, Force Vectors,
             Thermal Map, and Gyroid (for Regulus II previews).
