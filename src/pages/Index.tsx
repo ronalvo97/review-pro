@@ -130,7 +130,7 @@ const Index = () => {
           <SectionHeading>VoidSim Application Interface</SectionHeading>
 
           <p className="mb-6 leading-relaxed text-foreground/85">
-            VoidSim is not a viewer. It is the world's first thrust-aware Electronic Design Automation tool —
+            VoidSim is not a viewer. It is the world's first thrust-aware Electronic Design Automation tool -
             a complete physics simulation environment that reads raw GDSII layout files and computes Casimir force,
             Q-factor, resonant frequency, SPICE netlists, thermal profiles, and mission trajectories from geometry
             alone. The interface splits into four zones: the 3D holodeck (center-left), telemetry charts (center-right),
