@@ -449,8 +449,8 @@ const Index = () => {
                 },
                 {
                   step: "02",
-                  title: "Surface Area → Capacitance",
-                  detail: "Parallel-plate approximation with fractal correction: C_fractal = ε₀ × A_fractal / d_gap = 8.016×10⁻⁴ F. This is 45 million times the flat capacitance. The fractal creates electromagnetic surface area that quantum vacuum fluctuations respond to."
+                  title: "Surface Area -> Capacitance",
+                  detail: "Parallel-plate approximation with fractal correction: C_fractal = e0 x A_fractal / d_gap = 8.016x10^-4 F. This is 45 million times the flat capacitance. The fractal creates electromagnetic surface area that quantum vacuum fluctuations respond to."
                 },
                 {
                   step: "03",
