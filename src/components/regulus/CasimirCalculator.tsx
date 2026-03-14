@@ -255,7 +255,7 @@ const CasimirCalculator = () => {
             className={inputClass}
           />
           <span className="mt-1 block font-share-tech text-[0.6em] text-regulus-text-dim">
-            Typical: 50–500 nm
+            Typical: 50-500 nm
           </span>
         </div>
         <div>
