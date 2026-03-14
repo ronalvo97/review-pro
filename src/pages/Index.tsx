@@ -94,8 +94,8 @@ const Index = () => {
             At medium magnification the self-similar tiling becomes apparent. Rows of COMB_DRIVE_N20 cells repeat
             across the die, each containing nested MENGER and INDUCTOR_TUNED subcells. The Menger fractal
             layer (62/0, orange crosshatch) dominates area while the DIFF layer (red, 65/0) traces the
-            interdigitated actuator fingers. The hierarchical repetition is not decorative — it is the mechanism
-            by which flat silicon achieves a 24.39× surface area amplification over its Manhattan footprint.
+            interdigitated actuator fingers. The hierarchical repetition is not decorative - it is the mechanism
+            by which flat silicon achieves a 24.39x surface area amplification over its Manhattan footprint.
           </p>
 
           <ImageCard
