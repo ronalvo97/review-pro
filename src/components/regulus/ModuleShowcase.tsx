@@ -18,7 +18,7 @@ const MODULES: PhysicsModule[] = [
     tier: "TIER 3",
     icon: <Activity className="h-5 w-5" />,
     description:
-      "Validates that fractal cavity geometry produces self-reinforcing electromagnetic resonance. Confirms energy accumulation exceeds input by orders of magnitude — the core enabler of vacuum coupling.",
+      "Validates that fractal cavity geometry produces self-reinforcing electromagnetic resonance. Confirms energy accumulation exceeds input by orders of magnitude - the core enabler of vacuum coupling.",
     status: "PASS",
     metrics: [
       { label: "Domain", value: "EM Resonance" },
