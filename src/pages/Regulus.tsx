@@ -74,46 +74,46 @@ const CHIPS = [
 
 const APPLICATIONS = [
   {
-    tier: "REGULUS I CLASS",
+    tier: "THRUST",
     name: "Orbital Station-Keeping",
     description:
-      "A 100-chip BGA tile produces 500 µN of continuous drag compensation without propellant mass. Satellites maintain orbit indefinitely on solar power alone.",
-    metric: "DELTA-V: UNLIMITED • ISP: ∞",
+      "A 100-chip BGA tile produces 500 uN of continuous drag compensation without propellant mass. Satellites maintain orbit indefinitely on solar power alone.",
+    metric: "DELTA-V: UNLIMITED · ISP: INFINITE",
   },
   {
-    tier: "REGULUS I CLASS",
+    tier: "THRUST",
     name: "Constellation Maintenance",
     description:
-      "Each satellite in a 10,000-unit constellation carries a single Regulus tile. Autonomous drag makeup eliminates the 3-year replacement cycle.",
-    metric: "REPLACEMENT COST: $0 • LIFESPAN: STRUCTURAL",
+      "Each satellite in a 10,000-unit constellation carries a single Regulus tile. Autonomous drag makeup eliminates the 3-year replacement cycle entirely.",
+    metric: "REPLACEMENT COST: $0 · LIFESPAN: STRUCTURAL",
   },
   {
-    tier: "REGULUS II CLASS",
-    name: "Deep Space Transfer",
+    tier: "ELECTRICITY",
+    name: "Eclipse-Period Power",
     description:
-      "Millinewton-class thrust from gyroid arrays enables continuous acceleration trajectories. A 10-panel spacecraft reaches Mars transfer velocity in 14 days.",
-    metric: "MARS TRANSIT: 14 DAYS • FUEL MASS: 0 kg",
+      "DCE energy harvesting from the LC reactive field generates continuous power in Earth shadow, lunar night, and deep space - anywhere solar panels go dark. A 100-chip tile delivers ~10 mW, replacing kilograms of lithium-ion battery mass.",
+    metric: "POWER: ~10 mW / TILE · MASS SAVED: 2-5 kg BATTERIES",
   },
   {
-    tier: "REGULUS II CLASS",
-    name: "Orbital Manufacturing",
+    tier: "ELECTRICITY",
+    name: "Deep Space Auxiliary",
     description:
-      "Space factories require continuous position correction against atmospheric drag and solar radiation pressure. Regulus II arrays provide persistent millinewton-level thrust.",
-    metric: "CORRECTION: CONTINUOUS • DOWNTIME: ZERO",
+      "Beyond Jupiter, solar flux drops below usable thresholds. Casimir energy harvesting works identically at 1 AU and 100 AU - the vacuum is everywhere. A politically viable alternative to RTGs for outer solar system missions.",
+    metric: "RANGE: UNLIMITED · NO NUCLEAR MATERIAL",
   },
   {
-    tier: "REGULUS III CLASS",
-    name: "Interplanetary Cargo",
+    tier: "EM RADIATION",
+    name: "THz Communication Link",
     description:
-      "Kilonewton-scale thrust from chiral LiNbO₃ arrays moves tonnage between planetary bodies without chemical propellant.",
-    metric: "THRUST: kN CLASS • MECHANISM: DCE + POCKELS",
+      "Fractal cavity resonance emits coherent terahertz radiation from the chip aperture. Narrow-beam THz links between constellation satellites enable high-bandwidth intersatellite communication without conventional RF hardware.",
+    metric: "BAND: THz COHERENT · HARDWARE: ZERO ADDITIONAL",
   },
   {
-    tier: "REGULUS III CLASS",
-    name: "Gravitational Research",
+    tier: "EM RADIATION",
+    name: "Active Sensing & Radar",
     description:
-      "Regulus III arrays operating near the Schwinger limit produce measurable spacetime metric perturbations. Laboratory-scale gravity gradient generation.",
-    metric: "FIELD: > 1.3×10¹⁸ V/m • REGIME: POST-SCHWINGER",
+      "Steerable GHz beams from gyroid apertures enable on-chip radar for proximity sensing, debris detection, and formation flying without dedicated antenna systems.",
+    metric: "BEAM: GHz STEERABLE · MASS: CHIP-INTEGRATED",
   },
 ];
 
