@@ -186,7 +186,7 @@ const Regulus = () => {
         </RegulusSection>
 
         {/* Deployment */}
-        <RegulusSection>
+        <RegulusSection id="deployment">
           <SectionTitle>DEPLOYMENT</SectionTitle>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {APPLICATIONS.map((app, i) => (

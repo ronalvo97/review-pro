@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Hexagon, Radio, Waves, Rocket } from "lucide-react";
+import { Hexagon, Radio, Waves, Rocket, Zap, Signal } from "lucide-react";
 
 const STAGES = [
   {
@@ -21,11 +21,26 @@ const STAGES = [
     sub: "Zero-Point Asymmetry",
     detail: "Amplified fields perturb the local quantum vacuum, creating a measurable radiation pressure differential.",
   },
+];
+
+const OUTPUTS = [
   {
-    icon: <Rocket className="h-6 w-6" />,
+    icon: <Rocket className="h-5 w-5" />,
     label: "THRUST",
     sub: "Propellantless Force",
-    detail: "Net momentum transfer from asymmetric vacuum radiation pressure. No exhaust. No propellant.",
+    detail: "Net momentum transfer from asymmetric vacuum radiation pressure. No exhaust. No propellant. ISP = infinite.",
+  },
+  {
+    icon: <Zap className="h-5 w-5" />,
+    label: "ELECTRICITY",
+    sub: "DCE Energy Harvesting",
+    detail: "LC reactive voltage rectified into DC power. Works in eclipse, lunar night, deep space - anywhere the vacuum exists.",
+  },
+  {
+    icon: <Signal className="h-5 w-5" />,
+    label: "EM RADIATION",
+    sub: "Coherent THz/GHz Emission",
+    detail: "Fractal cavity resonance emits steerable electromagnetic beams. Communication, sensing, and radar from the chip aperture.",
   },
 ];
 
@@ -51,7 +66,6 @@ const ChainOfCausality = () => {
           const isEven = i % 2 === 0;
           return (
             <div key={stage.label} className="relative w-full">
-              {/* Arrow connector (mobile) */}
               {i > 0 && (
                 <motion.div
                   className="mx-auto flex h-10 w-px items-center justify-center md:hidden"
@@ -71,7 +85,6 @@ const ChainOfCausality = () => {
                   isEven ? "md:flex-row" : "md:flex-row-reverse"
                 } flex-col`}
               >
-                {/* Content card */}
                 <div
                   className={`flex-1 border border-regulus-copper/20 bg-[rgba(12,12,12,0.7)] p-6 backdrop-blur-md transition-colors duration-300 hover:border-regulus-gold/40 ${
                     isEven ? "md:text-right" : "md:text-left"
@@ -92,7 +105,6 @@ const ChainOfCausality = () => {
                   </p>
                 </div>
 
-                {/* Center node */}
                 <motion.div
                   className="z-10 flex h-14 w-14 shrink-0 items-center justify-center border border-regulus-gold/40 bg-regulus-surface text-regulus-gold"
                   animate={inView ? { boxShadow: "0 0 20px hsl(51 100% 50% / 0.15)" } : {}}
@@ -102,7 +114,6 @@ const ChainOfCausality = () => {
                   {stage.icon}
                 </motion.div>
 
-                {/* Spacer for alignment */}
                 <div className="hidden flex-1 md:block" />
               </motion.div>
             </div>
@@ -110,19 +121,59 @@ const ChainOfCausality = () => {
         })}
       </div>
 
-      {/* Final pulse */}
+      {/* Fork label */}
       <motion.div
-        className="mx-auto mt-6 w-fit border border-regulus-gold/30 px-6 py-3 text-center"
+        className="mx-auto my-6 w-fit border border-regulus-gold/20 px-5 py-2 text-center"
         initial={{ opacity: 0, scale: 0.9 }}
         animate={inView ? { opacity: 1, scale: 1 } : {}}
-        transition={{ delay: 1.6, duration: 0.5 }}
+        transition={{ delay: 1.2, duration: 0.5 }}
+        style={{ borderRadius: "2px" }}
+      >
+        <div className="font-orbitron text-[0.6em] tracking-[0.2em] text-regulus-gold">
+          THREE OUTPUTS FROM ONE DIE
+        </div>
+      </motion.div>
+
+      {/* 3 Output cards */}
+      <div className="mx-auto grid max-w-3xl grid-cols-1 gap-4 md:grid-cols-3">
+        {OUTPUTS.map((output, i) => (
+          <motion.div
+            key={output.label}
+            initial={{ opacity: 0, y: 30 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 1.4 + i * 0.15, duration: 0.5 }}
+            className="border border-regulus-copper/20 bg-[rgba(12,12,12,0.7)] p-5 text-center backdrop-blur-md transition-colors duration-300 hover:border-regulus-gold/40"
+            style={{ borderRadius: "2px" }}
+          >
+            <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center border border-regulus-gold/30 bg-regulus-gold/5 text-regulus-gold" style={{ borderRadius: "2px" }}>
+              {output.icon}
+            </div>
+            <h4 className="font-orbitron text-xs tracking-[0.12em] text-regulus-gold">
+              {output.label}
+            </h4>
+            <div className="mt-0.5 font-share-tech text-[0.65em] text-regulus-copper-trace">
+              {output.sub}
+            </div>
+            <p className="mt-2 font-share-tech text-[0.72em] leading-relaxed text-regulus-text-dim">
+              {output.detail}
+            </p>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Conservation badge */}
+      <motion.div
+        className="mx-auto mt-8 w-fit border border-regulus-gold/30 px-6 py-3 text-center"
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={inView ? { opacity: 1, scale: 1 } : {}}
+        transition={{ delay: 2.0, duration: 0.5 }}
         style={{ borderRadius: "2px" }}
       >
         <div className="font-orbitron text-[0.65em] tracking-[0.2em] text-regulus-gold-dim">
           CONSERVATION COMPLIANT
         </div>
         <div className="mt-1 font-share-tech text-[0.7em] text-regulus-text-dim">
-          Momentum conserved via vacuum field recoil - no violation of Newton's third law.
+          Momentum conserved via vacuum field recoil. Energy conserved via DCE boundary work. No violation of any conservation law.
         </div>
       </motion.div>
     </div>

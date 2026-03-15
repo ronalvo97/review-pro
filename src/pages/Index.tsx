@@ -548,7 +548,7 @@ const Index = () => {
           KUNSTRIKE VOID
         </Link>
         <p className="text-xs text-muted-foreground">
-          Thrust-Aware EDA · Geometry Is the Engine · 2026
+          Thrust-Aware EDA · 58,700+ LOC · 172 Tests · Zero Mock Data · 2026
         </p>
       </footer>
     </div>

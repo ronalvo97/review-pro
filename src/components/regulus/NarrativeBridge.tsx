@@ -52,7 +52,7 @@ const NarrativeBridge = () => {
 
           {/* Sub-note */}
           <p className="mt-6 font-share-tech text-[0.6rem] uppercase tracking-[0.2em] text-regulus-text-dim/50">
-            17 real screenshots · 10 validated physics modules · Zero mock data
+            58,700+ LOC · 172 tests · 35 modules · 13 generators · Zero mock data · Dual output
           </p>
         </motion.div>
       </div>

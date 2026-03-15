@@ -44,7 +44,7 @@ const RegulusHero = () => {
           transition={{ delay: 0.8 }}
           className="mb-10 text-[2.5vw] tracking-widest text-regulus-text-dim md:text-[1vw]"
         >
-          Solid-state vacuum thruster architecture. Geometry becomes thrust.
+          Solid-state vacuum architecture. Geometry becomes force. Force becomes everything.
         </motion.div>
 
         <motion.div
