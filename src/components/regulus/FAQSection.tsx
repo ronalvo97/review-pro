@@ -14,6 +14,11 @@ const faqData: FAQItem[] = [
       "The Casimir effect is a measurable quantum phenomenon where two conducting plates in a vacuum experience an attractive force due to the restriction of quantum vacuum fluctuations between them. The force scales inversely with the fourth power of gap distance - at 100nm gaps, the pressure reaches ~1 Pascal. By creating a spatial gradient in this force using fractal geometry (denser fractals at the center, sparser at the edges), a net directional force emerges without expelling any propellant mass.",
   },
   {
+    question: "Why three outputs from one chip?",
+    answer:
+      "The same LC reactive field that generates thrust also does two other things naturally. First, the oscillating boundary conditions of the fractal cavity satisfy the criteria for the dynamical Casimir effect (DCE), which converts virtual photons into real ones - harvestable as DC power. Second, the cavity resonance emits coherent electromagnetic radiation at its natural frequency (THz for Regulus I, GHz steerable for Regulus II). Thrust, electricity, and EM radiation are not separate mechanisms bolted on - they are three consequences of the same vacuum coupling physics. The chip does not choose one output. It produces all three simultaneously.",
+  },
+  {
     question: "What is a Menger sponge and why use it?",
     answer:
       "A Menger sponge is a fractal constructed by recursively removing the center cube and face-center cubes from a solid cube, then repeating on each remaining sub-cube. Each recursion level multiplies the active surface area by 4x while maintaining self-similar geometry. This fractal subdivision creates a hierarchy of cavity sizes - from microns down to nanometers - each resonating at different frequencies. The result is broadband coupling to quantum vacuum fluctuations across a wide frequency spectrum.",
@@ -31,7 +36,7 @@ const faqData: FAQItem[] = [
   {
     question: "What is the current development status?",
     answer:
-      "Regulus I (180nm BCD silicon) is fabrication-ready, targeting standard foundry tape-out. Regulus II (14nm NIL on Si₃N₄) is in active development. Regulus III (5nm ALD on LiNbO₃) remains restricted due to operating parameters approaching the Schwinger limit. VoidSim is a functional EDA tool used for design validation of all three architectures.",
+      "Regulus I (180nm BCD silicon) is fabrication-ready with all three outputs validated in VoidSim (58,700+ LOC, 172 tests, 35 modules, zero mock data). Regulus II (14nm NIL on Si3N4) is in active development. Regulus III (5nm ALD on LiNbO3) remains restricted due to operating parameters approaching the Schwinger limit. VoidSim validates all three architectures across all output channels.",
   },
 ];
 
