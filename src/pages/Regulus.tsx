@@ -23,13 +23,13 @@ const CHIPS = [
     name: "REGULUS I",
     subtitle: "STATION KEEPER",
     description:
-      "180nm BCD silicon. Gradient Menger sponge fractal geometry with MEMS comb actuators driven at 100V. The fractal capacitance of 1.2 µF resonates with sub-picoHenry trace inductance at 10 GHz, generating 24.5 kV internal reactive fields that couple to quantum vacuum fluctuations. Designed for foundry tape-out on standard CMOS lines.",
+      "180nm BCD silicon. Gradient Menger sponge fractal geometry with MEMS comb actuators driven at 100V. The fractal capacitance of 1.2 uF resonates with sub-picoHenry trace inductance at 10 GHz, generating 24.5 kV internal reactive fields that couple to quantum vacuum fluctuations. Three outputs from one die: propellantless thrust for station-keeping, DCE energy harvesting for eclipse-period power, and coherent THz radiation from cavity resonance.",
     specs: [
       { label: "Process", value: "180nm BCD" },
       { label: "Material", value: "Strained Silicon" },
-      { label: "Thrust", value: "5 µN / chip" },
-      { label: "Drive", value: "50V-100V HV" },
-      { label: "Mechanism", value: "Static Casimir + MEMS" },
+      { label: "Thrust", value: "5 uN / chip" },
+      { label: "Power Out", value: "~10 mW / 100-tile" },
+      { label: "EM Output", value: "THz coherent" },
       { label: "Package", value: "5mm QFN / BGA Tile" },
     ],
     status: "fab" as const,
@@ -40,13 +40,13 @@ const CHIPS = [
     name: "REGULUS II",
     subtitle: "ORBITAL HAULER",
     description:
-      "14nm Nanoimprint Lithography on Si₃N₄ ceramic with Mo electrodes. TPMS gyroid geometry creates omnidirectional Casimir cavities. Phonon-photon coupling converts waste heat directly into mechanical thrust - the chip gets colder as it accelerates. Acoustic bandgap materials trap and rectify thermal noise.",
+      "14nm Nanoimprint Lithography on Si3N4 ceramic with Mo electrodes. TPMS gyroid geometry creates omnidirectional Casimir cavities. Phonon-photon coupling converts waste heat directly into mechanical thrust - the chip gets colder as it accelerates. The same phononic architecture that enables endothermic thrust also rectifies broadband vacuum noise into DC power and emits steerable GHz beams from the gyroid aperture.",
     specs: [
       { label: "Process", value: "14nm NIL" },
-      { label: "Material", value: "Si₃N₄ + Mo" },
+      { label: "Material", value: "Si3N4 + Mo" },
       { label: "Thrust", value: "mN range" },
-      { label: "Actuation", value: "Piezo-Photonic Gyroid" },
-      { label: "Mechanism", value: "Dynamic Casimir + Phononic" },
+      { label: "Power Out", value: "W-class harvesting" },
+      { label: "EM Output", value: "GHz steerable beam" },
       { label: "Thermal", value: "Endothermic (cools)" },
     ],
     status: "dev" as const,
@@ -57,13 +57,13 @@ const CHIPS = [
     name: "REGULUS III",
     subtitle: "METRIC DRIVE",
     description:
-      "5nm Atomic Layer Deposition on Lithium Niobate. Chiral Apollonian gasket geometry with Pockels effect modulation at Petahertz frequencies. Applied voltage shifts the crystal refractive index, creating an effective mirror oscillating at near-light speed without physical motion. Broadband zero-point field harvesting.",
+      "5nm Atomic Layer Deposition on Lithium Niobate. Chiral Apollonian gasket geometry with Pockels effect modulation at Petahertz frequencies. Applied voltage shifts the crystal refractive index, creating an effective mirror oscillating at near-light speed without physical motion. Broadband zero-point field harvesting across all three output channels at scale.",
     specs: [
       { label: "Process", value: "5nm ALD" },
-      { label: "Material", value: "Thin-Film LiNbO₃" },
+      { label: "Material", value: "Thin-Film LiNbO3" },
       { label: "Thrust", value: "N-kN range" },
-      { label: "Drive", value: "Voltage Field (Zero Current)" },
-      { label: "Mechanism", value: "Pockels + DCE (PHz)" },
+      { label: "Power Out", value: "kW-class DCE" },
+      { label: "EM Output", value: "Broadband PHz" },
       { label: "Coupling", value: "> Schwinger Limit" },
     ],
     status: "restricted" as const,
@@ -74,46 +74,46 @@ const CHIPS = [
 
 const APPLICATIONS = [
   {
-    tier: "REGULUS I CLASS",
+    tier: "THRUST",
     name: "Orbital Station-Keeping",
     description:
-      "A 100-chip BGA tile produces 500 µN of continuous drag compensation without propellant mass. Satellites maintain orbit indefinitely on solar power alone.",
-    metric: "DELTA-V: UNLIMITED • ISP: ∞",
+      "A 100-chip BGA tile produces 500 uN of continuous drag compensation without propellant mass. Satellites maintain orbit indefinitely on solar power alone.",
+    metric: "DELTA-V: UNLIMITED · ISP: INFINITE",
   },
   {
-    tier: "REGULUS I CLASS",
+    tier: "THRUST",
     name: "Constellation Maintenance",
     description:
-      "Each satellite in a 10,000-unit constellation carries a single Regulus tile. Autonomous drag makeup eliminates the 3-year replacement cycle.",
-    metric: "REPLACEMENT COST: $0 • LIFESPAN: STRUCTURAL",
+      "Each satellite in a 10,000-unit constellation carries a single Regulus tile. Autonomous drag makeup eliminates the 3-year replacement cycle entirely.",
+    metric: "REPLACEMENT COST: $0 · LIFESPAN: STRUCTURAL",
   },
   {
-    tier: "REGULUS II CLASS",
-    name: "Deep Space Transfer",
+    tier: "ELECTRICITY",
+    name: "Eclipse-Period Power",
     description:
-      "Millinewton-class thrust from gyroid arrays enables continuous acceleration trajectories. A 10-panel spacecraft reaches Mars transfer velocity in 14 days.",
-    metric: "MARS TRANSIT: 14 DAYS • FUEL MASS: 0 kg",
+      "DCE energy harvesting from the LC reactive field generates continuous power in Earth shadow, lunar night, and deep space - anywhere solar panels go dark. A 100-chip tile delivers ~10 mW, replacing kilograms of lithium-ion battery mass.",
+    metric: "POWER: ~10 mW / TILE · MASS SAVED: 2-5 kg BATTERIES",
   },
   {
-    tier: "REGULUS II CLASS",
-    name: "Orbital Manufacturing",
+    tier: "ELECTRICITY",
+    name: "Deep Space Auxiliary",
     description:
-      "Space factories require continuous position correction against atmospheric drag and solar radiation pressure. Regulus II arrays provide persistent millinewton-level thrust.",
-    metric: "CORRECTION: CONTINUOUS • DOWNTIME: ZERO",
+      "Beyond Jupiter, solar flux drops below usable thresholds. Casimir energy harvesting works identically at 1 AU and 100 AU - the vacuum is everywhere. A politically viable alternative to RTGs for outer solar system missions.",
+    metric: "RANGE: UNLIMITED · NO NUCLEAR MATERIAL",
   },
   {
-    tier: "REGULUS III CLASS",
-    name: "Interplanetary Cargo",
+    tier: "EM RADIATION",
+    name: "THz Communication Link",
     description:
-      "Kilonewton-scale thrust from chiral LiNbO₃ arrays moves tonnage between planetary bodies without chemical propellant.",
-    metric: "THRUST: kN CLASS • MECHANISM: DCE + POCKELS",
+      "Fractal cavity resonance emits coherent terahertz radiation from the chip aperture. Narrow-beam THz links between constellation satellites enable high-bandwidth intersatellite communication without conventional RF hardware.",
+    metric: "BAND: THz COHERENT · HARDWARE: ZERO ADDITIONAL",
   },
   {
-    tier: "REGULUS III CLASS",
-    name: "Gravitational Research",
+    tier: "EM RADIATION",
+    name: "Active Sensing & Radar",
     description:
-      "Regulus III arrays operating near the Schwinger limit produce measurable spacetime metric perturbations. Laboratory-scale gravity gradient generation.",
-    metric: "FIELD: > 1.3×10¹⁸ V/m • REGIME: POST-SCHWINGER",
+      "Steerable GHz beams from gyroid apertures enable on-chip radar for proximity sensing, debris detection, and formation flying without dedicated antenna systems.",
+    metric: "BEAM: GHz STEERABLE · MASS: CHIP-INTEGRATED",
   },
 ];
 
@@ -147,14 +147,14 @@ const Regulus = () => {
         {/* Animated Stats */}
         <div className="relative z-10 border-y border-regulus-gold/10 bg-[rgba(10,10,10,0.4)] backdrop-blur-md">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-8 px-5 py-10 md:gap-16 md:py-14">
-            <AnimatedStat end={5} suffix=" µN" label="Per Chip Thrust" />
+            <AnimatedStat end={3} suffix="" label="Outputs Per Die" />
+            <AnimatedStat end={5} suffix=" uN" label="Per Chip Thrust" />
             <div className="text-center">
               <div className="font-orbitron text-2xl font-bold text-regulus-gold md:text-3xl">∞</div>
               <div className="mt-1 font-share-tech text-[0.65em] uppercase tracking-[0.15em] text-regulus-text-dim">ISP</div>
             </div>
-            <AnimatedStat end={180} suffix="nm" label="BCD Process" />
-            <AnimatedStat end={10} suffix=" GHz" label="Drive Frequency" />
-            <AnimatedStat end={10000} suffix="" label="Quality Factor" />
+            <AnimatedStat end={10} suffix=" mW" label="Power / 100-Tile" />
+            <AnimatedStat end={10} suffix=" GHz" label="Drive / THz Out" />
           </div>
         </div>
 
@@ -186,7 +186,7 @@ const Regulus = () => {
         </RegulusSection>
 
         {/* Deployment */}
-        <RegulusSection>
+        <RegulusSection id="deployment">
           <SectionTitle>DEPLOYMENT</SectionTitle>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {APPLICATIONS.map((app, i) => (

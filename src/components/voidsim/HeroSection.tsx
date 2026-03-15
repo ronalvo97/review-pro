@@ -30,9 +30,18 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="mb-10 text-lg font-medium text-accent md:text-xl"
+          className="mb-4 text-lg font-medium text-accent md:text-xl"
         >
           The World's First Thrust-Aware EDA
+        </motion.p>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="mb-10 text-sm text-muted-foreground md:text-base"
+        >
+          58,700+ LOC · 172 tests · 35 modules · 13 generators · Zero mock data · Dual output
         </motion.p>
 
         <motion.div

@@ -44,7 +44,7 @@ const RegulusHero = () => {
           transition={{ delay: 0.8 }}
           className="mb-10 text-[2.5vw] tracking-widest text-regulus-text-dim md:text-[1vw]"
         >
-          Solid-state vacuum thruster architecture. Geometry becomes thrust.
+          Solid-state vacuum architecture. Geometry becomes force. Force becomes everything.
         </motion.div>
 
         <motion.div
@@ -57,13 +57,13 @@ const RegulusHero = () => {
             href="#calculator"
             className="inline-block border border-regulus-gold-dim bg-regulus-gold/5 px-10 py-4 font-orbitron text-sm font-bold uppercase tracking-[0.15em] text-regulus-gold transition-all duration-300 hover:-translate-y-0.5 hover:bg-regulus-gold hover:text-regulus-surface hover:shadow-[0_0_25px_rgba(255,215,0,0.3)]"
           >
-            Estimate Thrust
+            Estimate Output
           </a>
           <a
-            href="#architecture"
+            href="#causality"
             className="inline-block border border-regulus-gold-dim bg-regulus-gold/5 px-10 py-4 font-orbitron text-sm font-bold uppercase tracking-[0.15em] text-regulus-gold transition-all duration-300 hover:-translate-y-0.5 hover:bg-regulus-gold hover:text-regulus-surface hover:shadow-[0_0_25px_rgba(255,215,0,0.3)]"
           >
-            View Architecture
+            Three Outputs
           </a>
         </motion.div>
       </motion.div>
