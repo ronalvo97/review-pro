@@ -72,11 +72,7 @@ const ValidationSection = () => {
             <div key={r.chip} className="grid grid-cols-3 border-b border-regulus-copper/10 px-4 py-2.5">
               <span className="font-share-tech text-xs text-regulus-text">{r.chip}</span>
               <span className="text-center font-share-tech text-xs font-bold text-regulus-gold">{r.q}</span>
-              <span className={`text-right font-orbitron text-[0.6em] tracking-wider ${
-                r.status === "PASS" ? "text-green-400" : "text-amber-400"
-              }`}>
-                r.status === "PASS" ? "text-green-400" : "text-amber-400"
-              }`}>
+              <span className={`text-right font-orbitron text-[0.6em] tracking-wider ${r.status === "PASS" ? "text-green-400" : "text-amber-400"}`}>
                 {r.status}
               </span>
             </div>
