@@ -74,46 +74,53 @@ const CHIPS = [
 
 const APPLICATIONS = [
   {
-    tier: "THRUST",
-    name: "Orbital Station-Keeping",
+    tier: "O1 REGULUS",
+    name: "Propellantless Thrust",
     description:
-      "A 100-chip BGA tile produces 500 uN of continuous drag compensation without propellant mass. Satellites maintain orbit indefinitely on solar power alone.",
-    metric: "DELTA-V: UNLIMITED · ISP: INFINITE",
+      "A 100-chip BGA tile produces 500 uN of continuous drag compensation without propellant mass. Satellites maintain orbit indefinitely on solar power alone. ISP is infinite because there is no exhaust.",
+    metric: "DELTA-V: UNLIMITED / ISP: INFINITE",
   },
   {
-    tier: "THRUST",
-    name: "Constellation Maintenance",
+    tier: "O2 VOID CELL",
+    name: "DCE Energy Harvesting",
     description:
-      "Each satellite in a 10,000-unit constellation carries a single Regulus tile. Autonomous drag makeup eliminates the 3-year replacement cycle entirely.",
-    metric: "REPLACEMENT COST: $0 · LIFESPAN: STRUCTURAL",
+      "LC reactive voltage rectified into DC power. Works in eclipse, lunar night, and deep space - anywhere solar panels go dark. A 100-chip tile delivers continuous power from a reservoir that never depletes.",
+    metric: "POWER: ~10 mW / TILE / RANGE: UNLIMITED",
   },
   {
-    tier: "ELECTRICITY",
-    name: "Eclipse-Period Power",
+    tier: "O3 VOID BEAM",
+    name: "Coherent EM Radiation",
     description:
-      "DCE energy harvesting from the LC reactive field generates continuous power in Earth shadow, lunar night, and deep space - anywhere solar panels go dark. A 100-chip tile delivers ~10 mW, replacing kilograms of lithium-ion battery mass.",
-    metric: "POWER: ~10 mW / TILE · MASS SAVED: 2-5 kg BATTERIES",
+      "Fractal cavity resonance emits steerable electromagnetic beams from the chip aperture. Communication, sensing, and radar without dedicated antenna hardware. THz from Regulus I, GHz steerable from Regulus II.",
+    metric: "BAND: THz-GHz COHERENT / HARDWARE: ZERO ADDITIONAL",
   },
   {
-    tier: "ELECTRICITY",
-    name: "Deep Space Auxiliary",
+    tier: "O4 VOID COOL",
+    name: "Endothermic Cooling",
     description:
-      "Beyond Jupiter, solar flux drops below usable thresholds. Casimir energy harvesting works identically at 1 AU and 100 AU - the vacuum is everywhere. A politically viable alternative to RTGs for outer solar system missions.",
-    metric: "RANGE: UNLIMITED · NO NUCLEAR MATERIAL",
+      "Phononic thermal diode converts waste heat into directed mechanical thrust. The chip temperature decreases during operation. Thermal energy becomes kinetic energy - thermodynamically consistent, practically revolutionary.",
+    metric: "MODE: ENDOTHERMIC / THERMAL: SELF-COOLING",
   },
   {
-    tier: "EM RADIATION",
-    name: "THz Communication Link",
+    tier: "O5 VOID SENSE",
+    name: "Vacuum Gradient Sensing",
     description:
-      "Fractal cavity resonance emits coherent terahertz radiation from the chip aperture. Narrow-beam THz links between constellation satellites enable high-bandwidth intersatellite communication without conventional RF hardware.",
-    metric: "BAND: THz COHERENT · HARDWARE: ZERO ADDITIONAL",
+      "Casimir force sensitivity to sub-nanometer gap changes enables acceleration sensing at resolutions unreachable by conventional MEMS accelerometers. The same geometry that produces thrust also measures it.",
+    metric: "SENSITIVITY: d^-4 SCALING / DUAL-USE GEOMETRY",
   },
   {
-    tier: "EM RADIATION",
-    name: "Active Sensing & Radar",
+    tier: "O6 VOID MIND",
+    name: "Geometry-as-Logic",
     description:
-      "Steerable GHz beams from gyroid apertures enable on-chip radar for proximity sensing, debris detection, and formation flying without dedicated antenna systems.",
-    metric: "BEAM: GHz STEERABLE · MASS: CHIP-INTEGRATED",
+      "The fractal shape performs phase calculation via resonance. No CPU required for core physics. Cavity width encodes computation the way neural network weights encode intelligence. Matter computing.",
+    metric: "PARADIGM: MATTER COMPUTING / CPU: NONE REQUIRED",
+  },
+  {
+    tier: "O7 STAR-BREAKER",
+    name: "Spacetime Engineering",
+    description:
+      "At sufficient field densities the local metric tensor is perturbed measurably. Regulus III operating parameters approach the regime where vacuum structure itself becomes an engineering variable.",
+    metric: "REGIME: METRIC PERTURBATION / STATUS: RESTRICTED",
   },
 ];
 
