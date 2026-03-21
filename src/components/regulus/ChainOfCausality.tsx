@@ -136,7 +136,7 @@ const ChainOfCausality = () => {
         style={{ borderRadius: "2px" }}
       >
         <div className="font-orbitron text-[0.6em] tracking-[0.2em] text-regulus-gold">
-          THREE OUTPUTS FROM ONE DIE
+          FOUR PRIMARY OUTPUTS FROM ONE DIE
         </div>
       </motion.div>
 
