@@ -141,7 +141,7 @@ const ChainOfCausality = () => {
       </motion.div>
 
       {/* 3 Output cards */}
-      <div className="mx-auto grid max-w-3xl grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="mx-auto grid max-w-3xl grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         {OUTPUTS.map((output, i) => (
           <motion.div
             key={output.label}
