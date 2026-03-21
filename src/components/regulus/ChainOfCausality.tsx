@@ -42,6 +42,12 @@ const OUTPUTS = [
     sub: "Coherent THz/GHz Emission",
     detail: "Fractal cavity resonance emits steerable electromagnetic beams. Communication, sensing, and radar from the chip aperture.",
   },
+  {
+    icon: <Thermometer className="h-5 w-5" />,
+    label: "COOLING",
+    sub: "Endothermic Operation",
+    detail: "Phononic thermal diode converts waste heat into thrust. The chip gets colder as it accelerates. Thermodynamically consistent.",
+  },
 ];
 
 const ChainOfCausality = () => {
