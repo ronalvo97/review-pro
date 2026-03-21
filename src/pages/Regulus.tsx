@@ -192,9 +192,12 @@ const Regulus = () => {
           <ChainOfCausality />
         </RegulusSection>
 
-        {/* Deployment */}
+        {/* Product Outputs */}
         <RegulusSection id="deployment">
-          <SectionTitle>DEPLOYMENT</SectionTitle>
+          <SectionTitle>SEVEN PRODUCT OUTPUTS</SectionTitle>
+          <p className="mx-auto mb-10 max-w-3xl text-center font-share-tech text-sm leading-relaxed text-regulus-text-dim">
+            One die. Seven simultaneous outputs. Each is a direct consequence of the same vacuum coupling physics - not separate mechanisms bolted on. The geometry produces all seven because it cannot choose to produce only one.
+          </p>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {APPLICATIONS.map((app, i) => (
               <AppTile key={app.name} {...app} index={i} />
