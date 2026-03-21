@@ -81,7 +81,6 @@ const ValidationSection = () => {
         <p className="mt-3 text-center font-share-tech text-[0.7em] text-regulus-text-dim">
           {"Q > 1000 is the minimum threshold for sustained vacuum coupling. 6 of 12 chip designs exceed this. Before the physics pipeline overhaul, 0 of 12 passed."}
         </p>
-        </p>
       </motion.div>
 
       {/* Artifact Protocol */}
