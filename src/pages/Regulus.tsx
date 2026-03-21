@@ -8,6 +8,7 @@ import AppTile from "@/components/regulus/AppTile";
 import ModuleShowcase from "@/components/regulus/ModuleShowcase";
 import ChainOfCausality from "@/components/regulus/ChainOfCausality";
 import FAQSection from "@/components/regulus/FAQSection";
+import ValidationSection from "@/components/regulus/ValidationSection";
 import FounderSection from "@/components/regulus/FounderSection";
 import WaitlistSection from "@/components/regulus/WaitlistSection";
 import RegulusFooter from "@/components/regulus/RegulusFooter";
