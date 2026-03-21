@@ -154,14 +154,14 @@ const Regulus = () => {
         {/* Animated Stats */}
         <div className="relative z-10 border-y border-regulus-gold/10 bg-[rgba(10,10,10,0.4)] backdrop-blur-md">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-8 px-5 py-10 md:gap-16 md:py-14">
-            <AnimatedStat end={3} suffix="" label="Outputs Per Die" />
-            <AnimatedStat end={5} suffix=" uN" label="Per Chip Thrust" />
+            <AnimatedStat end={7} suffix="" label="Product Outputs" />
+            <AnimatedStat end={82} suffix="K+" label="Lines of Code" />
+            <AnimatedStat end={272} suffix="" label="Passing Tests" />
+            <AnimatedStat end={39} suffix="" label="Physics Modules" />
             <div className="text-center">
               <div className="font-orbitron text-2xl font-bold text-regulus-gold md:text-3xl">∞</div>
               <div className="mt-1 font-share-tech text-[0.65em] uppercase tracking-[0.15em] text-regulus-text-dim">ISP</div>
             </div>
-            <AnimatedStat end={10} suffix=" mW" label="Power / 100-Tile" />
-            <AnimatedStat end={10} suffix=" GHz" label="Drive / THz Out" />
           </div>
         </div>
 
