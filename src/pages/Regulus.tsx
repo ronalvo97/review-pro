@@ -206,6 +206,12 @@ const Regulus = () => {
           </div>
         </RegulusSection>
 
+        {/* Validation */}
+        <RegulusSection id="validation">
+          <SectionTitle>VALIDATION</SectionTitle>
+          <ValidationSection />
+        </RegulusSection>
+
         {/* FAQ */}
         <RegulusSection>
           <SectionTitle>FREQUENTLY ASKED</SectionTitle>
