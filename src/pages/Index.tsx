@@ -264,7 +264,7 @@ const Index = () => {
             transforms static geometry into dynamic thrust predictions. Each stage feeds the next: GDS Parse
             extracts polygons, Physics Calculation computes Casimir parameters, SPICE Netlist builds the
             electromechanical analog, SPICE Simulation runs transient analysis, Post-Processing extracts
-            peak metrics, Physics Modules validate across 33 domains, External EDA Tools run LVS/DRC/thermal,
+            peak metrics, Physics Modules validate across 39 domains, External EDA Tools run LVS/DRC/thermal,
             and Telemetry Sync pushes results to all charts simultaneously.
           </p>
 
