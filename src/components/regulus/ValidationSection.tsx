@@ -75,6 +75,8 @@ const ValidationSection = () => {
               <span className={`text-right font-orbitron text-[0.6em] tracking-wider ${
                 r.status === "PASS" ? "text-green-400" : "text-amber-400"
               }`}>
+                r.status === "PASS" ? "text-green-400" : "text-amber-400"
+              }`}>
                 {r.status}
               </span>
             </div>
