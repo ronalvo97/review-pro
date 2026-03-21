@@ -8,6 +8,7 @@ import AppTile from "@/components/regulus/AppTile";
 import ModuleShowcase from "@/components/regulus/ModuleShowcase";
 import ChainOfCausality from "@/components/regulus/ChainOfCausality";
 import FAQSection from "@/components/regulus/FAQSection";
+import ValidationSection from "@/components/regulus/ValidationSection";
 import FounderSection from "@/components/regulus/FounderSection";
 import WaitlistSection from "@/components/regulus/WaitlistSection";
 import RegulusFooter from "@/components/regulus/RegulusFooter";
@@ -21,7 +22,7 @@ import chipRegulus3 from "@/assets/chip-regulus-3.jpg";
 const CHIPS = [
   {
     name: "REGULUS I",
-    subtitle: "STATION KEEPER",
+    subtitle: "DARK-STAR",
     description:
       "180nm BCD silicon. Gradient Menger sponge fractal geometry with MEMS comb actuators driven at 100V. The fractal capacitance of 1.2 uF resonates with sub-picoHenry trace inductance at 10 GHz, generating 24.5 kV internal reactive fields that couple to quantum vacuum fluctuations. Three outputs from one die: propellantless thrust for station-keeping, DCE energy harvesting for eclipse-period power, and coherent THz radiation from cavity resonance.",
     specs: [
@@ -38,7 +39,7 @@ const CHIPS = [
   },
   {
     name: "REGULUS II",
-    subtitle: "ORBITAL HAULER",
+    subtitle: "DARK-TIDE",
     description:
       "14nm Nanoimprint Lithography on Si3N4 ceramic with Mo electrodes. TPMS gyroid geometry creates omnidirectional Casimir cavities. Phonon-photon coupling converts waste heat directly into mechanical thrust - the chip gets colder as it accelerates. The same phononic architecture that enables endothermic thrust also rectifies broadband vacuum noise into DC power and emits steerable GHz beams from the gyroid aperture.",
     specs: [
@@ -55,7 +56,7 @@ const CHIPS = [
   },
   {
     name: "REGULUS III",
-    subtitle: "METRIC DRIVE",
+    subtitle: "STAR-BREAKER",
     description:
       "5nm Atomic Layer Deposition on Lithium Niobate. Chiral Apollonian gasket geometry with Pockels effect modulation at Petahertz frequencies. Applied voltage shifts the crystal refractive index, creating an effective mirror oscillating at near-light speed without physical motion. Broadband zero-point field harvesting across all three output channels at scale.",
     specs: [
@@ -74,46 +75,53 @@ const CHIPS = [
 
 const APPLICATIONS = [
   {
-    tier: "THRUST",
-    name: "Orbital Station-Keeping",
+    tier: "O1 REGULUS",
+    name: "Propellantless Thrust",
     description:
-      "A 100-chip BGA tile produces 500 uN of continuous drag compensation without propellant mass. Satellites maintain orbit indefinitely on solar power alone.",
-    metric: "DELTA-V: UNLIMITED · ISP: INFINITE",
+      "A 100-chip BGA tile produces 500 uN of continuous drag compensation without propellant mass. Satellites maintain orbit indefinitely on solar power alone. ISP is infinite because there is no exhaust.",
+    metric: "DELTA-V: UNLIMITED / ISP: INFINITE",
   },
   {
-    tier: "THRUST",
-    name: "Constellation Maintenance",
+    tier: "O2 VOID CELL",
+    name: "DCE Energy Harvesting",
     description:
-      "Each satellite in a 10,000-unit constellation carries a single Regulus tile. Autonomous drag makeup eliminates the 3-year replacement cycle entirely.",
-    metric: "REPLACEMENT COST: $0 · LIFESPAN: STRUCTURAL",
+      "LC reactive voltage rectified into DC power. Works in eclipse, lunar night, and deep space - anywhere solar panels go dark. A 100-chip tile delivers continuous power from a reservoir that never depletes.",
+    metric: "POWER: ~10 mW / TILE / RANGE: UNLIMITED",
   },
   {
-    tier: "ELECTRICITY",
-    name: "Eclipse-Period Power",
+    tier: "O3 VOID BEAM",
+    name: "Coherent EM Radiation",
     description:
-      "DCE energy harvesting from the LC reactive field generates continuous power in Earth shadow, lunar night, and deep space - anywhere solar panels go dark. A 100-chip tile delivers ~10 mW, replacing kilograms of lithium-ion battery mass.",
-    metric: "POWER: ~10 mW / TILE · MASS SAVED: 2-5 kg BATTERIES",
+      "Fractal cavity resonance emits steerable electromagnetic beams from the chip aperture. Communication, sensing, and radar without dedicated antenna hardware. THz from Regulus I, GHz steerable from Regulus II.",
+    metric: "BAND: THz-GHz COHERENT / HARDWARE: ZERO ADDITIONAL",
   },
   {
-    tier: "ELECTRICITY",
-    name: "Deep Space Auxiliary",
+    tier: "O4 VOID COOL",
+    name: "Endothermic Cooling",
     description:
-      "Beyond Jupiter, solar flux drops below usable thresholds. Casimir energy harvesting works identically at 1 AU and 100 AU - the vacuum is everywhere. A politically viable alternative to RTGs for outer solar system missions.",
-    metric: "RANGE: UNLIMITED · NO NUCLEAR MATERIAL",
+      "Phononic thermal diode converts waste heat into directed mechanical thrust. The chip temperature decreases during operation. Thermal energy becomes kinetic energy - thermodynamically consistent, practically revolutionary.",
+    metric: "MODE: ENDOTHERMIC / THERMAL: SELF-COOLING",
   },
   {
-    tier: "EM RADIATION",
-    name: "THz Communication Link",
+    tier: "O5 VOID SENSE",
+    name: "Vacuum Gradient Sensing",
     description:
-      "Fractal cavity resonance emits coherent terahertz radiation from the chip aperture. Narrow-beam THz links between constellation satellites enable high-bandwidth intersatellite communication without conventional RF hardware.",
-    metric: "BAND: THz COHERENT · HARDWARE: ZERO ADDITIONAL",
+      "Casimir force sensitivity to sub-nanometer gap changes enables acceleration sensing at resolutions unreachable by conventional MEMS accelerometers. The same geometry that produces thrust also measures it.",
+    metric: "SENSITIVITY: d^-4 SCALING / DUAL-USE GEOMETRY",
   },
   {
-    tier: "EM RADIATION",
-    name: "Active Sensing & Radar",
+    tier: "O6 VOID MIND",
+    name: "Geometry-as-Logic",
     description:
-      "Steerable GHz beams from gyroid apertures enable on-chip radar for proximity sensing, debris detection, and formation flying without dedicated antenna systems.",
-    metric: "BEAM: GHz STEERABLE · MASS: CHIP-INTEGRATED",
+      "The fractal shape performs phase calculation via resonance. No CPU required for core physics. Cavity width encodes computation the way neural network weights encode intelligence. Matter computing.",
+    metric: "PARADIGM: MATTER COMPUTING / CPU: NONE REQUIRED",
+  },
+  {
+    tier: "O7 STAR-BREAKER",
+    name: "Spacetime Engineering",
+    description:
+      "At sufficient field densities the local metric tensor is perturbed measurably. Regulus III operating parameters approach the regime where vacuum structure itself becomes an engineering variable.",
+    metric: "REGIME: METRIC PERTURBATION / STATUS: RESTRICTED",
   },
 ];
 
@@ -147,14 +155,14 @@ const Regulus = () => {
         {/* Animated Stats */}
         <div className="relative z-10 border-y border-regulus-gold/10 bg-[rgba(10,10,10,0.4)] backdrop-blur-md">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-8 px-5 py-10 md:gap-16 md:py-14">
-            <AnimatedStat end={3} suffix="" label="Outputs Per Die" />
-            <AnimatedStat end={5} suffix=" uN" label="Per Chip Thrust" />
+            <AnimatedStat end={7} suffix="" label="Product Outputs" />
+            <AnimatedStat end={82} suffix="K+" label="Lines of Code" />
+            <AnimatedStat end={272} suffix="" label="Passing Tests" />
+            <AnimatedStat end={39} suffix="" label="Physics Modules" />
             <div className="text-center">
               <div className="font-orbitron text-2xl font-bold text-regulus-gold md:text-3xl">∞</div>
               <div className="mt-1 font-share-tech text-[0.65em] uppercase tracking-[0.15em] text-regulus-text-dim">ISP</div>
             </div>
-            <AnimatedStat end={10} suffix=" mW" label="Power / 100-Tile" />
-            <AnimatedStat end={10} suffix=" GHz" label="Drive / THz Out" />
           </div>
         </div>
 
@@ -185,14 +193,23 @@ const Regulus = () => {
           <ChainOfCausality />
         </RegulusSection>
 
-        {/* Deployment */}
+        {/* Product Outputs */}
         <RegulusSection id="deployment">
-          <SectionTitle>DEPLOYMENT</SectionTitle>
+          <SectionTitle>SEVEN PRODUCT OUTPUTS</SectionTitle>
+          <p className="mx-auto mb-10 max-w-3xl text-center font-share-tech text-sm leading-relaxed text-regulus-text-dim">
+            One die. Seven simultaneous outputs. Each is a direct consequence of the same vacuum coupling physics - not separate mechanisms bolted on. The geometry produces all seven because it cannot choose to produce only one.
+          </p>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {APPLICATIONS.map((app, i) => (
               <AppTile key={app.name} {...app} index={i} />
             ))}
           </div>
+        </RegulusSection>
+
+        {/* Validation */}
+        <RegulusSection id="validation">
+          <SectionTitle>VALIDATION</SectionTitle>
+          <ValidationSection />
         </RegulusSection>
 
         {/* FAQ */}

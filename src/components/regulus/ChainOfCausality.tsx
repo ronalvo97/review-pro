@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Hexagon, Radio, Waves, Rocket, Zap, Signal } from "lucide-react";
+import { Hexagon, Radio, Waves, Rocket, Zap, Signal, Thermometer } from "lucide-react";
 
 const STAGES = [
   {
@@ -41,6 +41,12 @@ const OUTPUTS = [
     label: "EM RADIATION",
     sub: "Coherent THz/GHz Emission",
     detail: "Fractal cavity resonance emits steerable electromagnetic beams. Communication, sensing, and radar from the chip aperture.",
+  },
+  {
+    icon: <Thermometer className="h-5 w-5" />,
+    label: "COOLING",
+    sub: "Endothermic Operation",
+    detail: "Phononic thermal diode converts waste heat into thrust. The chip gets colder as it accelerates. Thermodynamically consistent.",
   },
 ];
 
@@ -130,12 +136,12 @@ const ChainOfCausality = () => {
         style={{ borderRadius: "2px" }}
       >
         <div className="font-orbitron text-[0.6em] tracking-[0.2em] text-regulus-gold">
-          THREE OUTPUTS FROM ONE DIE
+          FOUR PRIMARY OUTPUTS FROM ONE DIE
         </div>
       </motion.div>
 
       {/* 3 Output cards */}
-      <div className="mx-auto grid max-w-3xl grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="mx-auto grid max-w-3xl grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         {OUTPUTS.map((output, i) => (
           <motion.div
             key={output.label}
