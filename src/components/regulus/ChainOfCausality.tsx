@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Hexagon, Radio, Waves, Rocket, Zap, Signal } from "lucide-react";
+import { Hexagon, Radio, Waves, Rocket, Zap, Signal, Thermometer } from "lucide-react";
 
 const STAGES = [
   {
