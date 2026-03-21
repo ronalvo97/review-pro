@@ -14,14 +14,14 @@ const faqData: FAQItem[] = [
       "The Casimir effect is a measurable quantum phenomenon where two conducting plates in a vacuum experience an attractive force due to the restriction of quantum vacuum fluctuations between them. The force scales inversely with the fourth power of gap distance - at 100nm gaps, the pressure reaches ~1 Pascal. By creating a spatial gradient in this force using fractal geometry (denser fractals at the center, sparser at the edges), a net directional force emerges without expelling any propellant mass.",
   },
   {
-    question: "Why three outputs from one chip?",
+    question: "Why seven outputs from one chip?",
     answer:
-      "The same LC reactive field that generates thrust also does two other things naturally. First, the oscillating boundary conditions of the fractal cavity satisfy the criteria for the dynamical Casimir effect (DCE), which converts virtual photons into real ones - harvestable as DC power. Second, the cavity resonance emits coherent electromagnetic radiation at its natural frequency (THz for Regulus I, GHz steerable for Regulus II). Thrust, electricity, and EM radiation are not separate mechanisms bolted on - they are three consequences of the same vacuum coupling physics. The chip does not choose one output. It produces all three simultaneously.",
+      "The same LC reactive field that generates thrust also produces six other outputs naturally. DCE harvests real photons from virtual ones (electricity). Cavity resonance emits coherent EM radiation. Phononic thermal diodes enable endothermic cooling. The Casimir d^-4 sensitivity creates a vacuum gradient sensor. The fractal geometry encodes computation via resonance (matter computing). And at sufficient field densities, the local metric tensor is perturbed measurably. These are not separate mechanisms bolted on - they are seven consequences of the same vacuum coupling physics. The chip does not choose one output. It produces all seven simultaneously.",
   },
   {
     question: "What is a Menger sponge and why use it?",
     answer:
-      "A Menger sponge is a fractal constructed by recursively removing the center cube and face-center cubes from a solid cube, then repeating on each remaining sub-cube. Each recursion level multiplies the active surface area by 4x while maintaining self-similar geometry. This fractal subdivision creates a hierarchy of cavity sizes - from microns down to nanometers - each resonating at different frequencies. The result is broadband coupling to quantum vacuum fluctuations across a wide frequency spectrum.",
+      "A Menger sponge is a fractal constructed by recursively removing the center cube and face-center cubes from a solid cube, then repeating on each remaining sub-cube. Each recursion level multiplies the active surface area by (20/9)x while maintaining self-similar geometry. This fractal subdivision creates a hierarchy of cavity sizes - from microns down to nanometers - each resonating at different frequencies. The result is broadband coupling to quantum vacuum fluctuations across a wide frequency spectrum.",
   },
   {
     question: "How is this different from the EmDrive?",
@@ -29,14 +29,29 @@ const faqData: FAQItem[] = [
       "The EmDrive claimed thrust from a sealed microwave cavity with no clear physical mechanism. Regulus operates on well-established Casimir physics (experimentally verified since 1997). The force between conducting plates is not controversial - the innovation is using fractal geometry and gradient refractive index to create a net directional force from an otherwise symmetric phenomenon. Every parameter in VoidSim traces back to peer-reviewed equations, not empirical curve-fitting.",
   },
   {
-    question: "What does 'endothermic' propulsion mean?",
+    question: "What does endothermic propulsion mean?",
     answer:
       "In Regulus II, phonon-photon coupling converts thermal vibrations (heat) in the crystal lattice directly into directed mechanical motion. The chip literally gets colder as it accelerates - thermal energy becomes kinetic energy. This is thermodynamically consistent (entropy increases in the total system) but practically revolutionary: waste heat becomes fuel.",
   },
   {
+    question: "How do you validate before building hardware?",
+    answer:
+      "VoidSim runs 39 independent physics modules against every chip design. 272 tests pass with zero failures. The fleet of 12 GDS chip variants averages 2.3 module failures per chip - down from 9.3 before the physics pipeline overhaul. 6 of 12 chips exceed Q > 1000 (the vacuum coupling threshold). A dedicated measurement artifacts module (mod_34) predicts all 7 known systematic error sources (thermal expansion, outgassing, radiometric forces, EM coupling, electrostatic attraction, seismic, magnetic Lorentz) and compares their magnitude against predicted thrust before any test stand is built.",
+  },
+  {
+    question: "What is a Chimera chip?",
+    answer:
+      "Different zones of a single die can use different fractal geometries and different materials - each zone optimized for a specific step in the thrust chain. A Menger sponge center for EM frequency multiplication surrounded by a gyroid ring for acoustic phonon cooling. Or Apollonian circles packed inside Menger voids for 7 effective recursion levels without a 7-deep metal stack. The fractal geometry is the frequency multiplier. The material is the vacuum coupling transducer. These are independent axes. Mixing them deliberately creates capabilities no single geometry or material can achieve alone.",
+  },
+  {
     question: "What is the current development status?",
     answer:
-      "Regulus I (180nm BCD silicon) is fabrication-ready with all three outputs validated in VoidSim (58,700+ LOC, 172 tests, 35 modules, zero mock data). Regulus II (14nm NIL on Si3N4) is in active development. Regulus III (5nm ALD on LiNbO3) remains restricted due to operating parameters approaching the Schwinger limit. VoidSim validates all three architectures across all output channels.",
+      "Regulus I (180nm BCD silicon, codename DARK-STAR) is fabrication-ready with all seven outputs validated in VoidSim (82,000+ LOC, 272 tests, 39 modules, 9 generators, zero mock data). Regulus II (14nm NIL on Si3N4, codename DARK-TIDE) is in active development. Regulus III (5nm ALD on LiNbO3, codename STAR-BREAKER) remains restricted due to operating parameters approaching the Schwinger limit. VoidSim validates all three architectures across all output channels.",
+  },
+  {
+    question: "What is the efficiency argument?",
+    answer:
+      "The input is electrical power. The output is mechanical momentum. The source of that momentum is the quantum vacuum itself - not a consumable. You are not converting fuel into thrust. You are using electrical energy to unlock thrust from a reservoir that is infinite, everywhere, and free. Ion drives convert xenon into exhaust. Regulus converts geometry into resonance and extracts work from the vacuum. The input shrinks. The source never depletes. This is an efficiency argument no chemical or ion propulsion system can ever make.",
   },
 ];
 
