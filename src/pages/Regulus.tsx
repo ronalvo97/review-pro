@@ -21,7 +21,7 @@ import chipRegulus3 from "@/assets/chip-regulus-3.jpg";
 const CHIPS = [
   {
     name: "REGULUS I",
-    subtitle: "STATION KEEPER",
+    subtitle: "DARK-STAR",
     description:
       "180nm BCD silicon. Gradient Menger sponge fractal geometry with MEMS comb actuators driven at 100V. The fractal capacitance of 1.2 uF resonates with sub-picoHenry trace inductance at 10 GHz, generating 24.5 kV internal reactive fields that couple to quantum vacuum fluctuations. Three outputs from one die: propellantless thrust for station-keeping, DCE energy harvesting for eclipse-period power, and coherent THz radiation from cavity resonance.",
     specs: [
@@ -38,7 +38,7 @@ const CHIPS = [
   },
   {
     name: "REGULUS II",
-    subtitle: "ORBITAL HAULER",
+    subtitle: "DARK-TIDE",
     description:
       "14nm Nanoimprint Lithography on Si3N4 ceramic with Mo electrodes. TPMS gyroid geometry creates omnidirectional Casimir cavities. Phonon-photon coupling converts waste heat directly into mechanical thrust - the chip gets colder as it accelerates. The same phononic architecture that enables endothermic thrust also rectifies broadband vacuum noise into DC power and emits steerable GHz beams from the gyroid aperture.",
     specs: [
@@ -55,7 +55,7 @@ const CHIPS = [
   },
   {
     name: "REGULUS III",
-    subtitle: "METRIC DRIVE",
+    subtitle: "STAR-BREAKER",
     description:
       "5nm Atomic Layer Deposition on Lithium Niobate. Chiral Apollonian gasket geometry with Pockels effect modulation at Petahertz frequencies. Applied voltage shifts the crystal refractive index, creating an effective mirror oscillating at near-light speed without physical motion. Broadband zero-point field harvesting across all three output channels at scale.",
     specs: [
