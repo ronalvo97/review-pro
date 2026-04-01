@@ -195,8 +195,7 @@ const Landing = () => {
             { value: "5 µN", label: "Per Chip Thrust" },
             { value: "∞", label: "ISP" },
             { value: "180nm", label: "BCD Process" },
-            { value: "10 GHz", label: "Drive Frequency" },
-            { value: "Q > 10⁴", label: "Quality Factor" },
+            { value: "3", label: "Chip Generations" },
           ].map((stat, i) => (
             <motion.div
               key={stat.label}

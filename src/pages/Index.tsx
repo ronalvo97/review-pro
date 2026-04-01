@@ -484,11 +484,10 @@ const Index = () => {
           </p>
 
           <p className="mb-6 leading-relaxed text-foreground/85">
-            The R_TRACE/R_DAMP ratio of 320,184x in the current Regulus I design reveals the engineering
-            challenge: trace resistance overwhelms vacuum damping by five orders of magnitude, killing the
-            Q-factor from a theoretical maximum of 10,000+ down to 35. The fix is architectural - wider traces,
-            thicker metal (MET3+), shorter paths. VoidSim identifies these bottlenecks automatically. The
-            physics is sound. The geometry needs optimization. That is exactly what a thrust-aware EDA is for.
+            The current Regulus I design reveals the engineering challenge: trace parasitic resistance overwhelms
+            vacuum damping by orders of magnitude, suppressing the Q-factor well below theoretical maximum.
+            The fix is architectural. VoidSim identifies these bottlenecks automatically. The physics is sound.
+            The geometry needs optimization. That is exactly what a thrust-aware EDA is for.
           </p>
 
           <div className="surface-card glow-shadow my-8 overflow-hidden rounded-2xl p-6">

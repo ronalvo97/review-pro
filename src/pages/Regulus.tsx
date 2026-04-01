@@ -61,7 +61,7 @@ const CHIPS = [
       "5nm Atomic Layer Deposition on electro-optic crystal. Chiral Apollonian gasket geometry with Pockels effect modulation at extreme frequencies. Applied voltage shifts crystal refractive index, creating an effective mirror oscillating at near-light speed without physical motion. Broadband zero-point field harvesting across all three output channels at scale.",
     specs: [
       { label: "Process", value: "5nm ALD" },
-      { label: "Material", value: "Thin-Film LiNbO3" },
+      { label: "Material", value: "Electro-Optic Crystal" },
       { label: "Thrust", value: "N-kN range" },
       { label: "Power Out", value: "kW-class DCE" },
       { label: "EM Output", value: "Broadband PHz" },
