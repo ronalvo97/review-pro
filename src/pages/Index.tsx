@@ -353,12 +353,10 @@ const Index = () => {
           <SectionHeading>Physics Validation & Diagnostics</SectionHeading>
 
           <p className="mb-6 leading-relaxed text-foreground/85">
-            VoidSim does not optimize designs. It breaks them. The validation framework runs 33 independent
-            physics checks and reports every failure honestly. The Regulus I darkstar variant triggers three
-            critical diagnostics: Q = 35.0 is below the 1000 threshold for vacuum coupling (WARN), the effective
-            gap of 4568 nm exceeds the 500 nm limit where Casimir force scales as d⁻⁴ (FAIL), and
-            R_TRACE = 25.00 Ohm massively exceeds R_DAMP = 7.81x10^-5 Ohm (FAIL - Q-killer). The verdict:
-            DESIGN NEEDS OPTIMIZATION. This is VoidSim working correctly.
+            VoidSim does not optimize designs. It breaks them. The validation framework runs dozens of independent
+            physics checks and reports every failure honestly. Design variants trigger diagnostics across Q-factor
+            thresholds, cavity gap limits, and parasitic resistance ratios. The verdict is binary: the geometry
+            either supports vacuum coupling or it needs optimization. This is VoidSim working correctly.
           </p>
 
           <ImageCard
