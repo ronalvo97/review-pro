@@ -370,7 +370,7 @@ const Index = () => {
           <ImageCard
             src={imgProperties}
             alt="Properties panel showing cavity gap analysis, fractal impedance, physics parameters, and per-layer breakdown"
-            caption="Properties panel - Cavity gap 4567.9nm, fractal C=8.016x10^-4 F, Q=35, f_res=72,655 Hz, Casimir force=-5.686x10^-11 N, per-layer polygon counts"
+            caption="Properties panel - cavity gap analysis, fractal impedance, physics parameters, and per-layer polygon breakdown"
           />
 
           <p className="mb-6 leading-relaxed text-foreground/85">
