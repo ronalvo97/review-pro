@@ -272,7 +272,7 @@ const Index = () => {
           <ImageCard
             src={imgConsoleGds}
             alt="Console output showing detailed GDS analysis with fractal area, Menger gain, and impedance translation"
-            caption="GDS Analysis output - 24.39x Menger gain, fractal C = 8.016x10^-4 F (vs flat 1.771x10^-11 F)"
+            caption="GDS Analysis output - Menger gain applied, fractal capacitance computed from geometry"
           />
 
           <p className="mb-6 leading-relaxed text-foreground/85">
