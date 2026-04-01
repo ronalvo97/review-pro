@@ -116,11 +116,11 @@ const Index = () => {
           />
 
           <p className="mb-6 leading-relaxed text-foreground/85">
-            At maximum magnification the recursive structure reaches its terminus. Individual MENGER_L2 subcells
-            sit nested within INDUCTOR_TUNED_2T blocks, surrounded by COMB_DRIVE_N20 routing. The 20 µm
-            scale bar reveals polygon edges approaching the regime where quantum vacuum fluctuations become
-            the dominant electrodynamic phenomenon. The fractal depth-3 subdivision creates a hierarchy of
-            resonant frequencies from the base 10 GHz drive up through terahertz harmonics in the smallest features.
+            At maximum magnification the recursive structure reaches its terminus. Individual fractal subcells
+            sit nested within tuned inductor blocks, surrounded by comb drive routing. At this scale,
+            polygon edges approach the regime where quantum vacuum fluctuations become the dominant
+            electrodynamic phenomenon. The fractal subdivision creates a hierarchy of resonant frequencies
+            from the base drive up through terahertz harmonics in the smallest features.
           </p>
 
           <ImageCard
