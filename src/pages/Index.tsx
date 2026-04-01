@@ -222,12 +222,10 @@ const Index = () => {
           </motion.figure>
 
           <p className="mb-6 leading-relaxed text-foreground/85">
-            When <span className="font-mono text-accent">regulus_I_darkstar_v3.gds</span> loads, VoidSim parses
-            the binary GDSII stream, extracts all polygon boundaries, and initializes the 3D holodeck with extruded
-            geometry data. The console reports: variant detection (Regulus I), module gating (inactive modules grayed
-            out), and holodeck initialization. The layers panel identifies 5 active layers, and the explosion slider
-            enables vertical separation for internal structure inspection.
-          </p>
+            When a GDS file loads, VoidSim parses the binary GDSII stream, extracts all polygon boundaries,
+            and initializes the 3D holodeck with extruded geometry data. The console reports: variant detection,
+            module gating (inactive modules grayed out), and holodeck initialization. The layers panel identifies
+            active layers, and the explosion slider enables vertical separation for internal structure inspection.
 
           <ImageCard
             src={imgBeforeCompile}
