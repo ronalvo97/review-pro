@@ -293,9 +293,8 @@ const Index = () => {
             shows the functional blocks from crystal oscillator through PLL frequency synthesis, power
             amplification, H-tree clock distribution, fractal cavity excitation, to vacuum coupling output.
             Below it, the SPICE Analog circuit translates mechanical physics into electrical equivalents:
-            current = force (I = -56.86 pN), inductance = mass (L = 5.986 nkg), resistance = damping
-            (R = 78.08 µN·s/m), capacitance = compliance (C = 143.5 mm/N). The computed thrust reads
-            5.69x10^-5 uN - matching the Casimir prediction from geometry alone.
+            current represents force, inductance represents mass, resistance represents damping, and
+            capacitance represents compliance. The computed thrust matches the Casimir prediction from geometry alone.
           </p>
         </AnimatedSection>
 
