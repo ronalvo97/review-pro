@@ -362,7 +362,7 @@ const Index = () => {
           <ImageCard
             src={imgConsoleThrust}
             alt="Console showing THRUST ASSESSMENT with WARN and FAIL diagnostics and DESIGN NEEDS OPTIMIZATION verdict"
-            caption="Thrust Assessment - Q=35 (WARN: &lt;1000), Gap=4568nm (FAIL: >500nm), R_TRACE/R_DAMP ratio 320,184x (FAIL: Q-killer). Verdict: DESIGN NEEDS OPTIMIZATION"
+            caption="Thrust Assessment - diagnostics flagging Q-factor, cavity gap, and parasitic resistance issues. Verdict: DESIGN NEEDS OPTIMIZATION"
           />
 
           <ModuleHighlight title="Core Physics Modules" items={CORE_MODULES} />
