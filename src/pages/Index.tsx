@@ -344,7 +344,7 @@ const Index = () => {
           <ImageCard
             src={imgDashboardGds}
             alt="Dashboard view with GDS layers sidebar, telemetry, metrics panel, and tool health"
-            caption="Full dashboard with GDS Layers sidebar - layer toggle controls, telemetry, metrics (5.686e-11 N, Q=35, f_res=7.27e+04 Hz), and 10-tool health monitor"
+            caption="Full dashboard with GDS Layers sidebar - layer toggle controls, telemetry, computed metrics, and tool health monitor"
           />
         </AnimatedSection>
 
