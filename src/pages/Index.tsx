@@ -412,9 +412,8 @@ const Index = () => {
           <p className="leading-relaxed text-foreground/85">
             The emulator serves as both a debugging tool and a teaching instrument. Engineers can scrub to the
             exact microsecond where force transitions from transient oscillation to steady state, correlating
-            the time-domain behavior with the frequency spectrum and thrust map. The sub-attometer displacements
-            confirm that Regulus I operates firmly in the quantum regime - classical mechanics cannot describe
-            motion at 10^-22 meters. This is vacuum engineering.
+            the time-domain behavior with the frequency spectrum and thrust map. Sub-attometer displacements
+            confirm that Regulus I operates firmly in the quantum regime. This is vacuum engineering.
           </p>
         </AnimatedSection>
 
