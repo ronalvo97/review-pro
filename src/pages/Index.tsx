@@ -92,7 +92,7 @@ const Index = () => {
           <ImageCard
             src={imgKlayoutZoomout}
             alt="KLayout full die view of regulus_I_assassin.gds showing REGULUS_TOP cell with all 5 layers"
-            caption="Full die overview in KLayout - REGULUS_TOP cell, 960 x 1110 um, 5 GDS layers visible"
+            caption="Full die overview in KLayout - REGULUS_TOP cell, multiple GDS layers visible"
           />
 
           <p className="mb-6 leading-relaxed text-foreground/85">
