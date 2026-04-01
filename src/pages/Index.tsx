@@ -432,32 +432,32 @@ const Index = () => {
                 {
                   step: "01",
                   title: "Geometry -> Surface Area",
-                  detail: "GDSII polygons define physical boundaries. Total area = 7.808x10^-7 m^2. Menger gain (20/9)^3 = 24.39x yields fractal area = 1.904x10^-5 m^2. The geometry holds information that flat silicon cannot."
+                  detail: "GDSII polygons define physical boundaries. The Menger gain equation amplifies flat area into fractal area by orders of magnitude. The geometry holds information that flat silicon cannot."
                 },
                 {
                   step: "02",
                   title: "Surface Area -> Capacitance",
-                  detail: "Parallel-plate approximation with fractal correction: C_fractal = e0 x A_fractal / d_gap = 8.016x10^-4 F. This is 45 million times the flat capacitance. The fractal creates electromagnetic surface area that quantum vacuum fluctuations respond to."
+                  detail: "Parallel-plate approximation with fractal correction yields effective capacitance many orders of magnitude above flat-plate values. The fractal creates electromagnetic surface area that quantum vacuum fluctuations respond to."
                 },
                 {
                   step: "03",
                   title: "Capacitance -> Resonance",
-                  detail: "LC circuit formed by fractal capacitance (8.016x10^-4 F) and trace inductance (5.986x10^-9 H) resonates at f0 = 1/2pi*sqrt(LC) = 72,655 Hz. At the 10 GHz drive frequency, the capacitive reactance drops to 1.986x10^-8 Ohm - near-zero impedance to vacuum fluctuations."
+                  detail: "LC circuit formed by fractal capacitance and trace inductance establishes the resonant frequency. At the drive frequency, capacitive reactance drops to near-zero impedance to vacuum fluctuations."
                 },
                 {
                   step: "04",
                   title: "Resonance -> Vacuum Modulation",
-                  detail: "The resonant cavity selectively enhances zero-point electromagnetic modes at the cavity frequency while suppressing all others. This creates an asymmetric radiation pressure - more virtual photon impacts on the exterior than the interior. The asymmetry is the force."
+                  detail: "The resonant cavity selectively enhances zero-point electromagnetic modes at the cavity frequency while suppressing all others. This creates an asymmetric radiation pressure. The asymmetry is the force."
                 },
                 {
                   step: "05",
                   title: "Vacuum Modulation -> Casimir Force",
-                  detail: "F_Casimir = -pi^2*hbar*c x A_eff / (240 x d^4) = -5.686x10^-11 N. The negative sign indicates attraction. The d^-4 scaling means halving the gap increases force 16x. At 100nm gaps (Regulus II), force enters the millinewton regime."
+                  detail: "The Casimir force equation with effective area and gap distance yields the net attractive force. The inverse fourth-power gap scaling means halving the gap increases force 16x. Smaller gaps unlock dramatically higher force regimes."
                 },
                 {
                   step: "06",
                   title: "Casimir Force -> Thrust Vector",
-                  detail: "The gradient Menger sponge creates net force asymmetry: denser fractal at center, sparser at edges. The vector sum of all Casimir attractions across the die yields a directional thrust of 5.686x10^-5 uN per chip. Stack 100 chips: 5.686x10^-3 uN. Stack 10,000: 0.5686 uN. The scaling is linear, lossless, and propellantless."
+                  detail: "The gradient fractal geometry creates net force asymmetry: denser fractal at center, sparser at edges. The vector sum of all Casimir attractions across the die yields directional thrust. Chip stacking scales linearly, losslessly, and propellantlessly."
                 },
               ].map(({ step, title, detail }) => (
                 <div key={step} className="flex gap-4">
