@@ -12,7 +12,7 @@ const chipShowcase = [
     src: chipLayer1,
     alt: "Menger sponge fractal die - top-down view of gold metal layer on silicon substrate",
     label: "REGULUS I - FRACTAL DIE",
-    caption: "Gradient Menger sponge on 180nm BCD silicon. 256 fractal tiles, 10 GHz resonance.",
+    caption: "Gradient Menger sponge on 180nm BCD silicon. Fractal tiling with engineered resonance.",
   },
   {
     src: chipLayer2,
