@@ -217,7 +217,7 @@ const Index = () => {
                 className="w-full rounded-xl object-cover shadow-lg shadow-accent/10"
               />
             <figcaption className="mt-4 text-center text-sm font-medium italic text-accent">
-              Load GDSII dialog - 13 chip variants across Regulus I, II, and III generations, sizes from 1 KB to 2,556 KB
+              Load GDSII dialog - multiple chip variants across Regulus I, II, and III generations
             </figcaption>
           </motion.figure>
 
