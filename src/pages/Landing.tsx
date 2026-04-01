@@ -129,7 +129,7 @@ const Landing = () => {
             </h2>
             <span className="mx-auto block h-0.5 w-12 bg-regulus-copper" />
             <p className="mx-auto mt-5 max-w-xl px-2 text-xs text-regulus-text-dim sm:text-sm">
-              Fractal geometry etched into metal layers. Each recursion level multiplies active surface area by 4×,
+              Fractal geometry etched into metal layers. Each recursion level multiplies active surface area,
               amplifying Casimir force coupling to quantum vacuum fluctuations.
             </p>
           </motion.div>
