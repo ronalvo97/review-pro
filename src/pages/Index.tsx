@@ -83,10 +83,9 @@ const Index = () => {
           <SectionHeading>Regulus Chip Architecture</SectionHeading>
 
           <p className="mb-6 leading-relaxed text-foreground/85">
-            The Regulus I chip - codename <span className="font-mono text-accent">regulus_I_assassin.gds</span> - is
-            a 960 × 1110 µm die fabricated on 180nm BCD silicon. The layout contains 40,400 polygons distributed
-            across 5 GDS layers, encoding a gradient Menger sponge fractal geometry with MEMS comb-drive actuators
-            rated for 100V operation. Every polygon edge defines a Casimir cavity. Every cavity generates force.
+            The Regulus I chip is fabricated on 180nm BCD silicon. The layout contains tens of thousands of polygons
+            distributed across multiple GDS layers, encoding a gradient Menger sponge fractal geometry with MEMS
+            comb-drive actuators. Every polygon edge defines a Casimir cavity. Every cavity generates force.
             Geometry is the engine.
           </p>
 
