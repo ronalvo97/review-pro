@@ -314,7 +314,7 @@ const Index = () => {
           <ImageCard
             src={imgGraphs}
             alt="Expanded telemetry window showing all 8 graphs: Thrust vs Time, Frequency Spectrum, Vacuum Noise Floor, Power-Efficiency, Spatial Thrust Map, Phase Coherence Matrix, Temperature Evolution, Mission Profile"
-            caption="All 8 Telemetry Graphs - Thrust transient, frequency spectrum, vacuum noise floor (SNR 20.9 dB), power-efficiency map, spatial thrust heatmap, phase coherence (LOCKED 0.0 deg), thermal profile (300K steady), mission dV projection"
+            caption="All 8 Telemetry Graphs - Thrust transient, frequency spectrum, vacuum noise floor, power-efficiency map, spatial thrust heatmap, phase coherence, thermal profile, mission dV projection"
           />
 
           <div className="highlight-border my-8 rounded-2xl p-8">
