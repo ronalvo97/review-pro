@@ -196,19 +196,9 @@ const Index = () => {
           <SectionHeading>Loading Real Chip Geometry</SectionHeading>
 
           <p className="mb-6 leading-relaxed text-foreground/85">
-            The Regulus foundation directory contains 13 GDS files spanning all three chip generations. Regulus I
-            variants include <span className="font-mono text-accent">assassin</span>,{" "}
-            <span className="font-mono text-accent">darkstar_v3</span>,{" "}
-            <span className="font-mono text-accent">eventhorizon_v5</span>, and{" "}
-            <span className="font-mono text-accent">voidhammer_v4</span>. Regulus II files cover{" "}
-            <span className="font-mono text-accent">abyssal_v5</span>,{" "}
-            <span className="font-mono text-accent">darktide_v3</span>,{" "}
-            <span className="font-mono text-accent">gyroid</span>, and{" "}
-            <span className="font-mono text-accent">leviathan_v4</span>. Regulus III includes{" "}
-            <span className="font-mono text-accent">chiral</span>,{" "}
-            <span className="font-mono text-accent">genesis_v4</span>,{" "}
-            <span className="font-mono text-accent">omega_v5</span>, and{" "}
-            <span className="font-mono text-accent">starbreaker_v3</span>. Each is a complete tape-out-ready layout.
+            The Regulus foundation directory contains multiple GDS files spanning all three chip generations.
+            Each generation includes several design variants optimized for different performance envelopes.
+            Every file is a complete tape-out-ready layout, validated through VoidSim's full physics pipeline.
           </p>
 
           <motion.figure
