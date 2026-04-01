@@ -375,12 +375,11 @@ const Index = () => {
 
           <p className="mb-6 leading-relaxed text-foreground/85">
             The Properties panel consolidates every computed parameter into a single scrollable view. Cavity Gap
-            Analysis shows the effective gap (4567.9 nm), measured average (24,158 nm), measured minimum (1,200 nm),
-            and fractal estimate. Fractal Impedance (C-L-Q) reports the total capacitance, inductance, quality factor,
-            resonant frequency, impedance at resonance (7.808×10⁻⁵ Ω), vacuum coupling coefficient (k_vac = 6.998),
-            and capacitive reactance at 10 GHz. The Physics (Mechanical Analog) section maps Casimir force to mass,
-            damping, and stiffness. The Thrust Output confirms peak thrust, internal electric field strength
-            (7.662×10⁸ V/m), Schwinger proximity (No), and impedance match quality (4,824,927).
+            Analysis shows effective, measured average, measured minimum, and fractal estimate values. Fractal
+            Impedance reports total capacitance, inductance, quality factor, resonant frequency, impedance at
+            resonance, vacuum coupling coefficient, and capacitive reactance. The Physics section maps Casimir
+            force to mechanical analogs. The Thrust Output confirms peak thrust, internal electric field
+            strength, Schwinger proximity assessment, and impedance match quality.
           </p>
 
           <ModuleHighlight title="Advanced Validation Modules" items={ADVANCED_MODULES} />
