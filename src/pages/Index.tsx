@@ -226,6 +226,7 @@ const Index = () => {
             and initializes the 3D holodeck with extruded geometry data. The console reports: variant detection,
             module gating (inactive modules grayed out), and holodeck initialization. The layers panel identifies
             active layers, and the explosion slider enables vertical separation for internal structure inspection.
+          </p>
 
           <ImageCard
             src={imgBeforeCompile}
