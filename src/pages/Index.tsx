@@ -263,10 +263,10 @@ const Index = () => {
 
           <p className="mb-6 leading-relaxed text-foreground/85">
             The GDS analysis stage produces the foundational measurements that every subsequent calculation depends on.
-            The die measures 960.0 × 1110.0 µm with a total GDS area of 7.808×10⁻⁷ m². The fractal
-            surface area amplification reaches 1.904x10^-5 m^2 - a 24.39x Menger gain over the flat
-            footprint. The effective Casimir gap computes to 4567.9 nm via the fractal scaling estimate L/3^(n+1).
-            The richest layer (60/0) contains 40,000 polygons across 5 scanned layers totaling 40,400 polygons.
+            Die dimensions, total area, and polygon counts are extracted directly from the layout. The fractal
+            surface area amplification is computed via the Menger gain equation, yielding orders-of-magnitude
+            increase over the flat footprint. The effective Casimir gap is derived from polygon spacing using
+            fractal scaling estimates.
           </p>
 
           <ImageCard
