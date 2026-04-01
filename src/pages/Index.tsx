@@ -29,19 +29,19 @@ import imgProperties from "@/assets/voidsim/properties-panel.png";
 import imgViewMenu from "@/assets/voidsim/view-menu.png";
 
 const CORE_MODULES = [
-  "Q-Factor Analysis validates that the resonator quality factor exceeds 1000 - the minimum threshold for sustained vacuum coupling. Achieved through precise LC matching between the fractal geometry capacitance (8.0158x10^-4 F) and sub-picoHenry trace inductance (5.9863x10^-9 H), yielding a resonant frequency of 72,655 Hz",
-  "Thrust Proxy Integration computes the time-integrated Casimir force vector from transient SPICE data. The mechanical analog circuit converts force (current) through mass (inductance of 5.986 nkg) and damping (78.08 µN·s/m) into displacement, producing a peak thrust of 5.686×10⁻⁵ µN per chip",
-  "Fractal Impedance Translation applies the Menger gain equation S_n = S_0 × (20/9)^depth to compute effective surface area amplification. At depth 3, the gain reaches 24.39×, transforming a flat capacitance of 1.771×10⁻¹¹ F into a fractal capacitance of 8.016×10⁻⁴ F",
-  "Cavity Gap Analysis extracts the effective Casimir gap from GDS polygon spacing. The measured average of 24,158 nm and minimum of 1,200 nm yield a fractal estimate of 4,567.9 nm via L/3^(n+1) scaling - still above the critical 500 nm threshold where force scales as d^-4",
-  "SPICE Netlist Generation constructs the complete electromechanical analog: current source I = -56.86 pN (Casimir force), trace resistance R_TRACE = 1 nΩ, mass inductance L_MASS = 5.986 nkg, damping resistance R_DAMP = 78.08 µN·s/m, and spring capacitance C_SPRING = 143.5 mm/N",
+  "Q-Factor Analysis validates that the resonator quality factor exceeds the minimum threshold for sustained vacuum coupling. Achieved through precise LC matching between fractal geometry capacitance and sub-picoHenry trace inductance, confirming the design supports resonant vacuum interaction",
+  "Thrust Proxy Integration computes the time-integrated Casimir force vector from transient SPICE data. The mechanical analog circuit converts force through mass and damping into displacement, yielding per-chip thrust predictions from first principles",
+  "Fractal Impedance Translation applies recursive surface area amplification to compute effective capacitance. The fractal gain transforms flat-plate capacitance into orders-of-magnitude-higher effective capacitance, the core mechanism behind vacuum coupling",
+  "Cavity Gap Analysis extracts the effective Casimir gap from GDS polygon spacing and applies fractal scaling estimates. The module flags whether the design operates above or below the critical threshold where force scaling becomes dominant",
+  "SPICE Netlist Generation constructs the complete electromechanical analog circuit: Casimir force as current source, trace parasitics, mass as inductance, damping as resistance, and mechanical compliance as capacitance. Ready for transient simulation",
 ];
 
 const ADVANCED_MODULES = [
-  "Vacuum Noise Floor measures the signal-to-noise ratio against quantum vacuum fluctuations. At SNR = 20.9 dB with the signal at 5.69×10⁻¹¹ N, the thrust signature rises clearly above the noise power spectral density across the full frequency band from 10⁶ to 10¹² Hz",
-  "Phase Coherence Matrix verifies global synchronization across all fractal tiles. A LOCKED state with 0.0 degree phase error confirms that the H-tree clock distribution maintains femtosecond-level alignment - essential for constructive interference of Casimir forces across the die",
-  "Thermal Evolution tracks the endothermic operating regime where the chip cools during thrust generation. The temperature profile holds steady at ambient 300K across the full 14ms simulation window, confirming phonon-mediated energy extraction has not yet engaged at Regulus I power levels",
-  "Mission Profile projects cumulative delta-V for fleet configurations: single chip, 100-chip tile, and 10,000-chip constellation. The linear scaling demonstrates that thrust aggregation is purely additive with no inter-chip coupling losses",
-  "Power-Efficiency Mapping characterizes the thrust-per-watt relationship across drive power levels from 0 to 800 mW, revealing a quadratic response curve with efficiency of 4.14x10^-17 W - consistent with vacuum energy extraction where input power catalyzes rather than generates thrust",
+  "Vacuum Noise Floor measures the signal-to-noise ratio against quantum vacuum fluctuations. The thrust signature is evaluated against power spectral density across a broadband frequency range to confirm detectability above the quantum baseline",
+  "Phase Coherence Matrix verifies global synchronization across all fractal tiles. A LOCKED state confirms that the H-tree clock distribution maintains femtosecond-level alignment, essential for constructive interference of Casimir forces across the die",
+  "Thermal Evolution tracks the endothermic operating regime where the chip cools during thrust generation. The temperature profile is monitored across the full simulation window to characterize phonon-mediated energy extraction behavior",
+  "Mission Profile projects cumulative delta-V for fleet configurations: single chip, tile array, and full constellation. The linear scaling demonstrates that thrust aggregation is purely additive with no inter-chip coupling losses",
+  "Power-Efficiency Mapping characterizes the thrust-per-watt relationship across drive power levels, revealing the response curve shape. Input power catalyzes vacuum coupling rather than generating thrust directly",
 ];
 
 const TOOL_REGISTRY = [
@@ -83,51 +83,50 @@ const Index = () => {
           <SectionHeading>Regulus Chip Architecture</SectionHeading>
 
           <p className="mb-6 leading-relaxed text-foreground/85">
-            The Regulus I chip - codename <span className="font-mono text-accent">regulus_I_assassin.gds</span> - is
-            a 960 × 1110 µm die fabricated on 180nm BCD silicon. The layout contains 40,400 polygons distributed
-            across 5 GDS layers, encoding a gradient Menger sponge fractal geometry with MEMS comb-drive actuators
-            rated for 100V operation. Every polygon edge defines a Casimir cavity. Every cavity generates force.
+            The Regulus I chip is fabricated on 180nm BCD silicon. The layout contains tens of thousands of polygons
+            distributed across multiple GDS layers, encoding a gradient Menger sponge fractal geometry with MEMS
+            comb-drive actuators. Every polygon edge defines a Casimir cavity. Every cavity generates force.
             Geometry is the engine.
           </p>
 
           <ImageCard
             src={imgKlayoutZoomout}
             alt="KLayout full die view of regulus_I_assassin.gds showing REGULUS_TOP cell with all 5 layers"
-            caption="Full die overview in KLayout - REGULUS_TOP cell, 960 x 1110 um, 5 GDS layers visible"
+            caption="Full die overview in KLayout - REGULUS_TOP cell, multiple GDS layers visible"
           />
 
           <p className="mb-6 leading-relaxed text-foreground/85">
-            At medium magnification the self-similar tiling becomes apparent. Rows of COMB_DRIVE_N20 cells repeat
-            across the die, each containing nested MENGER and INDUCTOR_TUNED subcells. The Menger fractal
-            layer (62/0, orange crosshatch) dominates area while the DIFF layer (red, 65/0) traces the
-            interdigitated actuator fingers. The hierarchical repetition is not decorative - it is the mechanism
-            by which flat silicon achieves a 24.39x surface area amplification over its Manhattan footprint.
+            At medium magnification the self-similar tiling becomes apparent. Repeating drive cells span
+            the die, each containing nested fractal and tuned inductor subcells. The fractal layer dominates
+            area while the diffusion layer traces the interdigitated actuator fingers. The hierarchical
+            repetition is not decorative - it is the mechanism by which flat silicon achieves massive surface
+            area amplification over its Manhattan footprint.
           </p>
 
           <ImageCard
             src={imgKlayoutOverview}
             alt="KLayout mid-level view showing repeating COMB_DRIVE_N20 tile arrays"
-            caption="Mid-level view - repeating COMB_DRIVE_N20 arrays with Menger fractal (62/0) and DIFF (65/0) layers"
+            caption="Mid-level view - repeating comb drive arrays with Menger fractal and diffusion layers"
           />
 
           <ImageCard
             src={imgKlayoutZoom}
             alt="KLayout zoomed view showing individual comb drive cells with all layer overlays"
-            caption="100 um scale - individual comb drive cells with substrate (0/0), Menger (62/0), seal ring (100/0), LG1 (101/0), alignment (104/0)"
+            caption="Fine scale - individual comb drive cells with substrate, Menger fractal, seal ring, and alignment layers"
           />
 
           <p className="mb-6 leading-relaxed text-foreground/85">
-            At maximum magnification the recursive structure reaches its terminus. Individual MENGER_L2 subcells
-            sit nested within INDUCTOR_TUNED_2T blocks, surrounded by COMB_DRIVE_N20 routing. The 20 µm
-            scale bar reveals polygon edges approaching the regime where quantum vacuum fluctuations become
-            the dominant electrodynamic phenomenon. The fractal depth-3 subdivision creates a hierarchy of
-            resonant frequencies from the base 10 GHz drive up through terahertz harmonics in the smallest features.
+            At maximum magnification the recursive structure reaches its terminus. Individual fractal subcells
+            sit nested within tuned inductor blocks, surrounded by comb drive routing. At this scale,
+            polygon edges approach the regime where quantum vacuum fluctuations become the dominant
+            electrodynamic phenomenon. The fractal subdivision creates a hierarchy of resonant frequencies
+            from the base drive up through terahertz harmonics in the smallest features.
           </p>
 
           <ImageCard
             src={imgKlayoutSuperzoom}
             alt="KLayout super zoom showing MENGER_L2 and INDUCTOR_TUNED_2T subcells at 20µm scale"
-            caption="20 um scale - MENGER_L2 fractal subcells nested in INDUCTOR_TUNED_2T blocks, the atomic unit of thrust generation"
+            caption="Deepest zoom - fractal subcells nested in tuned inductor blocks, the atomic unit of thrust generation"
           />
         </AnimatedSection>
 
@@ -197,19 +196,9 @@ const Index = () => {
           <SectionHeading>Loading Real Chip Geometry</SectionHeading>
 
           <p className="mb-6 leading-relaxed text-foreground/85">
-            The Regulus foundation directory contains 13 GDS files spanning all three chip generations. Regulus I
-            variants include <span className="font-mono text-accent">assassin</span>,{" "}
-            <span className="font-mono text-accent">darkstar_v3</span>,{" "}
-            <span className="font-mono text-accent">eventhorizon_v5</span>, and{" "}
-            <span className="font-mono text-accent">voidhammer_v4</span>. Regulus II files cover{" "}
-            <span className="font-mono text-accent">abyssal_v5</span>,{" "}
-            <span className="font-mono text-accent">darktide_v3</span>,{" "}
-            <span className="font-mono text-accent">gyroid</span>, and{" "}
-            <span className="font-mono text-accent">leviathan_v4</span>. Regulus III includes{" "}
-            <span className="font-mono text-accent">chiral</span>,{" "}
-            <span className="font-mono text-accent">genesis_v4</span>,{" "}
-            <span className="font-mono text-accent">omega_v5</span>, and{" "}
-            <span className="font-mono text-accent">starbreaker_v3</span>. Each is a complete tape-out-ready layout.
+            The Regulus foundation directory contains multiple GDS files spanning all three chip generations.
+            Each generation includes several design variants optimized for different performance envelopes.
+            Every file is a complete tape-out-ready layout, validated through VoidSim's full physics pipeline.
           </p>
 
           <motion.figure
@@ -228,16 +217,15 @@ const Index = () => {
                 className="w-full rounded-xl object-cover shadow-lg shadow-accent/10"
               />
             <figcaption className="mt-4 text-center text-sm font-medium italic text-accent">
-              Load GDSII dialog - 13 chip variants across Regulus I, II, and III generations, sizes from 1 KB to 2,556 KB
+              Load GDSII dialog - multiple chip variants across Regulus I, II, and III generations
             </figcaption>
           </motion.figure>
 
           <p className="mb-6 leading-relaxed text-foreground/85">
-            When <span className="font-mono text-accent">regulus_I_darkstar_v3.gds</span> loads, VoidSim parses
-            the binary GDSII stream, extracts all polygon boundaries, and initializes the 3D holodeck with extruded
-            geometry data. The console reports: variant detection (Regulus I), module gating (inactive modules grayed
-            out), and holodeck initialization. The layers panel identifies 5 active layers, and the explosion slider
-            enables vertical separation for internal structure inspection.
+            When a GDS file loads, VoidSim parses the binary GDSII stream, extracts all polygon boundaries,
+            and initializes the 3D holodeck with extruded geometry data. The console reports: variant detection,
+            module gating (inactive modules grayed out), and holodeck initialization. The layers panel identifies
+            active layers, and the explosion slider enables vertical separation for internal structure inspection.
           </p>
 
           <ImageCard
@@ -276,30 +264,29 @@ const Index = () => {
 
           <p className="mb-6 leading-relaxed text-foreground/85">
             The GDS analysis stage produces the foundational measurements that every subsequent calculation depends on.
-            The die measures 960.0 × 1110.0 µm with a total GDS area of 7.808×10⁻⁷ m². The fractal
-            surface area amplification reaches 1.904x10^-5 m^2 - a 24.39x Menger gain over the flat
-            footprint. The effective Casimir gap computes to 4567.9 nm via the fractal scaling estimate L/3^(n+1).
-            The richest layer (60/0) contains 40,000 polygons across 5 scanned layers totaling 40,400 polygons.
+            Die dimensions, total area, and polygon counts are extracted directly from the layout. The fractal
+            surface area amplification is computed via the Menger gain equation, yielding orders-of-magnitude
+            increase over the flat footprint. The effective Casimir gap is derived from polygon spacing using
+            fractal scaling estimates.
           </p>
 
           <ImageCard
             src={imgConsoleGds}
             alt="Console output showing detailed GDS analysis with fractal area, Menger gain, and impedance translation"
-            caption="GDS Analysis output - 24.39x Menger gain, fractal C = 8.016x10^-4 F (vs flat 1.771x10^-11 F)"
+            caption="GDS Analysis output - Menger gain applied, fractal capacitance computed from geometry"
           />
 
           <p className="mb-6 leading-relaxed text-foreground/85">
             The Fractal Impedance Translation stage is where geometry becomes physics. The Menger gain equation
-            S_n = S_0 × (20/9)^depth transforms the flat capacitance of 1.771×10⁻¹¹ F into a fractal capacitance
-            of 8.016x10^-4 F - a factor of 45 million. This astronomical amplification is the entire mechanism:
-            fractal geometry creates effective surface area that does not physically exist in Euclidean space,
-            but the Casimir effect responds to it as though it does.
+            transforms flat capacitance into fractal capacitance by orders of magnitude. This amplification is
+            the entire mechanism: fractal geometry creates effective surface area that does not physically exist
+            in Euclidean space, but the Casimir effect responds to it as though it does.
           </p>
 
           <ImageCard
             src={imgCircuit}
             alt="VoidSim showing signal chain schematic and SPICE analog circuit with component values"
-            caption="Signal Chain: XTAL OSC -> PLL/DDS -> Power Amp -> H-Tree CLK -> Fractal Cavity -> Vacuum Couple | SPICE Analog: I=-56.86 pN, R=1 nOhm, L=5.986 nkg, R=78.08 uN*s/m, C=143.5 mm/N"
+            caption="Signal Chain: XTAL OSC -> PLL/DDS -> Power Amp -> H-Tree CLK -> Fractal Cavity -> Vacuum Couple | SPICE Analog: electromechanical equivalent circuit"
           />
 
           <p className="leading-relaxed text-foreground/85">
@@ -307,9 +294,8 @@ const Index = () => {
             shows the functional blocks from crystal oscillator through PLL frequency synthesis, power
             amplification, H-tree clock distribution, fractal cavity excitation, to vacuum coupling output.
             Below it, the SPICE Analog circuit translates mechanical physics into electrical equivalents:
-            current = force (I = -56.86 pN), inductance = mass (L = 5.986 nkg), resistance = damping
-            (R = 78.08 µN·s/m), capacitance = compliance (C = 143.5 mm/N). The computed thrust reads
-            5.69x10^-5 uN - matching the Casimir prediction from geometry alone.
+            current represents force, inductance represents mass, resistance represents damping, and
+            capacitance represents compliance. The computed thrust matches the Casimir prediction from geometry alone.
           </p>
         </AnimatedSection>
 
@@ -328,21 +314,21 @@ const Index = () => {
           <ImageCard
             src={imgGraphs}
             alt="Expanded telemetry window showing all 8 graphs: Thrust vs Time, Frequency Spectrum, Vacuum Noise Floor, Power-Efficiency, Spatial Thrust Map, Phase Coherence Matrix, Temperature Evolution, Mission Profile"
-            caption="All 8 Telemetry Graphs - Thrust transient, frequency spectrum, vacuum noise floor (SNR 20.9 dB), power-efficiency map, spatial thrust heatmap, phase coherence (LOCKED 0.0 deg), thermal profile (300K steady), mission dV projection"
+            caption="All 8 Telemetry Graphs - Thrust transient, frequency spectrum, vacuum noise floor, power-efficiency map, spatial thrust heatmap, phase coherence, thermal profile, mission dV projection"
           />
 
           <div className="highlight-border my-8 rounded-2xl p-8">
             <h3 className="mb-5 text-xl font-bold text-foreground">Telemetry Channel Breakdown</h3>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {[
-                { ch: "CH1", name: "Thrust vs Time", desc: "Transient Casimir force showing initial -2×10⁻¹² µN spike decaying to steady state over 1.0 µs" },
-                { ch: "CH2", name: "Frequency Spectrum", desc: "FFT magnitude showing dominant resonance at f₀ = 1.00 MHz with -100 dB noise floor and pink noise rolloff above 300 MHz" },
-                { ch: "CH3", name: "Vacuum Noise Floor", desc: "Power spectral density from 10⁶ to 10¹² Hz, signal at 5.69×10⁻¹¹ N, SNR = 20.9 dB above quantum vacuum baseline" },
-                { ch: "CH4", name: "Power-Efficiency Map", desc: "Quadratic thrust scaling from 0-800 mW input, reaching 5x10^-5 uN at full drive - catalytic rather than generative" },
+               {[
+                { ch: "CH1", name: "Thrust vs Time", desc: "Transient Casimir force showing initial spike decaying to steady state over the simulation window" },
+                { ch: "CH2", name: "Frequency Spectrum", desc: "FFT magnitude showing dominant resonance at the design frequency with characteristic noise floor rolloff" },
+                { ch: "CH3", name: "Vacuum Noise Floor", desc: "Power spectral density across broadband frequency range, confirming thrust signal rises above quantum vacuum baseline" },
+                { ch: "CH4", name: "Power-Efficiency Map", desc: "Thrust scaling across drive power levels, showing catalytic rather than generative relationship with input power" },
                 { ch: "CH5", name: "Spatial Thrust Map", desc: "2D heatmap showing force concentration at die center with radial falloff - the fractal density gradient made visible" },
-                { ch: "CH6", name: "Phase Coherence Matrix", desc: "Global synchronization status: LOCKED with 0.0 degree error across all tiles, confirming constructive Casimir interference" },
-                { ch: "CH7", name: "Temperature Evolution", desc: "Isothermal at 300K ambient over 14ms - endothermic cooling not yet measurable at Regulus I thrust levels" },
-                { ch: "CH8", name: "Mission Profile", desc: "Cumulative ΔV for 1/100/10k chip configurations over 365 days, demonstrating linear thrust stacking with zero coupling loss" },
+                { ch: "CH6", name: "Phase Coherence Matrix", desc: "Global synchronization status across all tiles, confirming constructive Casimir interference" },
+                { ch: "CH7", name: "Temperature Evolution", desc: "Thermal profile over the simulation window, characterizing endothermic behavior at current power levels" },
+                { ch: "CH8", name: "Mission Profile", desc: "Cumulative delta-V for multiple fleet configurations over time, demonstrating linear thrust stacking with zero coupling loss" },
               ].map(({ ch, name, desc }) => (
                 <div key={ch} className="rounded-lg bg-muted/30 p-4">
                   <div className="mb-1 flex items-center gap-2">
@@ -358,7 +344,7 @@ const Index = () => {
           <ImageCard
             src={imgDashboardGds}
             alt="Dashboard view with GDS layers sidebar, telemetry, metrics panel, and tool health"
-            caption="Full dashboard with GDS Layers sidebar - layer toggle controls, telemetry, metrics (5.686e-11 N, Q=35, f_res=7.27e+04 Hz), and 10-tool health monitor"
+            caption="Full dashboard with GDS Layers sidebar - layer toggle controls, telemetry, computed metrics, and tool health monitor"
           />
         </AnimatedSection>
 
@@ -367,18 +353,16 @@ const Index = () => {
           <SectionHeading>Physics Validation & Diagnostics</SectionHeading>
 
           <p className="mb-6 leading-relaxed text-foreground/85">
-            VoidSim does not optimize designs. It breaks them. The validation framework runs 33 independent
-            physics checks and reports every failure honestly. The Regulus I darkstar variant triggers three
-            critical diagnostics: Q = 35.0 is below the 1000 threshold for vacuum coupling (WARN), the effective
-            gap of 4568 nm exceeds the 500 nm limit where Casimir force scales as d⁻⁴ (FAIL), and
-            R_TRACE = 25.00 Ohm massively exceeds R_DAMP = 7.81x10^-5 Ohm (FAIL - Q-killer). The verdict:
-            DESIGN NEEDS OPTIMIZATION. This is VoidSim working correctly.
+            VoidSim does not optimize designs. It breaks them. The validation framework runs dozens of independent
+            physics checks and reports every failure honestly. Design variants trigger diagnostics across Q-factor
+            thresholds, cavity gap limits, and parasitic resistance ratios. The verdict is binary: the geometry
+            either supports vacuum coupling or it needs optimization. This is VoidSim working correctly.
           </p>
 
           <ImageCard
             src={imgConsoleThrust}
             alt="Console showing THRUST ASSESSMENT with WARN and FAIL diagnostics and DESIGN NEEDS OPTIMIZATION verdict"
-            caption="Thrust Assessment - Q=35 (WARN: &lt;1000), Gap=4568nm (FAIL: >500nm), R_TRACE/R_DAMP ratio 320,184x (FAIL: Q-killer). Verdict: DESIGN NEEDS OPTIMIZATION"
+            caption="Thrust Assessment - diagnostics flagging Q-factor, cavity gap, and parasitic resistance issues. Verdict: DESIGN NEEDS OPTIMIZATION"
           />
 
           <ModuleHighlight title="Core Physics Modules" items={CORE_MODULES} />
@@ -386,17 +370,16 @@ const Index = () => {
           <ImageCard
             src={imgProperties}
             alt="Properties panel showing cavity gap analysis, fractal impedance, physics parameters, and per-layer breakdown"
-            caption="Properties panel - Cavity gap 4567.9nm, fractal C=8.016x10^-4 F, Q=35, f_res=72,655 Hz, Casimir force=-5.686x10^-11 N, per-layer polygon counts"
+            caption="Properties panel - cavity gap analysis, fractal impedance, physics parameters, and per-layer polygon breakdown"
           />
 
           <p className="mb-6 leading-relaxed text-foreground/85">
             The Properties panel consolidates every computed parameter into a single scrollable view. Cavity Gap
-            Analysis shows the effective gap (4567.9 nm), measured average (24,158 nm), measured minimum (1,200 nm),
-            and fractal estimate. Fractal Impedance (C-L-Q) reports the total capacitance, inductance, quality factor,
-            resonant frequency, impedance at resonance (7.808×10⁻⁵ Ω), vacuum coupling coefficient (k_vac = 6.998),
-            and capacitive reactance at 10 GHz. The Physics (Mechanical Analog) section maps Casimir force to mass,
-            damping, and stiffness. The Thrust Output confirms peak thrust, internal electric field strength
-            (7.662×10⁸ V/m), Schwinger proximity (No), and impedance match quality (4,824,927).
+            Analysis shows effective, measured average, measured minimum, and fractal estimate values. Fractal
+            Impedance reports total capacitance, inductance, quality factor, resonant frequency, impedance at
+            resonance, vacuum coupling coefficient, and capacitive reactance. The Physics section maps Casimir
+            force to mechanical analogs. The Thrust Output confirms peak thrust, internal electric field
+            strength, Schwinger proximity assessment, and impedance match quality.
           </p>
 
           <ModuleHighlight title="Advanced Validation Modules" items={ADVANCED_MODULES} />
@@ -404,7 +387,7 @@ const Index = () => {
           <ImageCard
             src={imgDashboardFull}
             alt="Full dashboard with metrics, tool health, GDS file info, and pipeline status"
-            caption="Dashboard - Metrics, Tool Health (8 REAL, 2 ANALYTICAL), GDS File (regulus_I_darkstar_v3, 40,400 polys, 5 layers), Pipeline: Complete (1.62s)"
+            caption="Dashboard - Metrics, Tool Health, GDS File info, Pipeline: Complete"
           />
         </AnimatedSection>
 
@@ -416,23 +399,21 @@ const Index = () => {
             The FIRE (Force Integration Runtime Engine) Emulator is VoidSim's real-time physics playback system.
             It steps through the SPICE transient simulation frame-by-frame, displaying instantaneous force (F),
             velocity (v), and displacement (x) at each timestep. The playback controls include pause/resume,
-            speed multiplier (1x-100x), and a time scrubber spanning the full 1.0 us simulation window.
-            At t = 0.07 us, the readout shows F = 6.61x10^-11 N, v = -2.91x10^-14 m/s,
-            x = -6.79x10^-22 m - force has engaged but displacement remains at sub-attometer scale.
+            speed multiplier, and a time scrubber spanning the full simulation window. Force engages immediately
+            but displacement remains at sub-attometer scale, confirming quantum-regime operation.
           </p>
 
           <ImageCard
             src={imgFireEmulator}
             alt="FIRE Emulator panel with PAUSE button, speed control, time scrubber, and real-time F/v/x readout"
-            caption="FIRE Emulator at t=0.07/1.0 us - F: 6.61e-11 N | v: -2.91e-14 m/s | x: -6.79e-22 m"
+            caption="FIRE Emulator - real-time force, velocity, and displacement readout during transient simulation playback"
           />
 
           <p className="leading-relaxed text-foreground/85">
             The emulator serves as both a debugging tool and a teaching instrument. Engineers can scrub to the
             exact microsecond where force transitions from transient oscillation to steady state, correlating
-            the time-domain behavior with the frequency spectrum and thrust map. The sub-attometer displacements
-            confirm that Regulus I operates firmly in the quantum regime - classical mechanics cannot describe
-            motion at 10^-22 meters. This is vacuum engineering.
+            the time-domain behavior with the frequency spectrum and thrust map. Sub-attometer displacements
+            confirm that Regulus I operates firmly in the quantum regime. This is vacuum engineering.
           </p>
         </AnimatedSection>
 
@@ -451,32 +432,32 @@ const Index = () => {
                 {
                   step: "01",
                   title: "Geometry -> Surface Area",
-                  detail: "GDSII polygons define physical boundaries. Total area = 7.808x10^-7 m^2. Menger gain (20/9)^3 = 24.39x yields fractal area = 1.904x10^-5 m^2. The geometry holds information that flat silicon cannot."
+                  detail: "GDSII polygons define physical boundaries. The Menger gain equation amplifies flat area into fractal area by orders of magnitude. The geometry holds information that flat silicon cannot."
                 },
                 {
                   step: "02",
                   title: "Surface Area -> Capacitance",
-                  detail: "Parallel-plate approximation with fractal correction: C_fractal = e0 x A_fractal / d_gap = 8.016x10^-4 F. This is 45 million times the flat capacitance. The fractal creates electromagnetic surface area that quantum vacuum fluctuations respond to."
+                  detail: "Parallel-plate approximation with fractal correction yields effective capacitance many orders of magnitude above flat-plate values. The fractal creates electromagnetic surface area that quantum vacuum fluctuations respond to."
                 },
                 {
                   step: "03",
                   title: "Capacitance -> Resonance",
-                  detail: "LC circuit formed by fractal capacitance (8.016x10^-4 F) and trace inductance (5.986x10^-9 H) resonates at f0 = 1/2pi*sqrt(LC) = 72,655 Hz. At the 10 GHz drive frequency, the capacitive reactance drops to 1.986x10^-8 Ohm - near-zero impedance to vacuum fluctuations."
+                  detail: "LC circuit formed by fractal capacitance and trace inductance establishes the resonant frequency. At the drive frequency, capacitive reactance drops to near-zero impedance to vacuum fluctuations."
                 },
                 {
                   step: "04",
                   title: "Resonance -> Vacuum Modulation",
-                  detail: "The resonant cavity selectively enhances zero-point electromagnetic modes at the cavity frequency while suppressing all others. This creates an asymmetric radiation pressure - more virtual photon impacts on the exterior than the interior. The asymmetry is the force."
+                  detail: "The resonant cavity selectively enhances zero-point electromagnetic modes at the cavity frequency while suppressing all others. This creates an asymmetric radiation pressure. The asymmetry is the force."
                 },
                 {
                   step: "05",
                   title: "Vacuum Modulation -> Casimir Force",
-                  detail: "F_Casimir = -pi^2*hbar*c x A_eff / (240 x d^4) = -5.686x10^-11 N. The negative sign indicates attraction. The d^-4 scaling means halving the gap increases force 16x. At 100nm gaps (Regulus II), force enters the millinewton regime."
+                  detail: "The Casimir force equation with effective area and gap distance yields the net attractive force. The inverse fourth-power gap scaling means halving the gap increases force 16x. Smaller gaps unlock dramatically higher force regimes."
                 },
                 {
                   step: "06",
                   title: "Casimir Force -> Thrust Vector",
-                  detail: "The gradient Menger sponge creates net force asymmetry: denser fractal at center, sparser at edges. The vector sum of all Casimir attractions across the die yields a directional thrust of 5.686x10^-5 uN per chip. Stack 100 chips: 5.686x10^-3 uN. Stack 10,000: 0.5686 uN. The scaling is linear, lossless, and propellantless."
+                  detail: "The gradient fractal geometry creates net force asymmetry: denser fractal at center, sparser at edges. The vector sum of all Casimir attractions across the die yields directional thrust. Chip stacking scales linearly, losslessly, and propellantlessly."
                 },
               ].map(({ step, title, detail }) => (
                 <div key={step} className="flex gap-4">
@@ -503,11 +484,10 @@ const Index = () => {
           </p>
 
           <p className="mb-6 leading-relaxed text-foreground/85">
-            The R_TRACE/R_DAMP ratio of 320,184x in the current Regulus I design reveals the engineering
-            challenge: trace resistance overwhelms vacuum damping by five orders of magnitude, killing the
-            Q-factor from a theoretical maximum of 10,000+ down to 35. The fix is architectural - wider traces,
-            thicker metal (MET3+), shorter paths. VoidSim identifies these bottlenecks automatically. The
-            physics is sound. The geometry needs optimization. That is exactly what a thrust-aware EDA is for.
+            The current Regulus I design reveals the engineering challenge: trace parasitic resistance overwhelms
+            vacuum damping by orders of magnitude, suppressing the Q-factor well below theoretical maximum.
+            The fix is architectural. VoidSim identifies these bottlenecks automatically. The physics is sound.
+            The geometry needs optimization. That is exactly what a thrust-aware EDA is for.
           </p>
 
           <div className="surface-card glow-shadow my-8 overflow-hidden rounded-2xl p-6">

@@ -24,7 +24,7 @@ const CHIPS = [
     name: "REGULUS I",
     subtitle: "DARK-STAR",
     description:
-      "180nm BCD silicon. Gradient Menger sponge fractal geometry with MEMS comb actuators driven at 100V. The fractal capacitance of 1.2 uF resonates with sub-picoHenry trace inductance at 10 GHz, generating 24.5 kV internal reactive fields that couple to quantum vacuum fluctuations. Three outputs from one die: propellantless thrust for station-keeping, DCE energy harvesting for eclipse-period power, and coherent THz radiation from cavity resonance.",
+      "180nm BCD silicon. Gradient Menger sponge fractal geometry with MEMS comb actuators. The fractal capacitance resonates with trace inductance at high frequency, generating intense internal reactive fields that couple to quantum vacuum fluctuations. Three outputs from one die: propellantless thrust for station-keeping, DCE energy harvesting for eclipse-period power, and coherent EM radiation from cavity resonance.",
     specs: [
       { label: "Process", value: "180nm BCD" },
       { label: "Material", value: "Strained Silicon" },
@@ -41,10 +41,10 @@ const CHIPS = [
     name: "REGULUS II",
     subtitle: "DARK-TIDE",
     description:
-      "14nm Nanoimprint Lithography on Si3N4 ceramic with Mo electrodes. TPMS gyroid geometry creates omnidirectional Casimir cavities. Phonon-photon coupling converts waste heat directly into mechanical thrust - the chip gets colder as it accelerates. The same phononic architecture that enables endothermic thrust also rectifies broadband vacuum noise into DC power and emits steerable GHz beams from the gyroid aperture.",
+      "14nm Nanoimprint Lithography on advanced ceramic with refractory metal electrodes. TPMS gyroid geometry creates omnidirectional Casimir cavities. Phonon-photon coupling converts waste heat directly into mechanical thrust - the chip gets colder as it accelerates. The same phononic architecture that enables endothermic thrust also rectifies broadband vacuum noise into DC power and emits steerable beams from the gyroid aperture.",
     specs: [
       { label: "Process", value: "14nm NIL" },
-      { label: "Material", value: "Si3N4 + Mo" },
+      { label: "Material", value: "Ceramic + Refractory" },
       { label: "Thrust", value: "mN range" },
       { label: "Power Out", value: "W-class harvesting" },
       { label: "EM Output", value: "GHz steerable beam" },
@@ -58,10 +58,10 @@ const CHIPS = [
     name: "REGULUS III",
     subtitle: "STAR-BREAKER",
     description:
-      "5nm Atomic Layer Deposition on Lithium Niobate. Chiral Apollonian gasket geometry with Pockels effect modulation at Petahertz frequencies. Applied voltage shifts the crystal refractive index, creating an effective mirror oscillating at near-light speed without physical motion. Broadband zero-point field harvesting across all three output channels at scale.",
+      "5nm Atomic Layer Deposition on electro-optic crystal. Chiral Apollonian gasket geometry with Pockels effect modulation at extreme frequencies. Applied voltage shifts crystal refractive index, creating an effective mirror oscillating at near-light speed without physical motion. Broadband zero-point field harvesting across all three output channels at scale.",
     specs: [
       { label: "Process", value: "5nm ALD" },
-      { label: "Material", value: "Thin-Film LiNbO3" },
+      { label: "Material", value: "Electro-Optic Crystal" },
       { label: "Thrust", value: "N-kN range" },
       { label: "Power Out", value: "kW-class DCE" },
       { label: "EM Output", value: "Broadband PHz" },

@@ -12,13 +12,13 @@ const chipShowcase = [
     src: chipLayer1,
     alt: "Menger sponge fractal die - top-down view of gold metal layer on silicon substrate",
     label: "REGULUS I - FRACTAL DIE",
-    caption: "Gradient Menger sponge on 180nm BCD silicon. 256 fractal tiles, 10 GHz resonance.",
+    caption: "Gradient Menger sponge on 180nm BCD silicon. Fractal tiling with engineered resonance.",
   },
   {
     src: chipLayer2,
     alt: "Cross-section of stacked Menger sponge metal layers with vias on copper substrate",
     label: "LAYER STACK - CROSS SECTION",
-    caption: "Gold fractal capacitor array over copper interconnects. Sub-100nm Casimir cavities.",
+    caption: "Gold fractal capacitor array over copper interconnects. Engineered Casimir cavities.",
   },
   {
     src: chipExploded,
@@ -129,7 +129,7 @@ const Landing = () => {
             </h2>
             <span className="mx-auto block h-0.5 w-12 bg-regulus-copper" />
             <p className="mx-auto mt-5 max-w-xl px-2 text-xs text-regulus-text-dim sm:text-sm">
-              Fractal geometry etched into metal layers. Each recursion level multiplies active surface area by 4×,
+              Fractal geometry etched into metal layers. Each recursion level multiplies active surface area,
               amplifying Casimir force coupling to quantum vacuum fluctuations.
             </p>
           </motion.div>
@@ -195,8 +195,7 @@ const Landing = () => {
             { value: "5 µN", label: "Per Chip Thrust" },
             { value: "∞", label: "ISP" },
             { value: "180nm", label: "BCD Process" },
-            { value: "10 GHz", label: "Drive Frequency" },
-            { value: "Q > 10⁴", label: "Quality Factor" },
+            { value: "3", label: "Chip Generations" },
           ].map((stat, i) => (
             <motion.div
               key={stat.label}
