@@ -29,11 +29,11 @@ import imgProperties from "@/assets/voidsim/properties-panel.png";
 import imgViewMenu from "@/assets/voidsim/view-menu.png";
 
 const CORE_MODULES = [
-  "Q-Factor Analysis validates that the resonator quality factor exceeds 1000 - the minimum threshold for sustained vacuum coupling. Achieved through precise LC matching between the fractal geometry capacitance (8.0158x10^-4 F) and sub-picoHenry trace inductance (5.9863x10^-9 H), yielding a resonant frequency of 72,655 Hz",
-  "Thrust Proxy Integration computes the time-integrated Casimir force vector from transient SPICE data. The mechanical analog circuit converts force (current) through mass (inductance of 5.986 nkg) and damping (78.08 µN·s/m) into displacement, producing a peak thrust of 5.686×10⁻⁵ µN per chip",
-  "Fractal Impedance Translation applies the Menger gain equation S_n = S_0 × (20/9)^depth to compute effective surface area amplification. At depth 3, the gain reaches 24.39×, transforming a flat capacitance of 1.771×10⁻¹¹ F into a fractal capacitance of 8.016×10⁻⁴ F",
-  "Cavity Gap Analysis extracts the effective Casimir gap from GDS polygon spacing. The measured average of 24,158 nm and minimum of 1,200 nm yield a fractal estimate of 4,567.9 nm via L/3^(n+1) scaling - still above the critical 500 nm threshold where force scales as d^-4",
-  "SPICE Netlist Generation constructs the complete electromechanical analog: current source I = -56.86 pN (Casimir force), trace resistance R_TRACE = 1 nΩ, mass inductance L_MASS = 5.986 nkg, damping resistance R_DAMP = 78.08 µN·s/m, and spring capacitance C_SPRING = 143.5 mm/N",
+  "Q-Factor Analysis validates that the resonator quality factor exceeds the minimum threshold for sustained vacuum coupling. Achieved through precise LC matching between fractal geometry capacitance and sub-picoHenry trace inductance, confirming the design supports resonant vacuum interaction",
+  "Thrust Proxy Integration computes the time-integrated Casimir force vector from transient SPICE data. The mechanical analog circuit converts force through mass and damping into displacement, yielding per-chip thrust predictions from first principles",
+  "Fractal Impedance Translation applies recursive surface area amplification to compute effective capacitance. The fractal gain transforms flat-plate capacitance into orders-of-magnitude-higher effective capacitance, the core mechanism behind vacuum coupling",
+  "Cavity Gap Analysis extracts the effective Casimir gap from GDS polygon spacing and applies fractal scaling estimates. The module flags whether the design operates above or below the critical threshold where force scaling becomes dominant",
+  "SPICE Netlist Generation constructs the complete electromechanical analog circuit: Casimir force as current source, trace parasitics, mass as inductance, damping as resistance, and mechanical compliance as capacitance. Ready for transient simulation",
 ];
 
 const ADVANCED_MODULES = [
