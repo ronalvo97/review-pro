@@ -285,7 +285,7 @@ const Index = () => {
           <ImageCard
             src={imgCircuit}
             alt="VoidSim showing signal chain schematic and SPICE analog circuit with component values"
-            caption="Signal Chain: XTAL OSC -> PLL/DDS -> Power Amp -> H-Tree CLK -> Fractal Cavity -> Vacuum Couple | SPICE Analog: I=-56.86 pN, R=1 nOhm, L=5.986 nkg, R=78.08 uN*s/m, C=143.5 mm/N"
+            caption="Signal Chain: XTAL OSC -> PLL/DDS -> Power Amp -> H-Tree CLK -> Fractal Cavity -> Vacuum Couple | SPICE Analog: electromechanical equivalent circuit"
           />
 
           <p className="leading-relaxed text-foreground/85">
