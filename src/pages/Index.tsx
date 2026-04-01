@@ -112,7 +112,7 @@ const Index = () => {
           <ImageCard
             src={imgKlayoutZoom}
             alt="KLayout zoomed view showing individual comb drive cells with all layer overlays"
-            caption="100 um scale - individual comb drive cells with substrate (0/0), Menger (62/0), seal ring (100/0), LG1 (101/0), alignment (104/0)"
+            caption="Fine scale - individual comb drive cells with substrate, Menger fractal, seal ring, and alignment layers"
           />
 
           <p className="mb-6 leading-relaxed text-foreground/85">
