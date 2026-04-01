@@ -41,7 +41,7 @@ const CHIPS = [
     name: "REGULUS II",
     subtitle: "DARK-TIDE",
     description:
-      "14nm Nanoimprint Lithography on Si3N4 ceramic with Mo electrodes. TPMS gyroid geometry creates omnidirectional Casimir cavities. Phonon-photon coupling converts waste heat directly into mechanical thrust - the chip gets colder as it accelerates. The same phononic architecture that enables endothermic thrust also rectifies broadband vacuum noise into DC power and emits steerable GHz beams from the gyroid aperture.",
+      "14nm Nanoimprint Lithography on advanced ceramic with refractory metal electrodes. TPMS gyroid geometry creates omnidirectional Casimir cavities. Phonon-photon coupling converts waste heat directly into mechanical thrust - the chip gets colder as it accelerates. The same phononic architecture that enables endothermic thrust also rectifies broadband vacuum noise into DC power and emits steerable beams from the gyroid aperture.",
     specs: [
       { label: "Process", value: "14nm NIL" },
       { label: "Material", value: "Si3N4 + Mo" },
