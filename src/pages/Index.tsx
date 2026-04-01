@@ -320,15 +320,15 @@ const Index = () => {
           <div className="highlight-border my-8 rounded-2xl p-8">
             <h3 className="mb-5 text-xl font-bold text-foreground">Telemetry Channel Breakdown</h3>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {[
-                { ch: "CH1", name: "Thrust vs Time", desc: "Transient Casimir force showing initial -2×10⁻¹² µN spike decaying to steady state over 1.0 µs" },
-                { ch: "CH2", name: "Frequency Spectrum", desc: "FFT magnitude showing dominant resonance at f₀ = 1.00 MHz with -100 dB noise floor and pink noise rolloff above 300 MHz" },
-                { ch: "CH3", name: "Vacuum Noise Floor", desc: "Power spectral density from 10⁶ to 10¹² Hz, signal at 5.69×10⁻¹¹ N, SNR = 20.9 dB above quantum vacuum baseline" },
-                { ch: "CH4", name: "Power-Efficiency Map", desc: "Quadratic thrust scaling from 0-800 mW input, reaching 5x10^-5 uN at full drive - catalytic rather than generative" },
+               {[
+                { ch: "CH1", name: "Thrust vs Time", desc: "Transient Casimir force showing initial spike decaying to steady state over the simulation window" },
+                { ch: "CH2", name: "Frequency Spectrum", desc: "FFT magnitude showing dominant resonance at the design frequency with characteristic noise floor rolloff" },
+                { ch: "CH3", name: "Vacuum Noise Floor", desc: "Power spectral density across broadband frequency range, confirming thrust signal rises above quantum vacuum baseline" },
+                { ch: "CH4", name: "Power-Efficiency Map", desc: "Thrust scaling across drive power levels, showing catalytic rather than generative relationship with input power" },
                 { ch: "CH5", name: "Spatial Thrust Map", desc: "2D heatmap showing force concentration at die center with radial falloff - the fractal density gradient made visible" },
-                { ch: "CH6", name: "Phase Coherence Matrix", desc: "Global synchronization status: LOCKED with 0.0 degree error across all tiles, confirming constructive Casimir interference" },
-                { ch: "CH7", name: "Temperature Evolution", desc: "Isothermal at 300K ambient over 14ms - endothermic cooling not yet measurable at Regulus I thrust levels" },
-                { ch: "CH8", name: "Mission Profile", desc: "Cumulative ΔV for 1/100/10k chip configurations over 365 days, demonstrating linear thrust stacking with zero coupling loss" },
+                { ch: "CH6", name: "Phase Coherence Matrix", desc: "Global synchronization status across all tiles, confirming constructive Casimir interference" },
+                { ch: "CH7", name: "Temperature Evolution", desc: "Thermal profile over the simulation window, characterizing endothermic behavior at current power levels" },
+                { ch: "CH8", name: "Mission Profile", desc: "Cumulative delta-V for multiple fleet configurations over time, demonstrating linear thrust stacking with zero coupling loss" },
               ].map(({ ch, name, desc }) => (
                 <div key={ch} className="rounded-lg bg-muted/30 p-4">
                   <div className="mb-1 flex items-center gap-2">
