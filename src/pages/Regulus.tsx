@@ -58,7 +58,7 @@ const CHIPS = [
     name: "REGULUS III",
     subtitle: "STAR-BREAKER",
     description:
-      "5nm Atomic Layer Deposition on Lithium Niobate. Chiral Apollonian gasket geometry with Pockels effect modulation at Petahertz frequencies. Applied voltage shifts the crystal refractive index, creating an effective mirror oscillating at near-light speed without physical motion. Broadband zero-point field harvesting across all three output channels at scale.",
+      "5nm Atomic Layer Deposition on electro-optic crystal. Chiral Apollonian gasket geometry with Pockels effect modulation at extreme frequencies. Applied voltage shifts crystal refractive index, creating an effective mirror oscillating at near-light speed without physical motion. Broadband zero-point field harvesting across all three output channels at scale.",
     specs: [
       { label: "Process", value: "5nm ALD" },
       { label: "Material", value: "Thin-Film LiNbO3" },
