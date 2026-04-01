@@ -24,7 +24,7 @@ const CHIPS = [
     name: "REGULUS I",
     subtitle: "DARK-STAR",
     description:
-      "180nm BCD silicon. Gradient Menger sponge fractal geometry with MEMS comb actuators driven at 100V. The fractal capacitance of 1.2 uF resonates with sub-picoHenry trace inductance at 10 GHz, generating 24.5 kV internal reactive fields that couple to quantum vacuum fluctuations. Three outputs from one die: propellantless thrust for station-keeping, DCE energy harvesting for eclipse-period power, and coherent THz radiation from cavity resonance.",
+      "180nm BCD silicon. Gradient Menger sponge fractal geometry with MEMS comb actuators. The fractal capacitance resonates with trace inductance at high frequency, generating intense internal reactive fields that couple to quantum vacuum fluctuations. Three outputs from one die: propellantless thrust for station-keeping, DCE energy harvesting for eclipse-period power, and coherent EM radiation from cavity resonance.",
     specs: [
       { label: "Process", value: "180nm BCD" },
       { label: "Material", value: "Strained Silicon" },
