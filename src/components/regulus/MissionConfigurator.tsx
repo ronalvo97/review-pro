@@ -214,7 +214,7 @@ const MissionConfigurator = () => {
           >
             {ORBITS.map((o, i) => (
               <option key={o.name} value={i}>
-                {o.name} ({o.altitude} km) — {o.description}
+                {o.name} ({o.altitude} km) - {o.description}
               </option>
             ))}
           </select>
