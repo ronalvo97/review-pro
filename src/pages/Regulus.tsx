@@ -178,9 +178,19 @@ const Regulus = () => {
           </div>
         </RegulusSection>
 
+        {/* Mode Exclusion Visualizer */}
+        <RegulusSection id="modes-visual" glass={false}>
+          <VacuumModeVisualizer />
+        </RegulusSection>
+
         {/* Calculator */}
         <RegulusSection id="calculator" glass={false}>
           <CasimirCalculator />
+        </RegulusSection>
+
+        {/* Mission Configurator */}
+        <RegulusSection id="mission" glass={false}>
+          <MissionConfigurator />
         </RegulusSection>
 
         {/* Physics Modules */}
