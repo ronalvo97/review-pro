@@ -125,7 +125,7 @@ function drawVisualizer(
     ctx.globalAlpha = 1;
   }
 
-  // === CAVITY (between plates) — only modes that fit ===
+  // === CAVITY (between plates) - only modes that fit ===
   const cavityWidth = rightPlate - leftPlate;
 
   // How many modes fit? λ/2 must divide gap evenly
