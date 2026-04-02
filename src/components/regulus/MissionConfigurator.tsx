@@ -49,11 +49,11 @@ interface OrbitProfile {
 }
 
 const ORBITS: OrbitProfile[] = [
-  { name: "VLEO", altitude: 250, description: "Very Low Earth Orbit — high drag, high resolution" },
-  { name: "LEO", altitude: 400, description: "Low Earth Orbit — ISS altitude, moderate drag" },
-  { name: "SSO", altitude: 600, description: "Sun-Synchronous — remote sensing standard" },
-  { name: "MEO", altitude: 2000, description: "Medium Earth Orbit — navigation constellation" },
-  { name: "GEO", altitude: 35786, description: "Geostationary — negligible drag, solar pressure dominant" },
+  { name: "VLEO", altitude: 250, description: "Very Low Earth Orbit - high drag, high resolution" },
+  { name: "LEO", altitude: 400, description: "Low Earth Orbit - ISS altitude, moderate drag" },
+  { name: "SSO", altitude: 600, description: "Sun-Synchronous - remote sensing standard" },
+  { name: "MEO", altitude: 2000, description: "Medium Earth Orbit - navigation constellation" },
+  { name: "GEO", altitude: 35786, description: "Geostationary - negligible drag, solar pressure dominant" },
 ];
 
 /**
@@ -174,7 +174,7 @@ const MissionConfigurator = () => {
       className="relative mx-auto max-w-[900px] border border-regulus-copper/25 bg-[rgba(10,10,10,0.65)] p-6 backdrop-blur-[25px] md:p-10"
     >
       <div className="absolute left-5 top-3 font-share-tech text-[0.7em] tracking-[0.1em] text-regulus-text-dim">
-        {"// MISSION CONFIGURATOR — ORBITAL MECHANICS v1.0"}
+        {"// MISSION CONFIGURATOR - ORBITAL MECHANICS v1.0"}
       </div>
 
       <h3 className="mb-1 mt-4 text-center font-orbitron text-lg text-regulus-gold md:text-xl">
@@ -198,7 +198,7 @@ const MissionConfigurator = () => {
           >
             {SATELLITES.map((s, i) => (
               <option key={s.name} value={i}>
-                {s.name} — {s.description}
+                {s.name} - {s.description}
               </option>
             ))}
           </select>
@@ -214,7 +214,7 @@ const MissionConfigurator = () => {
           >
             {ORBITS.map((o, i) => (
               <option key={o.name} value={i}>
-                {o.name} ({o.altitude} km) — {o.description}
+                {o.name} ({o.altitude} km) - {o.description}
               </option>
             ))}
           </select>

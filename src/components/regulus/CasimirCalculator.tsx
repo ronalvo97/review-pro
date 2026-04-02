@@ -497,7 +497,7 @@ const CasimirCalculator = () => {
         TRIPLE OUTPUT ESTIMATOR
       </h3>
       <p className="mb-8 text-center font-share-tech text-[0.7em] tracking-[0.06em] text-regulus-text-dim">
-        Thrust · Electricity · EM Radiation — three outputs from one geometry
+        Thrust · Electricity · EM Radiation - three outputs from one geometry
       </p>
 
       <div className="mb-8 grid grid-cols-1 gap-5 md:grid-cols-2">

@@ -158,7 +158,7 @@ const Regulus = () => {
         <div className="relative z-10 border-y border-regulus-gold/10 bg-[rgba(10,10,10,0.4)] backdrop-blur-md">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-8 px-5 py-10 md:gap-16 md:py-14">
             <AnimatedStat end={7} suffix="" label="Product Outputs" />
-            <AnimatedStat end={82} suffix="K+" label="Lines of Code" />
+            <AnimatedStat end={100} suffix="K+" label="Lines of Code" />
             <AnimatedStat end={272} suffix="" label="Passing Tests" />
             <AnimatedStat end={39} suffix="" label="Physics Modules" />
             <div className="text-center">
@@ -218,7 +218,7 @@ const Regulus = () => {
           </div>
         </RegulusSection>
 
-        {/* Validation removed — IP-sensitive */}
+        {/* Validation removed */}
 
         {/* FAQ */}
         <RegulusSection>

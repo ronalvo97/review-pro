@@ -46,7 +46,7 @@ function drawVisualizer(
   const leftPlate = midX - plateSpacing / 2;
   const rightPlate = midX + plateSpacing / 2;
 
-  // === FREE SPACE (outside) — draw standing waves ===
+  // === FREE SPACE (outside) - draw standing waves ===
   const maxModes = 12;
   const waveAmplitude = 8;
 
@@ -125,7 +125,7 @@ function drawVisualizer(
     ctx.globalAlpha = 1;
   }
 
-  // === CAVITY (between plates) — only modes that fit ===
+  // === CAVITY (between plates) - only modes that fit ===
   const cavityWidth = rightPlate - leftPlate;
 
   // How many modes fit? λ/2 must divide gap evenly
@@ -308,7 +308,7 @@ const VacuumModeVisualizer = () => {
       className="relative mx-auto max-w-[900px] border border-regulus-copper/25 bg-[rgba(10,10,10,0.65)] p-6 backdrop-blur-[25px] md:p-10"
     >
       <div className="absolute left-5 top-3 font-share-tech text-[0.7em] tracking-[0.1em] text-regulus-text-dim">
-        {"// VACUUM MODE DENSITY — BOUNDARY CONDITION VISUALIZER"}
+        {"// VACUUM MODE DENSITY - BOUNDARY CONDITION VISUALIZER"}
       </div>
 
       <h3 className="mb-1 mt-4 text-center font-orbitron text-lg text-regulus-gold md:text-xl">
@@ -351,7 +351,7 @@ const VacuumModeVisualizer = () => {
         <p className="text-center font-share-tech text-[0.65em] leading-relaxed text-regulus-text-dim">
           As gap decreases, fewer electromagnetic modes fit between the plates.
           The mode density inside drops below the free-space density, creating a net inward radiation pressure.
-          This is the Casimir effect — a direct, measurable consequence of quantum vacuum boundary conditions.
+          This is the Casimir effect - a direct, measurable consequence of quantum vacuum boundary conditions.
         </p>
         <p className="mt-2 text-center font-share-tech text-[0.55em] italic text-regulus-text-dim/60">
           Milonni, P.W. "The Quantum Vacuum" (1994) · Casimir, H.B.G. (1948) Proc. Kon. Ned. Akad. Wet. 51, 793
