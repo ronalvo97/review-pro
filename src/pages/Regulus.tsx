@@ -14,6 +14,8 @@ import WaitlistSection from "@/components/regulus/WaitlistSection";
 import RegulusFooter from "@/components/regulus/RegulusFooter";
 import NarrativeBridge from "@/components/regulus/NarrativeBridge";
 import RegulusStickyNav from "@/components/regulus/RegulusStickyNav";
+import VacuumModeVisualizer from "@/components/regulus/VacuumModeVisualizer";
+import MissionConfigurator from "@/components/regulus/MissionConfigurator";
 import { useCountUp } from "@/hooks/useCountUp";
 import chipLayer1 from "@/assets/chip-layer-1.jpg";
 import chipRegulus2 from "@/assets/chip-regulus-2.jpg";
