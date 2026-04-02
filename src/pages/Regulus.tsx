@@ -14,6 +14,8 @@ import WaitlistSection from "@/components/regulus/WaitlistSection";
 import RegulusFooter from "@/components/regulus/RegulusFooter";
 import NarrativeBridge from "@/components/regulus/NarrativeBridge";
 import RegulusStickyNav from "@/components/regulus/RegulusStickyNav";
+import VacuumModeVisualizer from "@/components/regulus/VacuumModeVisualizer";
+import MissionConfigurator from "@/components/regulus/MissionConfigurator";
 import { useCountUp } from "@/hooks/useCountUp";
 import chipLayer1 from "@/assets/chip-layer-1.jpg";
 import chipRegulus2 from "@/assets/chip-regulus-2.jpg";
@@ -176,9 +178,19 @@ const Regulus = () => {
           </div>
         </RegulusSection>
 
+        {/* Mode Exclusion Visualizer */}
+        <RegulusSection id="modes-visual" glass={false}>
+          <VacuumModeVisualizer />
+        </RegulusSection>
+
         {/* Calculator */}
         <RegulusSection id="calculator" glass={false}>
           <CasimirCalculator />
+        </RegulusSection>
+
+        {/* Mission Configurator */}
+        <RegulusSection id="mission" glass={false}>
+          <MissionConfigurator />
         </RegulusSection>
 
         {/* Physics Modules */}
