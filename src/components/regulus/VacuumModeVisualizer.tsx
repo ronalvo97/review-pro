@@ -46,7 +46,7 @@ function drawVisualizer(
   const leftPlate = midX - plateSpacing / 2;
   const rightPlate = midX + plateSpacing / 2;
 
-  // === FREE SPACE (outside) — draw standing waves ===
+  // === FREE SPACE (outside) - draw standing waves ===
   const maxModes = 12;
   const waveAmplitude = 8;
 
