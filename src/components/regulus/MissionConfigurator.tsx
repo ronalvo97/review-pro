@@ -49,11 +49,11 @@ interface OrbitProfile {
 }
 
 const ORBITS: OrbitProfile[] = [
-  { name: "VLEO", altitude: 250, description: "Very Low Earth Orbit — high drag, high resolution" },
-  { name: "LEO", altitude: 400, description: "Low Earth Orbit — ISS altitude, moderate drag" },
-  { name: "SSO", altitude: 600, description: "Sun-Synchronous — remote sensing standard" },
-  { name: "MEO", altitude: 2000, description: "Medium Earth Orbit — navigation constellation" },
-  { name: "GEO", altitude: 35786, description: "Geostationary — negligible drag, solar pressure dominant" },
+  { name: "VLEO", altitude: 250, description: "Very Low Earth Orbit - high drag, high resolution" },
+  { name: "LEO", altitude: 400, description: "Low Earth Orbit - ISS altitude, moderate drag" },
+  { name: "SSO", altitude: 600, description: "Sun-Synchronous - remote sensing standard" },
+  { name: "MEO", altitude: 2000, description: "Medium Earth Orbit - navigation constellation" },
+  { name: "GEO", altitude: 35786, description: "Geostationary - negligible drag, solar pressure dominant" },
 ];
 
 /**
