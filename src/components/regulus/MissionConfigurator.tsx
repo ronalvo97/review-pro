@@ -198,7 +198,7 @@ const MissionConfigurator = () => {
           >
             {SATELLITES.map((s, i) => (
               <option key={s.name} value={i}>
-                {s.name} — {s.description}
+                {s.name} - {s.description}
               </option>
             ))}
           </select>
