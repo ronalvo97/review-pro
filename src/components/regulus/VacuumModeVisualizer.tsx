@@ -351,7 +351,7 @@ const VacuumModeVisualizer = () => {
         <p className="text-center font-share-tech text-[0.65em] leading-relaxed text-regulus-text-dim">
           As gap decreases, fewer electromagnetic modes fit between the plates.
           The mode density inside drops below the free-space density, creating a net inward radiation pressure.
-          This is the Casimir effect — a direct, measurable consequence of quantum vacuum boundary conditions.
+          This is the Casimir effect - a direct, measurable consequence of quantum vacuum boundary conditions.
         </p>
         <p className="mt-2 text-center font-share-tech text-[0.55em] italic text-regulus-text-dim/60">
           Milonni, P.W. "The Quantum Vacuum" (1994) · Casimir, H.B.G. (1948) Proc. Kon. Ned. Akad. Wet. 51, 793

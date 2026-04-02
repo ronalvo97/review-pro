@@ -218,7 +218,7 @@ const Regulus = () => {
           </div>
         </RegulusSection>
 
-        {/* Validation removed — IP-sensitive */}
+        {/* Validation removed */}
 
         {/* FAQ */}
         <RegulusSection>

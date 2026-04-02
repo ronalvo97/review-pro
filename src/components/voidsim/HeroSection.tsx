@@ -41,7 +41,7 @@ const HeroSection = () => {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="mb-10 text-sm text-muted-foreground md:text-base"
         >
-          82,000+ LOC · 272 tests · 39 modules · 9 generators · Zero mock data · 7 outputs
+          100,000+ LOC · 272 tests · 39 modules · 9 generators · Zero mock data · 7 outputs
         </motion.p>
 
         <motion.div

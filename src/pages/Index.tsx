@@ -66,7 +66,7 @@ const Index = () => {
       <main className="mx-auto max-w-5xl px-5 py-16 md:py-24">
         {/* Key Stats */}
         <div className="mb-20 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-          <StatCard value="82,000+" label="Lines of Code" delay={0} />
+          <StatCard value="100,000+" label="Lines of Code" delay={0} />
           <StatCard value="272" label="Passing Tests" delay={0.1} />
           <StatCard value="39" label="Physics Modules" delay={0.2} />
           <StatCard value="2.3" label="Avg FAILs / Chip" delay={0.3} />
