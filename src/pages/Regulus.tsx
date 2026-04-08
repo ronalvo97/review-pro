@@ -1,4 +1,5 @@
-import { Suspense } from "react";
+import { Suspense, lazy } from "react";
+import PageSEO from "@/components/shared/PageSEO";
 import RegulusScene from "@/components/regulus/RegulusScene";
 import ReactorTelemetry from "@/components/regulus/ReactorTelemetry";
 import RegulusHero from "@/components/regulus/RegulusHero";
@@ -146,6 +147,11 @@ function AnimatedStat({ end, suffix, label }: { end: number; suffix: string; lab
 const Regulus = () => {
   return (
     <div className="scanline-overlay regulus-bg relative min-h-screen overflow-x-hidden pt-12 font-share-tech">
+      <PageSEO
+        title="Regulus - Solid-State Vacuum Thruster Architecture"
+        description="Fractal Casimir geometry on silicon. Three chip generations from station-keeping to interstellar propulsion."
+        path="/regulus"
+      />
       <Suspense fallback={<div className="fixed inset-0 bg-regulus-surface" />}>
         <RegulusScene />
       </Suspense>
