@@ -1,4 +1,4 @@
-import { useRef, useMemo, useEffect } from "react";
+import { useRef, useMemo, useEffect, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Float } from "@react-three/drei";
 import * as THREE from "three";
@@ -240,17 +240,28 @@ function CameraRig() {
 
 /* ─── Main Scene ─── */
 const RegulusScene = () => {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
   return (
     <div className="fixed inset-0 z-0">
       <Canvas
         camera={{ position: [0, 5, 28], fov: 50, near: 0.1, far: 500 }}
+        dpr={isMobile ? 1 : [1, 1.5]}
         gl={{
           alpha: true,
-          antialias: true,
+          antialias: !isMobile,
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: 1.4,
+          powerPreference: isMobile ? "low-power" : "high-performance",
         }}
-        shadows
+        shadows={!isMobile}
         style={{ background: "#050505" }}
       >
         <fog attach="fog" args={["#050505", 40, 120]} />
@@ -259,17 +270,17 @@ const RegulusScene = () => {
         <CameraRig />
 
         <Float speed={0.8} rotationIntensity={0.1} floatIntensity={0.3}>
-          <MengerSponge />
+          <MengerSponge depth={isMobile ? 2 : 3} />
         </Float>
 
         <EnergyCore />
 
         <OrbitalRing radius={7} speed={0.3} tilt={0.4} thickness={0.03} />
         <OrbitalRing radius={9} speed={-0.2} tilt={-0.6} thickness={0.02} />
-        <OrbitalRing radius={11.5} speed={0.15} tilt={1.2} thickness={0.015} />
+        {!isMobile && <OrbitalRing radius={11.5} speed={0.15} tilt={1.2} thickness={0.015} />}
 
         <LightCone />
-        <GoldParticles />
+        {!isMobile && <GoldParticles />}
 
         <Environment preset="night" />
       </Canvas>
