@@ -1,14 +1,18 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { HelmetProvider } from "react-helmet-async";
 import SiteNav from "./components/shared/SiteNav";
+import FloatingWaitlistCTA from "./components/shared/FloatingWaitlistCTA";
 import Landing from "./pages/Landing";
-import Regulus from "./pages/Regulus";
-import VoidSim from "./pages/Index";
-import NotFound from "./pages/NotFound";
+
+const Regulus = lazy(() => import("./pages/Regulus"));
+const VoidSim = lazy(() => import("./pages/Index"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
@@ -23,28 +27,33 @@ function AnimatedRoutes() {
   return (
     <AnimatePresence mode="wait">
       <motion.div key={location.pathname} variants={pageVariants} initial="initial" animate="animate" exit="exit">
-        <Routes location={location}>
-          <Route path="/" element={<Landing />} />
-          <Route path="/regulus" element={<Regulus />} />
-          <Route path="/voidsim" element={<VoidSim />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-regulus-surface"><div className="h-6 w-6 animate-spin rounded-full border-2 border-regulus-gold border-t-transparent" /></div>}>
+          <Routes location={location}>
+            <Route path="/" element={<Landing />} />
+            <Route path="/regulus" element={<Regulus />} />
+            <Route path="/voidsim" element={<VoidSim />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </motion.div>
     </AnimatePresence>
   );
 }
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <SiteNav />
-        <AnimatedRoutes />
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <HelmetProvider>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <SiteNav />
+          <AnimatedRoutes />
+          <FloatingWaitlistCTA />
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  </HelmetProvider>
 );
 
 export default App;

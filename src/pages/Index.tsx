@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import PageSEO from "@/components/shared/PageSEO";
 import HeroSection from "@/components/voidsim/HeroSection";
 import StickyNav from "@/components/voidsim/StickyNav";
 import AnimatedSection from "@/components/voidsim/AnimatedSection";
@@ -60,6 +61,11 @@ const TOOL_REGISTRY = [
 const Index = () => {
   return (
     <div className="min-h-screen bg-background pt-12">
+      <PageSEO
+        title="VoidSim - Thrust-Aware Electronic Design Automation"
+        description="100,000+ lines of physics-first EDA. 272 tests, 39 modules, 9 generators. The world's first thrust-aware chip design tool."
+        path="/voidsim"
+      />
       <HeroSection />
       <StickyNav />
 
