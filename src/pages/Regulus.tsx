@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import RegulusScene from "@/components/regulus/RegulusScene";
+import ReactorTelemetry from "@/components/regulus/ReactorTelemetry";
 import RegulusHero from "@/components/regulus/RegulusHero";
 import RegulusSection, { SectionTitle } from "@/components/regulus/RegulusSection";
 import ChipCard from "@/components/regulus/ChipCard";
@@ -152,6 +153,7 @@ const Regulus = () => {
       <RegulusStickyNav />
 
       <div className="relative z-10">
+        <ReactorTelemetry />
         <RegulusHero />
 
         {/* Animated Stats */}
