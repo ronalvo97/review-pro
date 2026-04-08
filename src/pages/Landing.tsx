@@ -6,6 +6,8 @@ import chipLayer2 from "@/assets/chip-layer-2.jpg";
 import chipExploded from "@/assets/chip-exploded.jpg";
 import Starfield from "@/components/landing/Starfield";
 import WaitlistForm from "@/components/landing/WaitlistForm";
+import LivePhysicsHUD from "@/components/landing/LivePhysicsHUD";
+import PageSEO from "@/components/shared/PageSEO";
 
 const chipShowcase = [
   {
@@ -31,6 +33,18 @@ const chipShowcase = [
 const Landing = () => {
   return (
     <div className="scanline-overlay relative min-h-screen overflow-hidden bg-regulus-surface font-share-tech">
+      <PageSEO
+        title="Kunstrike Void - Propulsion Through Geometry"
+        description="Solid-state vacuum thruster architecture and thrust-aware EDA. No propellant. No expiry. Geometry is the engine."
+        path="/"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Kunstrike",
+          url: "https://kunstrike-void.lovable.app",
+          description: "Solid-state vacuum thruster architecture and thrust-aware electronic design automation.",
+        }}
+      />
       {/* Hero Section */}
       <section className="relative flex min-h-screen flex-col items-center justify-center pt-20 md:pt-16">
         {/* Starfield background */}
@@ -94,12 +108,17 @@ const Landing = () => {
             </Link>
           </motion.div>
 
+          {/* Live physics counters */}
+          <div className="mt-10 md:mt-14">
+            <LivePhysicsHUD />
+          </div>
+
           {/* Scroll indicator */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.5 }}
-            className="mt-16 flex flex-col items-center gap-2 md:mt-20"
+            className="mt-8 flex flex-col items-center gap-2 md:mt-12"
           >
             <span className="text-[0.6em] uppercase tracking-[0.2em] text-regulus-text-dim/40">
               Scroll to explore
