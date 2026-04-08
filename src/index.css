@@ -221,4 +221,9 @@
     0%, 100% { border-color: hsl(var(--regulus-gold)); }
     50% { border-color: transparent; }
   }
+
+  @keyframes sweepTelemetry {
+    0% { left: -6rem; }
+    100% { left: 100%; }
+  }
 }

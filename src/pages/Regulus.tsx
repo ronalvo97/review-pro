@@ -153,6 +153,7 @@ const Regulus = () => {
       <RegulusStickyNav />
 
       <div className="relative z-10">
+        <ReactorTelemetry />
         <RegulusHero />
 
         {/* Animated Stats */}
