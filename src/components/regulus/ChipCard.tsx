@@ -31,7 +31,7 @@ const ChipCard = ({ name, subtitle, description, specs, status, statusLabel, ind
         transition={{ duration: 0.6, delay: index * 0.15 }}
         whileHover={{ y: -8, boxShadow: "0 15px 40px rgba(255, 215, 0, 0.1)" }}
         onClick={() => setExpanded(true)}
-        className="group relative cursor-pointer overflow-hidden border border-regulus-copper/30 bg-[rgba(15,15,15,0.7)] backdrop-blur-[15px] transition-colors duration-400 hover:border-regulus-gold"
+        className="group relative cursor-pointer overflow-hidden border border-regulus-copper/30 bg-[rgba(15,15,15,0.7)] backdrop-blur-[15px] transition-colors duration-400 hover:border-regulus-gold silver-edge"
         style={{ borderRadius: "2px" }}
       >
         {/* Solder pad corners */}

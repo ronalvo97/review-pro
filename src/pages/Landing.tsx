@@ -163,7 +163,7 @@ const Landing = () => {
                 transition={{ duration: 0.6, delay: i * 0.15 }}
                 className="group"
               >
-                <div className="relative overflow-hidden border border-regulus-copper/20 bg-[rgba(10,10,10,0.6)] backdrop-blur-sm transition-all duration-400 hover:border-regulus-gold/40 hover:shadow-[0_10px_40px_rgba(255,215,0,0.08)]">
+                <div className="relative overflow-hidden border border-regulus-copper/20 bg-[rgba(10,10,10,0.6)] backdrop-blur-sm silver-edge transition-all duration-400 hover:border-regulus-gold/40 hover:shadow-[0_10px_40px_rgba(255,215,0,0.08)]">
                   {/* Solder pad corners */}
                   <div className="absolute left-2 top-2 z-10 h-3 w-3 border-l-2 border-t-2 border-regulus-copper/40 transition-all duration-300 group-hover:h-4 group-hover:w-4 group-hover:border-regulus-gold" />
                   <div className="absolute bottom-2 right-2 z-10 h-3 w-3 border-b-2 border-r-2 border-regulus-copper/40 transition-all duration-300 group-hover:h-4 group-hover:w-4 group-hover:border-regulus-gold" />
@@ -208,7 +208,7 @@ const Landing = () => {
       </section>
 
       {/* Stats bar */}
-      <section className="relative z-10 border-y border-regulus-gold/10 bg-[rgba(10,10,10,0.4)] backdrop-blur-md">
+      <section className="relative z-10 border-y border-regulus-silver-dim/15 bg-[rgba(10,10,10,0.4)] backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-6 px-5 py-8 sm:gap-8 md:gap-16 md:py-14">
           {[
             { value: "5 µN", label: "Per Chip Thrust" },
