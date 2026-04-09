@@ -11,7 +11,7 @@ import ModuleShowcase from "@/components/regulus/ModuleShowcase";
 import ChainOfCausality from "@/components/regulus/ChainOfCausality";
 import FAQSection from "@/components/regulus/FAQSection";
 
-import FounderSection from "@/components/regulus/FounderSection";
+
 import WaitlistSection from "@/components/regulus/WaitlistSection";
 import RegulusFooter from "@/components/regulus/RegulusFooter";
 import NarrativeBridge from "@/components/regulus/NarrativeBridge";
@@ -234,11 +234,6 @@ const Regulus = () => {
           <FAQSection />
         </RegulusSection>
 
-        {/* Founder */}
-        <RegulusSection>
-          <SectionTitle>FOUNDER</SectionTitle>
-          <FounderSection />
-        </RegulusSection>
 
         {/* Waitlist */}
         <RegulusSection>
