@@ -12,6 +12,7 @@ import Landing from "./pages/Landing";
 
 const Regulus = lazy(() => import("./pages/Regulus"));
 const VoidSim = lazy(() => import("./pages/Index"));
+const About = lazy(() => import("./pages/About"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -32,6 +33,7 @@ function AnimatedRoutes() {
             <Route path="/" element={<Landing />} />
             <Route path="/regulus" element={<Regulus />} />
             <Route path="/voidsim" element={<VoidSim />} />
+            <Route path="/about" element={<About />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
