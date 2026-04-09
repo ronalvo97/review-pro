@@ -12,9 +12,6 @@ import ChainOfCausality from "@/components/regulus/ChainOfCausality";
 import FAQSection from "@/components/regulus/FAQSection";
 
 
-import WaitlistSection from "@/components/regulus/WaitlistSection";
-import RegulusFooter from "@/components/regulus/RegulusFooter";
-import NarrativeBridge from "@/components/regulus/NarrativeBridge";
 import RegulusStickyNav from "@/components/regulus/RegulusStickyNav";
 import VacuumModeVisualizer from "@/components/regulus/VacuumModeVisualizer";
 import MissionConfigurator from "@/components/regulus/MissionConfigurator";
@@ -166,9 +163,8 @@ const Regulus = () => {
         <div className="relative z-10 border-y border-regulus-gold/10 bg-[rgba(10,10,10,0.4)] backdrop-blur-md">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-8 px-5 py-10 md:gap-16 md:py-14">
             <AnimatedStat end={7} suffix="" label="Product Outputs" />
-            <AnimatedStat end={100} suffix="K+" label="Lines of Code" />
-            <AnimatedStat end={272} suffix="" label="Passing Tests" />
-            <AnimatedStat end={39} suffix="" label="Physics Modules" />
+            <AnimatedStat end={3} suffix="" label="Chip Generations" />
+            <AnimatedStat end={180} suffix="nm" label="BCD Process" />
             <div className="text-center">
               <div className="font-orbitron text-2xl font-bold text-regulus-gold md:text-3xl">∞</div>
               <div className="mt-1 font-share-tech text-[0.65em] uppercase tracking-[0.15em] text-regulus-text-dim">ISP</div>
@@ -235,13 +231,12 @@ const Regulus = () => {
         </RegulusSection>
 
 
-        {/* Waitlist */}
-        <RegulusSection>
-          <WaitlistSection />
-        </RegulusSection>
-
-        <NarrativeBridge />
-        <RegulusFooter />
+        {/* Footer */}
+        <footer className="relative z-10 border-t border-regulus-gold/10 py-10 text-center">
+          <div className="text-xs tracking-[0.15em] text-regulus-text-dim/40">
+            © 2026 Kunstrike Holdings. All rights reserved.
+          </div>
+        </footer>
       </div>
     </div>
   );

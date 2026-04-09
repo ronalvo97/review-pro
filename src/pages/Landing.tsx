@@ -5,7 +5,7 @@ import chipLayer1 from "@/assets/chip-layer-1.jpg";
 import chipLayer2 from "@/assets/chip-layer-2.jpg";
 import chipExploded from "@/assets/chip-exploded.jpg";
 import Starfield from "@/components/landing/Starfield";
-import WaitlistForm from "@/components/landing/WaitlistForm";
+
 import LivePhysicsHUD from "@/components/landing/LivePhysicsHUD";
 import PageSEO from "@/components/shared/PageSEO";
 
@@ -234,9 +234,6 @@ const Landing = () => {
           ))}
         </div>
       </section>
-
-      {/* Waitlist */}
-      <WaitlistForm />
 
       {/* Footer */}
       <footer className="relative z-10 py-10 text-center md:py-12">

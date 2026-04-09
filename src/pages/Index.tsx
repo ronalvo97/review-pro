@@ -8,7 +8,7 @@ import ImageCard from "@/components/voidsim/ImageCard";
 import ModuleHighlight from "@/components/voidsim/ModuleHighlight";
 import StatCard from "@/components/voidsim/StatCard";
 import { Link } from "react-router-dom";
-import ContactCTA from "@/components/voidsim/ContactCTA";
+
 
 // ─── All 17 real VoidSim screenshots ───
 import imgDashboardGds from "@/assets/voidsim/dashboard-gds-layers.png";
@@ -522,20 +522,11 @@ const Index = () => {
         </AnimatedSection>
       </main>
 
-      {/* Contact CTA */}
-      <ContactCTA />
-
       {/* Footer */}
       <footer className="border-t border-accent/10 py-14 text-center">
-        <Link
-          to="/regulus"
-          className="mb-3 inline-block font-orbitron text-[0.6rem] tracking-[0.25em] text-accent/60 transition-colors hover:text-accent"
-        >
-          KUNSTRIKE VOID
-        </Link>
-        <p className="text-xs text-muted-foreground">
-          Thrust-Aware EDA · 100,000+ LOC · 272 Tests · Zero Mock Data · 2026
-        </p>
+        <div className="text-xs text-muted-foreground">
+          © 2026 Kunstrike Holdings. All rights reserved.
+        </div>
       </footer>
     </div>
   );

@@ -20,12 +20,11 @@ const SiteNav = () => {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
         <Link
           to="/"
-          className="group relative font-orbitron text-sm font-bold tracking-[0.15em] transition-all duration-300"
+          className="group relative font-orbitron text-base font-bold tracking-[0.12em] transition-all duration-300"
         >
-          <span className="gold-gradient-text">KUNSTRIKE</span>
-          {/* Silver shimmer on hover */}
-          <span className="absolute inset-0 font-orbitron text-sm font-bold tracking-[0.15em] silver-gradient-text opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-            KUNSTRIKE
+          <span className="gold-gradient-text">KUNSTRIKE VOID</span>
+          <span className="absolute inset-0 font-orbitron text-base font-bold tracking-[0.12em] silver-gradient-text opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+            KUNSTRIKE VOID
           </span>
         </Link>
 

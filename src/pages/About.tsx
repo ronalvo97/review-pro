@@ -1,15 +1,9 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { MapPin, Mail, ExternalLink } from "lucide-react";
+import { MapPin, Mail, ExternalLink, Send, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 import PageSEO from "@/components/shared/PageSEO";
-
-const milestones = [
-  { year: "2023", event: "First-principles Casimir force modeling begins" },
-  { year: "2024", event: "VoidSim EDA reaches 100K+ lines of code" },
-  { year: "2024", event: "Regulus I geometry validated through SPICE transient simulation" },
-  { year: "2025", event: "Three chip generations architected: DARK-STAR, DARK-TIDE, STAR-BREAKER" },
-  { year: "2025", event: "Full RTL-to-GDSII pipeline operational with thrust-aware DRC" },
-  { year: "2026", event: "Regulus I fabrication-ready on 180nm BCD process" },
-];
+import { submitWaitlist } from "@/lib/waitlist";
 
 const expertise = [
   "Semiconductor Design",
@@ -21,6 +15,28 @@ const expertise = [
 ];
 
 const About = () => {
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim() || loading) return;
+    setLoading(true);
+    try {
+      await submitWaitlist(email, "about", name);
+      toast.success("You're on the list. We'll be in touch.", {
+        style: { background: "#111", color: "#FFD700", border: "1px solid rgba(255,215,0,0.2)" },
+      });
+      setEmail("");
+      setName("");
+    } catch {
+      toast.error("Something went wrong. Try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="scanline-overlay regulus-bg relative min-h-screen overflow-x-hidden pt-20 font-share-tech">
       <PageSEO
@@ -38,7 +54,6 @@ const About = () => {
             transition={{ duration: 0.8 }}
             className="glass-panel silver-edge relative overflow-hidden px-8 py-14 md:px-16"
           >
-            {/* Silver accent scan */}
             <div
               className="pointer-events-none absolute left-[-100%] top-0 h-full w-1/2"
               style={{
@@ -47,7 +62,6 @@ const About = () => {
               }}
             />
 
-            {/* Initials */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -107,55 +121,6 @@ const About = () => {
         </div>
       </section>
 
-      {/* Timeline */}
-      <section className="relative z-10 px-5 py-12 md:py-20">
-        <div className="mx-auto max-w-3xl">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative mb-14 text-center font-orbitron text-2xl tracking-[0.12em] text-regulus-gold md:text-3xl"
-          >
-            TIMELINE
-            <span className="mx-auto mt-5 block h-0.5 w-16 bg-regulus-silver-edge" />
-          </motion.h2>
-
-          <div className="relative">
-            {/* Vertical line */}
-            <div className="absolute left-4 top-0 h-full w-px bg-gradient-to-b from-regulus-silver-edge/40 via-regulus-gold/20 to-transparent md:left-1/2" />
-
-            {milestones.map((m, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className={`relative mb-8 pl-12 md:w-1/2 md:pl-0 ${
-                  i % 2 === 0 ? "md:pr-12 md:text-right" : "md:ml-auto md:pl-12"
-                }`}
-              >
-                {/* Node dot */}
-                <div className="absolute left-2.5 top-1 h-3 w-3 border border-regulus-silver-edge bg-regulus-silver/20 md:left-auto md:right-auto"
-                  style={{
-                    ...(i % 2 === 0
-                      ? { right: "-6.5px", left: "auto" }
-                      : { left: "-6.5px" }),
-                    ...( typeof window !== 'undefined' && window.innerWidth < 768 ? { left: "6.5px", right: "auto" } : {}),
-                  }}
-                />
-                <div className="glass-panel silver-edge p-5">
-                  <div className="mb-1 font-orbitron text-xs tracking-[0.15em] text-regulus-silver-bright">
-                    {m.year}
-                  </div>
-                  <div className="text-sm text-regulus-text-dim">{m.event}</div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Mission statement */}
       <section className="relative z-10 px-5 py-12 md:py-20">
         <div className="mx-auto max-w-3xl">
@@ -180,6 +145,56 @@ const About = () => {
         </div>
       </section>
 
+      {/* Waitlist */}
+      <section className="relative z-10 px-5 py-12 md:py-20">
+        <div className="mx-auto max-w-lg text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="mb-3 font-orbitron text-xl tracking-[0.12em] text-regulus-gold md:text-2xl">
+              STAY IN THE LOOP
+            </h2>
+            <span className="mx-auto block h-0.5 w-10 bg-regulus-copper" />
+            <p className="mx-auto mt-4 mb-8 max-w-md text-sm text-regulus-text-dim">
+              Get notified when we reach foundry tape-out, publish new simulation results,
+              or open early access.
+            </p>
+
+            <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row sm:gap-0">
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Name (optional)"
+                className="border border-regulus-copper/30 bg-[rgba(0,0,0,0.6)] px-4 py-3 font-share-tech text-sm text-regulus-gold placeholder:text-regulus-text-dim/40 focus:border-regulus-gold focus:outline-none sm:border-r-0 sm:w-36"
+              />
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="engineer@spacecraft.dev"
+                required
+                className="flex-1 border border-regulus-copper/30 bg-[rgba(0,0,0,0.6)] px-4 py-3 font-share-tech text-sm text-regulus-gold placeholder:text-regulus-text-dim/40 focus:border-regulus-gold focus:outline-none sm:border-r-0"
+              />
+              <button
+                type="submit"
+                disabled={loading}
+                className="flex items-center justify-center gap-2 border border-regulus-gold-dim bg-regulus-gold/[0.08] px-6 py-3 font-orbitron text-xs font-bold tracking-[0.1em] text-regulus-gold transition-all duration-300 hover:bg-regulus-gold hover:text-regulus-surface disabled:opacity-50"
+              >
+                {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}
+                NOTIFY
+              </button>
+            </form>
+
+            <p className="mt-4 text-[0.6rem] tracking-wider text-regulus-text-dim/30">
+              NO SPAM · UNSUBSCRIBE ANYTIME
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Contact */}
       <section className="relative z-10 px-5 py-12 md:py-20">
         <div className="mx-auto max-w-xl text-center">
@@ -189,31 +204,38 @@ const About = () => {
             viewport={{ once: true }}
             className="flex flex-col items-center gap-4"
           >
-            <a
-              href="mailto:alvinomeda97@gmail.com"
-              className="group flex items-center gap-2 text-regulus-silver-edge transition-colors hover:text-regulus-gold"
-            >
-              <Mail className="h-4 w-4" />
-              <span className="font-share-tech text-sm tracking-wide">alvinomeda97@gmail.com</span>
-            </a>
-            <div className="flex gap-6">
+            <h2 className="mb-4 font-orbitron text-xl tracking-[0.12em] text-regulus-gold md:text-2xl">
+              GET IN TOUCH
+            </h2>
+            <p className="mb-4 max-w-md text-sm text-regulus-text-dim">
+              Investor, collaborator, or skeptic. The GDS files are real, the SPICE runs are real, and the physics is peer-reviewable.
+            </p>
+
+            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+              <a
+                href="mailto:alvinomeda97@gmail.com"
+                className="group flex items-center gap-2 border border-regulus-copper/30 px-7 py-3.5 font-share-tech text-sm tracking-[0.08em] text-regulus-text transition-all duration-300 hover:-translate-y-0.5 hover:border-regulus-gold hover:text-regulus-gold hover:shadow-[0_8px_20px_rgba(255,215,0,0.1)]"
+              >
+                <Mail className="h-4 w-4" />
+                EMAIL
+              </a>
               <a
                 href="https://x.com/Alvinochi97"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-regulus-silver-dim transition-colors hover:text-regulus-silver-bright"
+                className="flex items-center gap-1.5 border border-regulus-copper/30 px-7 py-3.5 font-share-tech text-sm tracking-[0.08em] text-regulus-text-dim transition-all duration-300 hover:-translate-y-0.5 hover:border-regulus-gold hover:text-regulus-gold"
               >
                 <ExternalLink className="h-3 w-3" />
-                <span className="font-share-tech text-xs tracking-wide">@Alvinochi97</span>
+                @Alvinochi97
               </a>
               <a
                 href="https://linkedin.com/in/alvinochieng97"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-regulus-silver-dim transition-colors hover:text-regulus-silver-bright"
+                className="flex items-center gap-1.5 border border-regulus-copper/30 px-7 py-3.5 font-share-tech text-sm tracking-[0.08em] text-regulus-text-dim transition-all duration-300 hover:-translate-y-0.5 hover:border-regulus-gold hover:text-regulus-gold"
               >
                 <ExternalLink className="h-3 w-3" />
-                <span className="font-share-tech text-xs tracking-wide">LinkedIn</span>
+                LinkedIn
               </a>
             </div>
           </motion.div>
@@ -221,9 +243,17 @@ const About = () => {
       </section>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-regulus-silver-dim/10 py-10 text-center">
-        <div className="text-xs tracking-[0.15em] text-regulus-text-dim/40">
-          © 2026 Kunstrike Holdings. All rights reserved.
+      <footer className="relative z-10 border-t border-regulus-silver-dim/10 px-5 py-10">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="mb-4 font-orbitron text-lg tracking-[0.15em] text-regulus-gold">
+            KUNSTRIKE VOID
+          </div>
+          <div className="mx-auto max-w-[700px] font-share-tech text-xs leading-relaxed text-regulus-text-dim/60">
+            Proprietary architecture. "Regulus," "Void Tile," and "Fractal Vacuum Drive" are trademarks of Kunstrike Void.
+            Specifications subject to vacuum chamber validation. Export restrictions apply to Regulus II and III classes.
+            Technology transfer governed by ITAR and equivalent international regulations.
+            <br />© 2026 Kunstrike Holdings. All rights reserved.
+          </div>
         </div>
       </footer>
     </div>
