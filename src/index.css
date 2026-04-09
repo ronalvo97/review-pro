@@ -47,6 +47,12 @@
     --regulus-resist: 0 100% 27%;
     --regulus-via: 207 44% 49%;
 
+    /* Silver / Chrome accent */
+    --regulus-silver: 220 10% 78%;
+    --regulus-silver-bright: 220 15% 90%;
+    --regulus-silver-dim: 220 8% 55%;
+    --regulus-silver-edge: 220 12% 65%;
+
     --sidebar-background: 220 18% 8%;
     --sidebar-foreground: 40 8% 82%;
     --sidebar-primary: 44 80% 50%;

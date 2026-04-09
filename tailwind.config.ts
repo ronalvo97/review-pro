@@ -65,6 +65,10 @@ export default {
           "text-dim": "hsl(var(--regulus-text-dim))",
           resist: "hsl(var(--regulus-resist))",
           via: "hsl(var(--regulus-via))",
+          silver: "hsl(var(--regulus-silver))",
+          "silver-bright": "hsl(var(--regulus-silver-bright))",
+          "silver-dim": "hsl(var(--regulus-silver-dim))",
+          "silver-edge": "hsl(var(--regulus-silver-edge))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
