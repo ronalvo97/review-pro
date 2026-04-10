@@ -47,10 +47,8 @@ const Landing = () => {
       />
       {/* Hero Section */}
       <section className="relative flex min-h-screen flex-col items-center justify-center pt-20 md:pt-16">
-        {/* Starfield background */}
         <Starfield />
 
-        {/* Background image */}
         <div className="absolute inset-0 opacity-[0.05]">
           <img src={chipExploded} alt="" className="h-full w-full object-cover" />
         </div>
@@ -164,7 +162,6 @@ const Landing = () => {
                 className="group"
               >
                 <div className="relative overflow-hidden border border-regulus-copper/20 bg-[rgba(10,10,10,0.6)] backdrop-blur-sm silver-edge transition-all duration-400 hover:border-regulus-gold/40 hover:shadow-[0_10px_40px_rgba(255,215,0,0.08)]">
-                  {/* Solder pad corners */}
                   <div className="absolute left-2 top-2 z-10 h-3 w-3 border-l-2 border-t-2 border-regulus-copper/40 transition-all duration-300 group-hover:h-4 group-hover:w-4 group-hover:border-regulus-gold" />
                   <div className="absolute bottom-2 right-2 z-10 h-3 w-3 border-b-2 border-r-2 border-regulus-copper/40 transition-all duration-300 group-hover:h-4 group-hover:w-4 group-hover:border-regulus-gold" />
 
@@ -189,12 +186,12 @@ const Landing = () => {
             ))}
           </div>
 
-          {/* CTA below showcase */}
+          {/* Dual CTAs below showcase */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mt-12 text-center md:mt-16"
+            className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6 md:mt-16"
           >
             <Link
               to="/regulus"
@@ -203,35 +200,14 @@ const Landing = () => {
               View Full Architecture
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
             </Link>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Stats bar */}
-      <section className="relative z-10 border-y border-regulus-silver-dim/15 bg-[rgba(10,10,10,0.4)] backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-6 px-5 py-8 sm:gap-8 md:gap-16 md:py-14">
-          {[
-            { value: "5 µN", label: "Per Chip Thrust" },
-            { value: "∞", label: "ISP" },
-            { value: "180nm", label: "BCD Process" },
-            { value: "3", label: "Chip Generations" },
-          ].map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="text-center"
+            <Link
+              to="/voidsim"
+              className="group inline-flex items-center gap-3 border border-regulus-via/30 bg-regulus-via/5 px-8 py-3 font-orbitron text-[0.65rem] font-bold uppercase tracking-[0.2em] text-regulus-via transition-all duration-300 hover:-translate-y-1 hover:bg-regulus-via hover:text-regulus-surface hover:shadow-[0_0_30px_rgba(70,130,180,0.3)] sm:px-10 sm:py-4 sm:text-xs"
             >
-              <div className="font-orbitron text-xl font-bold text-regulus-gold sm:text-2xl md:text-3xl">
-                {stat.value}
-              </div>
-              <div className="mt-1 text-[0.6em] uppercase tracking-[0.15em] text-regulus-text-dim sm:text-[0.65em]">
-                {stat.label}
-              </div>
-            </motion.div>
-          ))}
+              Explore VoidSim EDA
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </motion.div>
         </div>
       </section>
 

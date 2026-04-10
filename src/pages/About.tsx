@@ -1,18 +1,10 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { MapPin, Mail, ExternalLink, Send, Loader2 } from "lucide-react";
+import { Mail, ExternalLink, Send, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import PageSEO from "@/components/shared/PageSEO";
+import FAQSection from "@/components/regulus/FAQSection";
 import { submitWaitlist } from "@/lib/waitlist";
-
-const expertise = [
-  "Semiconductor Design",
-  "Quantum Vacuum Physics",
-  "MEMS Engineering",
-  "EDA Development",
-  "SPICE Simulation",
-  "RTL-to-GDSII",
-];
 
 const About = () => {
   const [email, setEmail] = useState("");
@@ -40,12 +32,12 @@ const About = () => {
   return (
     <div className="scanline-overlay regulus-bg relative min-h-screen overflow-x-hidden pt-20 font-share-tech">
       <PageSEO
-        title="About Kunstrike - The Engineer Behind the Geometry"
-        description="One engineer. Full-stack semiconductor design from vacuum physics to GDSII layout. Based in Eldoret, Kenya."
+        title="About Kunstrike Void - Propulsion Through Geometry"
+        description="Solid-state vacuum thruster architecture. From GDSII layout to quantum thrust vector. Two products: Regulus thrusters and VoidSim EDA."
         path="/about"
       />
 
-      {/* Hero */}
+      {/* Mission Hero */}
       <section className="relative z-10 px-5 py-16 md:py-24">
         <div className="mx-auto max-w-4xl text-center">
           <motion.div
@@ -62,86 +54,119 @@ const About = () => {
               }}
             />
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="mx-auto mb-6 flex h-24 w-24 items-center justify-center border border-regulus-silver-edge/40 bg-regulus-silver/5"
-            >
-              <span className="silver-gradient-text font-orbitron text-3xl font-black">AO</span>
-            </motion.div>
-
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="mb-2 font-orbitron text-3xl tracking-[0.12em] text-regulus-gold md:text-4xl"
+              transition={{ delay: 0.3 }}
+              className="mb-4 font-orbitron text-3xl tracking-[0.12em] text-regulus-gold md:text-4xl"
             >
-              Alvin Ochieng
+              KUNSTRIKE VOID
             </motion.h1>
 
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="mb-6 flex items-center justify-center gap-2 text-regulus-silver-edge"
+              transition={{ delay: 0.4 }}
+              className="mb-8 font-orbitron text-xs tracking-[0.2em] text-regulus-silver-edge"
             >
-              <MapPin className="h-3.5 w-3.5" />
-              <span className="font-share-tech text-sm tracking-[0.1em]">Eldoret, Kenya</span>
+              PROPULSION THROUGH GEOMETRY
             </motion.div>
 
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.6 }}
+              transition={{ delay: 0.5 }}
               className="mx-auto max-w-2xl text-sm leading-relaxed text-regulus-text-dim md:text-base"
             >
-              Building propulsion at the intersection of geometry and vacuum physics.
-              From GDSII layout to quantum thrust vector, the entire pipeline, one engineer.
-              Regulus proves that breakthroughs in fundamental physics don't require billion-dollar
-              labs. They require the right geometry.
+              Kunstrike Void develops solid-state vacuum thruster architecture and thrust-aware electronic 
+              design automation. Two core products: <span className="text-regulus-gold">Regulus</span> — a family 
+              of fractal Casimir chips that generate propellantless thrust from geometry alone — and{" "}
+              <span className="text-regulus-via">VoidSim</span> — the world's first EDA tool that computes 
+              thrust, thermal, and mission profiles directly from GDSII layout files.
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.7 }}
-              className="mt-8 flex flex-wrap items-center justify-center gap-3"
+              transition={{ delay: 0.6 }}
+              className="mt-8 inline-block border border-regulus-silver-dim/30 bg-regulus-silver/5 px-6 py-2 font-orbitron text-xs tracking-[0.2em] text-regulus-silver-edge"
             >
-              {expertise.map((tag) => (
-                <span
-                  key={tag}
-                  className="border border-regulus-silver-dim/20 bg-regulus-silver/5 px-4 py-1.5 font-share-tech text-[0.65em] tracking-[0.1em] text-regulus-silver-edge"
-                >
-                  {tag}
-                </span>
-              ))}
+              GEOMETRY IS THE ENGINE
             </motion.div>
           </motion.div>
         </div>
       </section>
 
-      {/* Mission statement */}
+      {/* What We Build */}
+      <section className="relative z-10 px-5 py-12 md:py-20">
+        <div className="mx-auto max-w-4xl">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="mb-8 text-center font-orbitron text-xl tracking-[0.12em] text-regulus-gold md:text-2xl">
+              WHAT WE BUILD
+            </h2>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {/* Regulus */}
+              <div className="glass-panel silver-edge p-8">
+                <div className="mb-3 font-orbitron text-sm tracking-[0.15em] text-regulus-gold">REGULUS</div>
+                <div className="mb-4 text-[0.65rem] uppercase tracking-[0.15em] text-regulus-copper-trace">
+                  Solid-State Vacuum Thrusters
+                </div>
+                <p className="text-sm leading-relaxed text-regulus-text-dim">
+                  Three generations of fractal Casimir chips fabricated on standard silicon processes. 
+                  No propellant, no moving parts, no expiry. Seven simultaneous outputs from one die: 
+                  thrust, power, radiation, cooling, sensing, computation, and spacetime engineering.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {["180nm BCD", "14nm NIL", "5nm ALD"].map((t) => (
+                    <span key={t} className="border border-regulus-gold/20 bg-regulus-gold/5 px-2 py-0.5 text-[0.6rem] tracking-wider text-regulus-gold/80">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* VoidSim */}
+              <div className="glass-panel silver-edge p-8">
+                <div className="mb-3 font-orbitron text-sm tracking-[0.15em] text-regulus-via">VOIDSIM</div>
+                <div className="mb-4 text-[0.65rem] uppercase tracking-[0.15em] text-regulus-copper-trace">
+                  Thrust-Aware EDA
+                </div>
+                <p className="text-sm leading-relaxed text-regulus-text-dim">
+                  100,000+ lines of physics-first electronic design automation. Reads raw GDSII layout files 
+                  and computes Casimir force, Q-factor, SPICE netlists, thermal profiles, and mission trajectories. 
+                  39 modules, 272 tests, zero mock data. Every number traces to geometry.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {["39 Modules", "272 Tests", "9 Generators"].map((t) => (
+                    <span key={t} className="border border-regulus-via/20 bg-regulus-via/5 px-2 py-0.5 text-[0.6rem] tracking-wider text-regulus-via/80">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* FAQ */}
       <section className="relative z-10 px-5 py-12 md:py-20">
         <div className="mx-auto max-w-3xl">
-          <div className="glass-panel silver-edge p-10 text-center md:p-16">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="mb-6 font-orbitron text-xl tracking-[0.12em] text-regulus-gold md:text-2xl">
-                THE MISSION
-              </h2>
-              <p className="mx-auto max-w-xl text-sm leading-relaxed text-regulus-text-dim md:text-base">
-                Eliminate the propellant bottleneck that constrains every spacecraft ever launched.
-                Replace expendable mass with permanent geometry. Make the vacuum itself the working medium.
-              </p>
-              <div className="mt-8 inline-block border border-regulus-silver-dim/30 bg-regulus-silver/5 px-6 py-2 font-orbitron text-xs tracking-[0.2em] text-regulus-silver-edge">
-                GEOMETRY IS THE ENGINE
-              </div>
-            </motion.div>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="mb-8 text-center font-orbitron text-xl tracking-[0.12em] text-regulus-gold md:text-2xl">
+              FREQUENTLY ASKED
+            </h2>
+            <FAQSection />
+          </motion.div>
         </div>
       </section>
 
@@ -238,6 +263,11 @@ const About = () => {
                 LinkedIn
               </a>
             </div>
+
+            {/* Founder credit — subtle */}
+            <p className="mt-8 text-[0.55rem] tracking-[0.12em] text-regulus-text-dim/30">
+              ALVIN OCHIENG · ELDORET, KENYA
+            </p>
           </motion.div>
         </div>
       </section>

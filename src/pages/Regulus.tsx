@@ -1,4 +1,4 @@
-import { Suspense, lazy } from "react";
+import { Suspense } from "react";
 import PageSEO from "@/components/shared/PageSEO";
 import RegulusScene from "@/components/regulus/RegulusScene";
 import ReactorTelemetry from "@/components/regulus/ReactorTelemetry";
@@ -9,8 +9,6 @@ import CasimirCalculator from "@/components/regulus/CasimirCalculator";
 import AppTile from "@/components/regulus/AppTile";
 import ModuleShowcase from "@/components/regulus/ModuleShowcase";
 import ChainOfCausality from "@/components/regulus/ChainOfCausality";
-import FAQSection from "@/components/regulus/FAQSection";
-
 
 import RegulusStickyNav from "@/components/regulus/RegulusStickyNav";
 import VacuumModeVisualizer from "@/components/regulus/VacuumModeVisualizer";
@@ -159,7 +157,7 @@ const Regulus = () => {
         <ReactorTelemetry />
         <RegulusHero />
 
-        {/* Animated Stats */}
+        {/* Animated Stats — below hero, above sticky nav content */}
         <div className="relative z-10 border-y border-regulus-gold/10 bg-[rgba(10,10,10,0.4)] backdrop-blur-md">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-8 px-5 py-10 md:gap-16 md:py-14">
             <AnimatedStat end={7} suffix="" label="Product Outputs" />
@@ -172,6 +170,13 @@ const Regulus = () => {
           </div>
         </div>
 
+        {/* Modes + Runtime — positioned with top padding to clear sticky nav */}
+        <div className="pt-24">
+          <RegulusSection id="modes-visual" glass={false}>
+            <VacuumModeVisualizer />
+          </RegulusSection>
+        </div>
+
         {/* Architecture */}
         <RegulusSection id="architecture">
           <SectionTitle>ARCHITECTURE</SectionTitle>
@@ -180,11 +185,6 @@ const Regulus = () => {
               <ChipCard key={chip.name} {...chip} index={i} />
             ))}
           </div>
-        </RegulusSection>
-
-        {/* Mode Exclusion Visualizer */}
-        <RegulusSection id="modes-visual" glass={false}>
-          <VacuumModeVisualizer />
         </RegulusSection>
 
         {/* Calculator */}
@@ -221,15 +221,6 @@ const Regulus = () => {
             ))}
           </div>
         </RegulusSection>
-
-        {/* Validation removed */}
-
-        {/* FAQ */}
-        <RegulusSection>
-          <SectionTitle>FREQUENTLY ASKED</SectionTitle>
-          <FAQSection />
-        </RegulusSection>
-
 
         {/* Footer */}
         <footer className="relative z-10 border-t border-regulus-gold/10 py-10 text-center">
