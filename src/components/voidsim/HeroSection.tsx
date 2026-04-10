@@ -1,12 +1,9 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
 import heroImage from "@/assets/hero-chip.jpg";
 
 const HeroSection = () => {
   return (
     <header className="relative overflow-hidden border-b border-border">
-      {/* Background image with dark overlay */}
       <div className="absolute inset-0">
         <img
           src={heroImage}
@@ -30,33 +27,10 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="mb-4 text-lg font-medium text-accent md:text-xl"
+          className="text-lg font-medium text-accent md:text-xl"
         >
           The World's First Thrust-Aware EDA
         </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="mb-10 text-sm text-muted-foreground md:text-base"
-        >
-          100,000+ LOC · 272 tests · 39 modules · 9 generators · Zero mock data · 7 outputs
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-        >
-          <Link
-            to="/regulus"
-            className="group inline-flex items-center gap-2 rounded-full border-2 border-accent/40 bg-accent/5 px-8 py-3 font-semibold text-accent transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-accent hover:text-accent-foreground hover:shadow-lg hover:shadow-accent/20"
-          >
-            Explore Regulus Project
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-        </motion.div>
       </div>
     </header>
   );
