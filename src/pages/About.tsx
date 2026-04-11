@@ -79,9 +79,9 @@ const About = () => {
               className="mx-auto max-w-2xl text-sm leading-relaxed text-regulus-text-dim md:text-base"
             >
               Kunstrike Void develops solid-state vacuum thruster architecture and thrust-aware electronic 
-              design automation. Two core products: <span className="text-regulus-gold">Regulus</span> — a family 
-              of fractal Casimir chips that generate propellantless thrust from geometry alone — and{" "}
-              <span className="text-regulus-via">VoidSim</span> — the world's first EDA tool that computes 
+              design automation. Two core products: <span className="text-regulus-gold">Regulus</span>, a family 
+              of fractal Casimir chips that generate propellantless thrust from geometry alone, and{" "}
+              <span className="text-regulus-via">VoidSim</span>, the world's first EDA tool that computes 
               thrust, thermal, and mission profiles directly from GDSII layout files.
             </motion.p>
 
@@ -264,7 +264,7 @@ const About = () => {
               </a>
             </div>
 
-            {/* Founder credit — subtle */}
+            {/* Founder credit */}
             <p className="mt-8 text-[0.55rem] tracking-[0.12em] text-regulus-text-dim/30">
               ALVIN OCHIENG · ELDORET, KENYA
             </p>
