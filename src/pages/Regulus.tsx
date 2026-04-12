@@ -1,6 +1,7 @@
-import { Suspense } from "react";
+import { Suspense, lazy, useState, useEffect } from "react";
 import PageSEO from "@/components/shared/PageSEO";
-import RegulusScene from "@/components/regulus/RegulusScene";
+
+const RegulusScene = lazy(() => import("@/components/regulus/RegulusScene"));
 import ReactorTelemetry from "@/components/regulus/ReactorTelemetry";
 import RegulusHero from "@/components/regulus/RegulusHero";
 import RegulusSection, { SectionTitle } from "@/components/regulus/RegulusSection";
@@ -140,6 +141,16 @@ function AnimatedStat({ end, suffix, label }: { end: number; suffix: string; lab
 }
 
 const Regulus = () => {
+  const [sceneReady, setSceneReady] = useState(false);
+
+  useEffect(() => {
+    // Defer 3D scene mount until after first paint for faster perceived load
+    const id = requestAnimationFrame(() => {
+      setTimeout(() => setSceneReady(true), 100);
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
+
   return (
     <div className="scanline-overlay regulus-bg relative min-h-screen overflow-x-hidden pt-12 font-share-tech">
       <PageSEO
@@ -147,9 +158,13 @@ const Regulus = () => {
         description="Fractal Casimir geometry on silicon. Three chip generations from station-keeping to interstellar propulsion."
         path="/regulus"
       />
-      <Suspense fallback={<div className="fixed inset-0 bg-regulus-surface" />}>
-        <RegulusScene />
-      </Suspense>
+      {sceneReady ? (
+        <Suspense fallback={<div className="fixed inset-0 bg-regulus-surface" />}>
+          <RegulusScene />
+        </Suspense>
+      ) : (
+        <div className="fixed inset-0 bg-regulus-surface" />
+      )}
 
       <RegulusStickyNav />
 
