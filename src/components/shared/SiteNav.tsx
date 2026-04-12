@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import AudioToggle from "@/components/shared/AudioToggle";
 
 const navLinks = [
   { to: "/", label: "HOME" },
@@ -70,6 +71,9 @@ const SiteNav = () => {
 
           {/* Silver accent dot separator */}
           <div className="ml-3 h-1 w-1 rounded-full bg-regulus-silver-dim/30" />
+          <div className="ml-2">
+            <AudioToggle />
+          </div>
         </div>
 
         {/* Mobile toggle */}
