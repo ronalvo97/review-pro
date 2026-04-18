@@ -71,7 +71,15 @@ const SiteNav = () => {
 
           {/* Silver accent dot separator */}
           <div className="ml-3 h-1 w-1 rounded-full bg-regulus-silver-dim/30" />
-          <div className="ml-2">
+          <div className="ml-2 flex items-center gap-2">
+            <button
+              onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "k" }))}
+              title="Open command palette (K)"
+              className="hidden items-center gap-1 border border-regulus-silver-dim/20 px-1.5 py-0.5 font-share-tech text-[0.55rem] uppercase tracking-[0.15em] text-regulus-text-dim transition-all hover:border-regulus-gold/40 hover:text-regulus-gold lg:inline-flex"
+            >
+              <span className="text-regulus-silver">K</span>
+              <span>jump</span>
+            </button>
             <AudioToggle />
           </div>
         </div>
