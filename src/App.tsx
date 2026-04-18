@@ -8,6 +8,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { HelmetProvider } from "react-helmet-async";
 import SiteNav from "./components/shared/SiteNav";
 import FloatingWaitlistCTA from "./components/shared/FloatingWaitlistCTA";
+import CommandPalette from "./components/shared/CommandPalette";
+import CursorReactor from "./components/shared/CursorReactor";
+import PageProgressRail from "./components/shared/PageProgressRail";
 import Landing from "./pages/Landing";
 
 const Regulus = lazy(() => import("./pages/Regulus"));
@@ -52,6 +55,9 @@ const App = () => (
           <SiteNav />
           <AnimatedRoutes />
           <FloatingWaitlistCTA />
+          <CommandPalette />
+          <PageProgressRail />
+          <CursorReactor />
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>
