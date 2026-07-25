@@ -1,4 +1,5 @@
 import { defineTool } from "@lovable.dev/mcp-js";
+import { checkOwner, deny } from "../owner";
 
 const OVERVIEW = {
   company: "Kunstrike Void",
@@ -38,8 +39,12 @@ export default defineTool({
     "Get a high-level overview of Kunstrike Void: the company, the Regulus chip program, the VoidSim platform and the seven output types.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: () => ({
+  handler: (_input, ctx) => {
+    const gate = checkOwner(ctx);
+    if (!gate.ok) return deny(gate.reason);
+    return {
     content: [{ type: "text" as const, text: JSON.stringify(OVERVIEW, null, 2) }],
     structuredContent: OVERVIEW,
-  }),
+    };
+  },
 });

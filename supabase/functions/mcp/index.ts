@@ -3,10 +3,29 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { defineMcp } from "npm:@lovable.dev/mcp-js@0.24.0";
+import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@0.24.0";
 
 // src/lib/mcp/tools/list-chip-architectures.ts
 import { defineTool } from "npm:@lovable.dev/mcp-js@0.24.0";
+
+// src/lib/mcp/owner.ts
+function checkOwner(ctx) {
+  if (!ctx.isAuthenticated()) return { ok: false, reason: "Not authenticated." };
+  const allowed = (process.env.MCP_OWNER_EMAILS ?? "").split(",").map((e) => e.trim().toLowerCase()).filter(Boolean);
+  if (allowed.length === 0) {
+    return { ok: false, reason: "MCP access is not configured for any owner account." };
+  }
+  const email = ctx.getUserEmail()?.toLowerCase();
+  if (!email || !allowed.includes(email)) {
+    return { ok: false, reason: "This account is not authorized to use these tools." };
+  }
+  return { ok: true };
+}
+function deny(reason) {
+  return { content: [{ type: "text", text: reason }], isError: true };
+}
+
+// src/lib/mcp/tools/list-chip-architectures.ts
 var CHIPS = [
   {
     name: "REGULUS I",
@@ -36,10 +55,14 @@ var list_chip_architectures_default = defineTool({
   description: "List the publicly announced Regulus chip generations with their codename, development status and a plain-language summary.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: () => ({
-    content: [{ type: "text", text: JSON.stringify(CHIPS, null, 2) }],
-    structuredContent: { chips: CHIPS }
-  })
+  handler: (_input, ctx) => {
+    const gate = checkOwner(ctx);
+    if (!gate.ok) return deny(gate.reason);
+    return {
+      content: [{ type: "text", text: JSON.stringify(CHIPS, null, 2) }],
+      structuredContent: { chips: CHIPS }
+    };
+  }
 });
 
 // src/lib/mcp/tools/search-faq.ts
@@ -91,7 +114,9 @@ var search_faq_default = defineTool2({
     query: z.string().describe("Optional keyword to filter FAQ entries.").optional()
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: ({ query }) => {
+  handler: ({ query }, ctx) => {
+    const gate = checkOwner(ctx);
+    if (!gate.ok) return deny(gate.reason);
     const q = query?.trim().toLowerCase();
     const results = q ? FAQ.filter((f) => f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q)) : FAQ;
     return {
@@ -137,18 +162,27 @@ var get_project_overview_default = defineTool3({
   description: "Get a high-level overview of Kunstrike Void: the company, the Regulus chip program, the VoidSim platform and the seven output types.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: () => ({
-    content: [{ type: "text", text: JSON.stringify(OVERVIEW, null, 2) }],
-    structuredContent: OVERVIEW
-  })
+  handler: (_input, ctx) => {
+    const gate = checkOwner(ctx);
+    if (!gate.ok) return deny(gate.reason);
+    return {
+      content: [{ type: "text", text: JSON.stringify(OVERVIEW, null, 2) }],
+      structuredContent: OVERVIEW
+    };
+  }
 });
 
 // src/lib/mcp/index.ts
+var projectRef = "sxerpqenxvplylejfpfo";
 var mcp_default = defineMcp({
   name: "kunstrike-void-mcp",
   title: "Kunstrike Void MCP",
-  version: "0.1.0",
-  instructions: "Public tools for Kunstrike Void. Use `get_project_overview` for company and product context, `list_chip_architectures` for the Regulus chip generations, and `search_faq` for questions about Casimir physics, endothermic propulsion or VoidSim validation.",
+  version: "0.2.0",
+  instructions: "Private tools for Kunstrike Void, restricted to the owner account. Use `get_project_overview` for company and product context, `list_chip_architectures` for the Regulus chip generations, and `search_faq` for questions about Casimir physics, endothermic propulsion or VoidSim validation.",
+  auth: auth.oauth.issuer({
+    issuer: `https://${projectRef}.supabase.co/auth/v1`,
+    acceptedAudiences: "authenticated"
+  }),
   tools: [get_project_overview_default, list_chip_architectures_default, search_faq_default]
 });
 
