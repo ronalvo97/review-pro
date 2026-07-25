@@ -16,6 +16,8 @@ import Landing from "./pages/Landing";
 const Regulus = lazy(() => import("./pages/Regulus"));
 const VoidSim = lazy(() => import("./pages/Index"));
 const About = lazy(() => import("./pages/About"));
+const InternalLogin = lazy(() => import("./pages/InternalLogin"));
+const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -37,6 +39,8 @@ function AnimatedRoutes() {
             <Route path="/regulus" element={<Regulus />} />
             <Route path="/voidsim" element={<VoidSim />} />
             <Route path="/about" element={<About />} />
+            <Route path="/internal-access" element={<InternalLogin />} />
+            <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
