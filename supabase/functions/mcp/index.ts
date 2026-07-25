@@ -114,7 +114,9 @@ var search_faq_default = defineTool2({
     query: z.string().describe("Optional keyword to filter FAQ entries.").optional()
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: ({ query }) => {
+  handler: ({ query }, ctx) => {
+    const gate = checkOwner(ctx);
+    if (!gate.ok) return deny(gate.reason);
     const q = query?.trim().toLowerCase();
     const results = q ? FAQ.filter((f) => f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q)) : FAQ;
     return {
