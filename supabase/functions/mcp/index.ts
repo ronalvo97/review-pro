@@ -7,6 +7,25 @@ import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@0.24.0";
 
 // src/lib/mcp/tools/list-chip-architectures.ts
 import { defineTool } from "npm:@lovable.dev/mcp-js@0.24.0";
+
+// src/lib/mcp/owner.ts
+function checkOwner(ctx) {
+  if (!ctx.isAuthenticated()) return { ok: false, reason: "Not authenticated." };
+  const allowed = (process.env.MCP_OWNER_EMAILS ?? "").split(",").map((e) => e.trim().toLowerCase()).filter(Boolean);
+  if (allowed.length === 0) {
+    return { ok: false, reason: "MCP access is not configured for any owner account." };
+  }
+  const email = ctx.getUserEmail()?.toLowerCase();
+  if (!email || !allowed.includes(email)) {
+    return { ok: false, reason: "This account is not authorized to use these tools." };
+  }
+  return { ok: true };
+}
+function deny(reason) {
+  return { content: [{ type: "text", text: reason }], isError: true };
+}
+
+// src/lib/mcp/tools/list-chip-architectures.ts
 var CHIPS = [
   {
     name: "REGULUS I",
@@ -36,10 +55,14 @@ var list_chip_architectures_default = defineTool({
   description: "List the publicly announced Regulus chip generations with their codename, development status and a plain-language summary.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: () => ({
-    content: [{ type: "text", text: JSON.stringify(CHIPS, null, 2) }],
-    structuredContent: { chips: CHIPS }
-  })
+  handler: (_input, ctx) => {
+    const gate = checkOwner(ctx);
+    if (!gate.ok) return deny(gate.reason);
+    return {
+      content: [{ type: "text", text: JSON.stringify(CHIPS, null, 2) }],
+      structuredContent: { chips: CHIPS }
+    };
+  }
 });
 
 // src/lib/mcp/tools/search-faq.ts
@@ -137,10 +160,14 @@ var get_project_overview_default = defineTool3({
   description: "Get a high-level overview of Kunstrike Void: the company, the Regulus chip program, the VoidSim platform and the seven output types.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: () => ({
-    content: [{ type: "text", text: JSON.stringify(OVERVIEW, null, 2) }],
-    structuredContent: OVERVIEW
-  })
+  handler: (_input, ctx) => {
+    const gate = checkOwner(ctx);
+    if (!gate.ok) return deny(gate.reason);
+    return {
+      content: [{ type: "text", text: JSON.stringify(OVERVIEW, null, 2) }],
+      structuredContent: OVERVIEW
+    };
+  }
 });
 
 // src/lib/mcp/index.ts

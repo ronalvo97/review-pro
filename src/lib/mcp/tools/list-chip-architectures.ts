@@ -1,4 +1,5 @@
 import { defineTool } from "@lovable.dev/mcp-js";
+import { checkOwner, deny } from "../owner";
 
 const CHIPS = [
   {
@@ -34,8 +35,12 @@ export default defineTool({
     "List the publicly announced Regulus chip generations with their codename, development status and a plain-language summary.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: () => ({
+  handler: (_input, ctx) => {
+    const gate = checkOwner(ctx);
+    if (!gate.ok) return deny(gate.reason);
+    return {
     content: [{ type: "text" as const, text: JSON.stringify(CHIPS, null, 2) }],
     structuredContent: { chips: CHIPS },
-  }),
+    };
+  },
 });
