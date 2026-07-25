@@ -3,7 +3,7 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { defineMcp } from "npm:@lovable.dev/mcp-js@0.24.0";
+import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@0.24.0";
 
 // src/lib/mcp/tools/list-chip-architectures.ts
 import { defineTool } from "npm:@lovable.dev/mcp-js@0.24.0";
@@ -144,11 +144,16 @@ var get_project_overview_default = defineTool3({
 });
 
 // src/lib/mcp/index.ts
+var projectRef = "sxerpqenxvplylejfpfo";
 var mcp_default = defineMcp({
   name: "kunstrike-void-mcp",
   title: "Kunstrike Void MCP",
-  version: "0.1.0",
-  instructions: "Public tools for Kunstrike Void. Use `get_project_overview` for company and product context, `list_chip_architectures` for the Regulus chip generations, and `search_faq` for questions about Casimir physics, endothermic propulsion or VoidSim validation.",
+  version: "0.2.0",
+  instructions: "Private tools for Kunstrike Void, restricted to the owner account. Use `get_project_overview` for company and product context, `list_chip_architectures` for the Regulus chip generations, and `search_faq` for questions about Casimir physics, endothermic propulsion or VoidSim validation.",
+  auth: auth.oauth.issuer({
+    issuer: `https://${projectRef}.supabase.co/auth/v1`,
+    acceptedAudiences: "authenticated"
+  }),
   tools: [get_project_overview_default, list_chip_architectures_default, search_faq_default]
 });
 
