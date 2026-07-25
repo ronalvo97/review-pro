@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "sdk_version": "0.24.0",
+  "path": "/functions/v1/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "kunstrike-void-mcp",
+      "version": "0.1.0",
+      "title": "Kunstrike Void MCP"
+    },
+    "tools": [
+      {
+        "name": "get_project_overview",
+        "title": "Get Kunstrike Void overview",
+        "description": "Get a high-level overview of Kunstrike Void: the company, the Regulus chip program, the VoidSim platform and the seven output types.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_chip_architectures",
+        "title": "List Regulus chip architectures",
+        "description": "List the publicly announced Regulus chip generations with their codename, development status and a plain-language summary.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "search_faq",
+        "title": "Search the Kunstrike FAQ",
+        "description": "Search the public Kunstrike Void FAQ about Casimir physics, Regulus chips and VoidSim validation. Omit the query to get every entry.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Optional keyword to filter FAQ entries."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
