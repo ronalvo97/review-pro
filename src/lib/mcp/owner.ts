@@ -5,7 +5,7 @@ import type { ToolContext } from "@lovable.dev/mcp-js";
  * (comma separated) may call the MCP tools, even if someone else obtains a
  * valid OAuth token for this app.
  */
-export function checkOwner(ctx: ToolContext): { ok: true } | { ok: false; reason: string } {
+export function checkOwner(ctx: ToolContext): { ok: true; reason?: undefined } | { ok: false; reason: string } {
   if (!ctx.isAuthenticated()) return { ok: false, reason: "Not authenticated." };
 
   const allowed = (process.env.MCP_OWNER_EMAILS ?? "")
