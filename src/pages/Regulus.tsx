@@ -10,6 +10,8 @@ import CasimirCalculator from "@/components/regulus/CasimirCalculator";
 import AppTile from "@/components/regulus/AppTile";
 import ModuleShowcase from "@/components/regulus/ModuleShowcase";
 import ChainOfCausality from "@/components/regulus/ChainOfCausality";
+import VoidSimSummary from "@/components/regulus/VoidSimSummary";
+
 
 import RegulusStickyNav from "@/components/regulus/RegulusStickyNav";
 import VacuumModeVisualizer from "@/components/regulus/VacuumModeVisualizer";
