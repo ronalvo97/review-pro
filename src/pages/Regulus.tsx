@@ -224,6 +224,13 @@ const Regulus = () => {
           <ChainOfCausality />
         </RegulusSection>
 
+        {/* VoidSim, condensed */}
+        <RegulusSection id="voidsim">
+          <SectionTitle>SIMULATION</SectionTitle>
+          <VoidSimSummary />
+        </RegulusSection>
+
+
         {/* Product Outputs */}
         <RegulusSection id="deployment">
           <SectionTitle>SEVEN PRODUCT OUTPUTS</SectionTitle>
