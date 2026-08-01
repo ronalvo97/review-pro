@@ -90,7 +90,7 @@ const Landing = () => {
             className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-6 md:gap-8"
           >
             <Link
-              to="/voidsim"
+              to="/regulus#voidsim"
               className="group flex w-full items-center justify-center gap-3 border border-regulus-via/40 bg-regulus-via/5 px-8 py-4 font-orbitron text-xs font-bold uppercase tracking-[0.15em] text-regulus-via transition-all duration-300 hover:-translate-y-1 hover:bg-regulus-via hover:text-regulus-surface hover:shadow-[0_0_30px_rgba(70,130,180,0.3)] sm:w-auto sm:px-12 sm:py-5 sm:text-sm"
             >
               {"VoidSim -> EDA"}
@@ -201,7 +201,7 @@ const Landing = () => {
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
-              to="/voidsim"
+              to="/regulus#voidsim"
               className="group inline-flex items-center gap-3 border border-regulus-via/30 bg-regulus-via/5 px-8 py-3 font-orbitron text-[0.65rem] font-bold uppercase tracking-[0.2em] text-regulus-via transition-all duration-300 hover:-translate-y-1 hover:bg-regulus-via hover:text-regulus-surface hover:shadow-[0_0_30px_rgba(70,130,180,0.3)] sm:px-10 sm:py-4 sm:text-xs"
             >
               Explore VoidSim EDA

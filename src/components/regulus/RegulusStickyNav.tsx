@@ -5,6 +5,7 @@ const sections = [
   { id: "calculator", label: "Calculator" },
   { id: "modules", label: "Modules" },
   { id: "causality", label: "Causality" },
+  { id: "voidsim", label: "VoidSim" },
   { id: "deployment", label: "Deployment" },
 ];
 

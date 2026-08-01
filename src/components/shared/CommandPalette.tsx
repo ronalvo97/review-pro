@@ -14,7 +14,7 @@ type Cmd = {
 
 const COMMANDS: Cmd[] = [
   { id: "home", label: "Home", hint: "Propulsion Through Geometry", to: "/", icon: Home, keys: ["h", "home", "landing"] },
-  { id: "voidsim", label: "VoidSim", hint: "Thrust-Aware EDA", to: "/voidsim", icon: Cpu, keys: ["v", "voidsim", "eda", "sim"] },
+  { id: "voidsim", label: "VoidSim", hint: "Thrust-Aware EDA", to: "/regulus#voidsim", icon: Cpu, keys: ["v", "voidsim", "eda", "sim"] },
   { id: "regulus", label: "Regulus", hint: "Reactor Architecture", to: "/regulus", icon: Atom, keys: ["r", "regulus", "reactor", "chip"] },
   { id: "about", label: "About", hint: "Founders, FAQ, Waitlist", to: "/about", icon: User, keys: ["a", "about", "faq", "waitlist", "contact"] },
 ];

@@ -10,6 +10,8 @@ import CasimirCalculator from "@/components/regulus/CasimirCalculator";
 import AppTile from "@/components/regulus/AppTile";
 import ModuleShowcase from "@/components/regulus/ModuleShowcase";
 import ChainOfCausality from "@/components/regulus/ChainOfCausality";
+import VoidSimSummary from "@/components/regulus/VoidSimSummary";
+
 
 import RegulusStickyNav from "@/components/regulus/RegulusStickyNav";
 import VacuumModeVisualizer from "@/components/regulus/VacuumModeVisualizer";
@@ -151,6 +153,18 @@ const Regulus = () => {
     return () => cancelAnimationFrame(id);
   }, []);
 
+  useEffect(() => {
+    if (window.location.hash !== "#voidsim") return;
+    const t = setTimeout(() => {
+      const el = document.getElementById("voidsim");
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - 96;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    }, 400);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
     <div className="scanline-overlay regulus-bg relative min-h-screen overflow-x-hidden pt-12 font-share-tech">
       <PageSEO
@@ -223,6 +237,13 @@ const Regulus = () => {
           <SectionTitle>CHAIN OF CAUSALITY</SectionTitle>
           <ChainOfCausality />
         </RegulusSection>
+
+        {/* VoidSim, condensed */}
+        <RegulusSection id="voidsim">
+          <SectionTitle>SIMULATION</SectionTitle>
+          <VoidSimSummary />
+        </RegulusSection>
+
 
         {/* Product Outputs */}
         <RegulusSection id="deployment">
