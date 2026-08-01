@@ -6,7 +6,6 @@ import AudioToggle from "@/components/shared/AudioToggle";
 
 const navLinks = [
   { to: "/", label: "HOME" },
-  { to: "/voidsim", label: "VOIDSIM" },
   { to: "/regulus", label: "REGULUS" },
   { to: "/about", label: "ABOUT" },
 ];

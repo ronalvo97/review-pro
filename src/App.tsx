@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { HelmetProvider } from "react-helmet-async";
 import SiteNav from "./components/shared/SiteNav";
@@ -14,7 +14,6 @@ import PageProgressRail from "./components/shared/PageProgressRail";
 import Landing from "./pages/Landing";
 
 const Regulus = lazy(() => import("./pages/Regulus"));
-const VoidSim = lazy(() => import("./pages/Index"));
 const About = lazy(() => import("./pages/About"));
 const InternalLogin = lazy(() => import("./pages/InternalLogin"));
 const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
@@ -37,7 +36,7 @@ function AnimatedRoutes() {
           <Routes location={location}>
             <Route path="/" element={<Landing />} />
             <Route path="/regulus" element={<Regulus />} />
-            <Route path="/voidsim" element={<VoidSim />} />
+            <Route path="/voidsim" element={<Navigate to="/regulus#voidsim" replace />} />
             <Route path="/about" element={<About />} />
             <Route path="/internal-access" element={<InternalLogin />} />
             <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />

@@ -17,7 +17,7 @@ const OVERVIEW = {
       kind: "Thrust-aware EDA platform",
       description:
         "A physics simulation and design-automation platform that validates every chip architecture across all output channels and predicts systematic error sources before hardware exists.",
-      url: "https://kunstrike-void.lovable.app/voidsim",
+      url: "https://kunstrike-void.lovable.app/regulus#voidsim",
     },
   ],
   sevenOutputs: [
