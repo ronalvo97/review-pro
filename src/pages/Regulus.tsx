@@ -153,6 +153,18 @@ const Regulus = () => {
     return () => cancelAnimationFrame(id);
   }, []);
 
+  useEffect(() => {
+    if (window.location.hash !== "#voidsim") return;
+    const t = setTimeout(() => {
+      const el = document.getElementById("voidsim");
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - 96;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    }, 400);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
     <div className="scanline-overlay regulus-bg relative min-h-screen overflow-x-hidden pt-12 font-share-tech">
       <PageSEO
