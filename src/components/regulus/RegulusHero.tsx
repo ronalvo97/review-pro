@@ -27,6 +27,7 @@ const RegulusHero = () => {
           className="gold-gradient-text mb-4 font-orbitron text-[12vw] font-black leading-none tracking-[0.25em] drop-shadow-[0_0_30px_rgba(255,215,0,0.4)] md:text-[10vw]"
         >
           REGULUS
+          <span className="sr-only">: Solid-State Vacuum Thrusters</span>
         </motion.h1>
 
         <motion.div
