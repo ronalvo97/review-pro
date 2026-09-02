@@ -8,7 +8,9 @@ const AudioToggle = () => {
   return (
     <button
       onClick={toggle}
+      aria-label={enabled ? "Mute ambient audio" : "Enable ambient audio"}
       title={enabled ? "Mute ambient audio" : "Enable ambient audio"}
+      aria-pressed={enabled}
       className="group relative flex h-7 w-7 items-center justify-center rounded-full border border-regulus-silver-dim/20 bg-transparent transition-all duration-300 hover:border-regulus-gold/40 hover:bg-regulus-gold/5"
     >
       {enabled ? (

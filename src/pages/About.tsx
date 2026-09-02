@@ -61,6 +61,7 @@ const About = () => {
               className="mb-4 font-orbitron text-3xl tracking-[0.12em] text-regulus-gold md:text-4xl"
             >
               KUNSTRIKE VOID
+              <span className="sr-only">: Propulsion Through Geometry</span>
             </motion.h1>
 
             <motion.div
