@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Cpu, GitBranch, Gauge, ShieldCheck } from "lucide-react";
-import imgDashboardFull from "@/assets/voidsim/dashboard-full.png";
-import imgGraphs from "@/assets/voidsim/telemetry-8-graphs.png";
+import imgLayeredChip from "@/assets/voidsim/layered-chip-preview.png";
+import imgTelemetryTraces from "@/assets/voidsim/telemetry-preview.png";
 
 const PILLARS = [
   {
@@ -36,6 +36,11 @@ const CHAIN = [
   { step: "06", title: "Force to Thrust Vector", detail: "A graded fractal density across the die breaks symmetry, so the vector sum of cavity forces becomes directional, stackable thrust." },
 ];
 
+const VISUALS = [
+  { src: imgLayeredChip, alt: "Exploded layered view of a chip design", caption: "Layered chip assembly", fit: "contain" },
+  { src: imgTelemetryTraces, alt: "Three telemetry traces from the VoidSim workspace", caption: "Multi-channel telemetry", fit: "cover" },
+];
+
 const VoidSimSummary = () => {
   return (
     <div className="relative">
@@ -57,6 +62,27 @@ const VoidSimSummary = () => {
         </p>
       </div>
 
+      {/* Visual evidence, placed upfront */}
+      <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {VISUALS.map(({ src, alt, caption, fit }, i) => (
+          <motion.figure
+            key={caption}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.45, delay: i * 0.08 }}
+            className="overflow-hidden border border-regulus-silver-dim/25 bg-regulus-surface transition-colors duration-300 hover:border-regulus-gold/40"
+          >
+            <div className="aspect-[4/3]">
+              <img src={src} alt={alt} loading="lazy" decoding="async" className={`h-full w-full object-${fit}`} />
+            </div>
+            <figcaption className="border-t border-regulus-silver-dim/15 px-4 py-3 text-center font-share-tech text-[0.68em] tracking-[0.08em] text-regulus-text-dim">
+              {caption}
+            </figcaption>
+          </motion.figure>
+        ))}
+      </div>
+
       {/* Pillars */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {PILLARS.map((p, i) => (
@@ -75,29 +101,6 @@ const VoidSimSummary = () => {
             <h4 className="font-orbitron text-xs tracking-[0.12em] text-regulus-gold">{p.title}</h4>
             <p className="mt-2 font-share-tech text-[0.78em] leading-relaxed text-regulus-text-dim">{p.body}</p>
           </motion.div>
-        ))}
-      </div>
-
-      {/* Evidence */}
-      <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
-        {[
-          { src: imgDashboardFull, alt: "VoidSim dashboard with metrics, tool health and pipeline status", cap: "Pipeline dashboard, tool health and run status" },
-          { src: imgGraphs, alt: "VoidSim telemetry window with eight physics channels", cap: "Eight-channel physics telemetry from a single compile" },
-        ].map(({ src, alt, cap }) => (
-          <motion.figure
-            key={cap}
-            initial={{ opacity: 0, scale: 0.98 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5 }}
-            className="overflow-hidden border border-regulus-silver-dim/20 bg-[rgba(12,12,12,0.6)] p-3 backdrop-blur-md"
-            style={{ borderRadius: "2px" }}
-          >
-            <img src={src} alt={alt} loading="lazy" className="w-full object-cover" style={{ borderRadius: "2px" }} />
-            <figcaption className="mt-3 text-center font-share-tech text-[0.68em] tracking-[0.08em] text-regulus-text-dim">
-              {cap}
-            </figcaption>
-          </motion.figure>
         ))}
       </div>
 
