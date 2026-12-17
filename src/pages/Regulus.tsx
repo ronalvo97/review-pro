@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState, useEffect } from "react";
+import { Component, Suspense, lazy, useState, useEffect, type ReactNode } from "react";
 import PageSEO from "@/components/shared/PageSEO";
 
 const RegulusScene = lazy(() => import("@/components/regulus/RegulusScene"));
@@ -142,6 +142,39 @@ function AnimatedStat({ end, suffix, label }: { end: number; suffix: string; lab
   );
 }
 
+class RegulusSceneErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <>
+          <div className="fixed inset-0 z-0 bg-regulus-surface" aria-hidden="true" />
+          <div
+            role="alert"
+            className="fixed bottom-4 left-4 z-[60] flex items-center gap-3 rounded-lg border border-regulus-gold/20 bg-black/85 px-4 py-3 text-sm text-regulus-text"
+          >
+            <span>3D visualization could not load.</span>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="font-semibold text-regulus-gold underline underline-offset-4"
+            >
+              Reload
+            </button>
+          </div>
+        </>
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
 const Regulus = () => {
   const [sceneReady, setSceneReady] = useState(false);
 
@@ -173,9 +206,11 @@ const Regulus = () => {
         path="/regulus"
       />
       {sceneReady ? (
-        <Suspense fallback={<div className="fixed inset-0 bg-regulus-surface" />}>
-          <RegulusScene />
-        </Suspense>
+        <RegulusSceneErrorBoundary>
+          <Suspense fallback={<div className="fixed inset-0 bg-regulus-surface" />}>
+            <RegulusScene />
+          </Suspense>
+        </RegulusSceneErrorBoundary>
       ) : (
         <div className="fixed inset-0 bg-regulus-surface" />
       )}
