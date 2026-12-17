@@ -1,0 +1,1 @@
+Use CDN-backed `.asset.json` pointers for binary media referenced by the UI; this keeps binary files out of source while preserving stable app references.

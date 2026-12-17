@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Cpu, GitBranch, Gauge, ShieldCheck } from "lucide-react";
-import imgLayeredChip from "@/assets/voidsim/layered-chip-preview.png";
-import imgTelemetryTraces from "@/assets/voidsim/telemetry-preview.png";
+import imgLayeredChip from "@/assets/voidsim/layered-chip-preview.png.asset.json";
+import imgTelemetryTraces from "@/assets/voidsim/telemetry-preview.png.asset.json";
 
 const PILLARS = [
   {
@@ -37,8 +37,8 @@ const CHAIN = [
 ];
 
 const VISUALS = [
-  { src: imgLayeredChip, alt: "Exploded layered view of a chip design", caption: "Layered chip assembly", fit: "contain" },
-  { src: imgTelemetryTraces, alt: "Three telemetry traces from the VoidSim workspace", caption: "Multi-channel telemetry", fit: "cover" },
+  { src: imgLayeredChip.url, alt: "Exploded layered view of a chip design", caption: "Layered chip assembly", fit: "contain" },
+  { src: imgTelemetryTraces.url, alt: "Three telemetry traces from the VoidSim workspace", caption: "Multi-channel telemetry", fit: "cover" },
 ];
 
 const VoidSimSummary = () => {
@@ -74,7 +74,7 @@ const VoidSimSummary = () => {
             className="overflow-hidden border border-regulus-silver-dim/25 bg-regulus-surface transition-colors duration-300 hover:border-regulus-gold/40"
           >
             <div className="aspect-[4/3]">
-              <img src={src} alt={alt} loading="lazy" decoding="async" className={`h-full w-full object-${fit}`} />
+              <img src={src} alt={alt} loading="lazy" decoding="async" className={`h-full w-full ${fit === "contain" ? "object-contain" : "object-cover"}`} />
             </div>
             <figcaption className="border-t border-regulus-silver-dim/15 px-4 py-3 text-center font-share-tech text-[0.68em] tracking-[0.08em] text-regulus-text-dim">
               {caption}
