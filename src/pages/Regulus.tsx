@@ -14,7 +14,7 @@ import VoidSimSummary from "@/components/regulus/VoidSimSummary";
 
 
 import RegulusStickyNav from "@/components/regulus/RegulusStickyNav";
-import VacuumModeVisualizer from "@/components/regulus/VacuumModeVisualizer";
+import GeometryPhysicsSandbox from "@/components/regulus/GeometryPhysicsSandbox";
 import MissionConfigurator from "@/components/regulus/MissionConfigurator";
 import { useCountUp } from "@/hooks/useCountUp";
 import chipLayer1 from "@/assets/chip-layer-1.jpg";
@@ -234,10 +234,10 @@ const Regulus = () => {
           </div>
         </div>
 
-        {/* Modes + Runtime — positioned with top padding to clear sticky nav */}
+        {/* Coupled geometry and mode study — positioned with top padding to clear sticky nav */}
         <div className="pt-24">
-          <RegulusSection id="modes-visual" glass={false}>
-            <VacuumModeVisualizer />
+          <RegulusSection id="sandbox" glass={false}>
+            <GeometryPhysicsSandbox />
           </RegulusSection>
         </div>
 

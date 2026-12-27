@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 
 const sections = [
+  { id: "sandbox", label: "Sandbox" },
   { id: "architecture", label: "Architecture" },
   { id: "calculator", label: "Calculator" },
   { id: "modules", label: "Modules" },
