@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
 import { Activity, Layers3, MoveHorizontal, ShieldAlert, Waves } from "lucide-react";
 import {
   getGeometrySandboxModel,
@@ -65,11 +64,7 @@ const GeometryPhysicsSandbox = () => {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.55 }}
+    <div
       className="relative mx-auto max-w-[1100px] overflow-hidden border border-regulus-copper/25 bg-[rgba(10,10,10,0.72)] p-5 backdrop-blur-[25px] md:p-8"
     >
       <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-regulus-gold/5 blur-3xl" />
@@ -281,7 +276,7 @@ const GeometryPhysicsSandbox = () => {
           </p>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
